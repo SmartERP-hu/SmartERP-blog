@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERP migráció régi rendszerből: adatátvétel veszteség nélkül | SmartERP Blog</title>
+    <meta name="description" content="Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan." />
+    <link rel="canonical" href="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" />
+    <link rel="alternate" hreflang="hu" href="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" />
+    <link rel="alternate" hreflang="en" href="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" />
+    <link rel="alternate" hreflang="de" href="https://smarterp.hu/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" />
+    <link rel="alternate" hreflang="es" href="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SmartERP Solutions" />
+    <meta property="og:locale" content="hu_HU" />
+    <meta property="og:title" content="ERP migráció régi rendszerből: adatátvétel veszteség nélkül" />
+    <meta property="og:description" content="Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan." />
+    <meta property="og:url" content="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" />
+    <meta property="og:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ERP migráció régi rendszerből: adatátvétel veszteség nélkül" />
+    <meta name="twitter:description" content="Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan." />
+    <meta name="twitter:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/styles.css" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/theme.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ERP migráció régi rendszerből: adatátvétel veszteség nélkül","description":"Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan.","inLanguage":"hu","url":"https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel","datePublished":"2026-12-09T12:46:09.944Z","dateModified":"2026-12-09T12:46:09.944Z","keywords":"adatmigráció erp rendszerbe, erp rendszer váltás adatátvétel, törzsadatok migrálása, nyitó egyenlegek átvezetése, próbamigráció erp, régi szoftver kiváltása","image":"https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg","publisher":{"@type":"Organization","name":"SmartERP Solutions","url":"https://smarterp.hu"}}</script>
+    <style>
+      /* Fallback tokens & unlayered prose typography aligned with https://www.smarterp.hu/theme.css */
+      :root {
+        --smarterp-hero-bg: #1e4a81;
+        --smarterp-hero-to: #2563eb;
+        --smarterp-bg-page: #F8FAFC;
+        --smarterp-bg-card: #FFFFFF;
+        --smarterp-bg-elevated: #F1F5F9;
+        --smarterp-border: rgba(15, 23, 42, 0.08);
+        --smarterp-accent: #2563eb;
+        --smarterp-cta-from: #2563eb;
+        --smarterp-cta-to: #1d4ed8;
+        --smarterp-text-primary: #0F172A;
+        --smarterp-text-secondary: #334155;
+        --smarterp-text-muted: #475569;
+        --smarterp-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--smarterp-bg-page); color: var(--smarterp-text-primary); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; }
+      .smarterp-hero { background: linear-gradient(135deg, var(--smarterp-hero-bg) 0%, var(--smarterp-hero-to) 100%); color: #FFFFFF; padding: 48px 24px; }
+      .smarterp-card { background: var(--smarterp-bg-card); border: 1px solid var(--smarterp-border); border-radius: 12px; box-shadow: var(--smarterp-card-shadow); padding: 36px; }
+      .smarterp-prose h2 { color: var(--smarterp-text-primary); font-size: 1.45rem; font-weight: 700; line-height: 1.3; margin: 2rem 0 0.75rem; }
+      .smarterp-prose h3 { color: var(--smarterp-text-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: 1.5rem 0 0.5rem; }
+      .smarterp-prose p { color: var(--smarterp-text-secondary); margin: 0 0 1.15rem; }
+      .smarterp-prose ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose li { margin-bottom: 0.45rem; }
+      .smarterp-prose strong { font-weight: 700; color: var(--smarterp-text-primary); }
+      .smarterp-prose a { color: var(--smarterp-accent); text-decoration: underline; }
+      .smarterp-prose blockquote { margin: 1.5rem 0; padding: 16px 20px; background: var(--smarterp-bg-elevated); border-left: 4px solid var(--smarterp-accent); border-radius: 8px; font-style: italic; }
+      .smarterp-cta-btn { display: inline-block; background: linear-gradient(to right, var(--smarterp-cta-from), var(--smarterp-cta-to)); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.875rem; padding: 10px 18px; border-radius: 8px; }
+      @media print {
+        @page { size: A4; margin: 14mm 12mm; }
+        body { background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .smarterp-no-print { display: none !important; }
+        .smarterp-hero { border-radius: 10px; padding: 32px 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header style="background:#FFFFFF;border-bottom:1px solid var(--smarterp-border);">
+      <div style="max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <a href="/hu/blog" class="nav-brand-link" style="display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;color:#0F172A;text-decoration:none;">
+          <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:12px;background:linear-gradient(to right,#1e4a81,#2563eb);box-shadow:0 1px 2px rgba(0,0,0,0.06);border-style:none;">
+            <img src="https://www.smarterp.hu/assets/aistudio/SmartERPlogo_GoogleAIS_31cb88c8_c97e1a80.webp" alt="SmartERP customized enterprise solutions" style="height:48px;width:auto;max-width:none;object-fit:contain;display:block;" />
+          </span>
+          <span>Blog</span>
+        </a>
+        <div class="smarterp-no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><a href="/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#2563EB;color:#FFFFFF;border-color:#2563EB;">HU</a><a href="/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">EN</a><a href="/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">DE</a><a href="/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">ES</a></div>
+      </div>
+    </header>
+    <section class="smarterp-hero">
+      <div style="max-width:820px;margin:0 auto;">
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.82);margin-bottom:12px;">
+          Magyar (HU) &middot; 2026-12-09
+        </div>
+        <h1 style="margin:0 0 12px;font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.18;">ERP migráció régi rendszerből: adatátvétel veszteség nélkül</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.9);">Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan.</p>
+      </div>
+    </section>
+    <main style="max-width:820px;margin:-24px auto 56px;padding:0 20px;">
+      <article class="smarterp-card">
+        <div class="smarterp-no-print" style="margin-bottom:20px;">
+          <a href="/hu/blog" style="font-size:0.875rem;font-weight:600;color:#2563EB;text-decoration:none;">&larr; Vissza a SmartERP blogra</a>
+        </div>
+        <img src="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" alt="ERP migráció régi rendszerből: adatátvétel veszteség nélkül" referrerpolicy="no-referrer" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin-bottom:24px;" />
+        <div class="smarterp-prose"><p>Egy új ERP-rendszer annyit ér, amennyit az első munkanapon megtalálnak benne a könyvelők. Az ERP migráció régi rendszerből ezért nem pusztán informatikai költöztetés, hanem számviteli feladat is: a partnerek, a nyitó egyenlegek és a könyvelési előzmények döntik el, hogy a vezetés megbízik-e az új rendszer számaiban.</p>
+<h2>A legfontosabb tanulságok</h2>
+<ul>
+<li>A "veszteség nélküli" migráció ellenőrizhető feltétel: minden adatkörnél előre kijelölt egyeztetési pont van, és minden eltérés dokumentált.</li>
+<li>A törzsadatok és a nyitó egyenlegek tulajdonosa az üzleti oldal, ezért a könyvelés és az adatgazdák aláírása a terv része.</li>
+<li>A duplikált partnereket adószám és közösségi adószám alapján kell összevonni, mert a névazonosság önmagában megbízhatatlan.</li>
+<li>A nyitó egyenlegeknél nincs tűrési tartomány: számláról számlára egyezniük kell a régi rendszer lezárt záró mérlegével.</li>
+<li>Ha a próbamigrációk és a validálás nem zárultak le, a végleges átállás hónap- vagy negyedévvégi határra tolható.</li>
+</ul>
+<p>Ez az írás a módszertanra fókuszál. Végigmegyünk azon, mit érdemes átvinni és mit archiválni, hogyan tisztíthatók a törzsadatok, hogyan egyeztethetők a nyitó egyenlegek a záró mérleggel, és hogyan épül fel a többkörös próbamigráció. A példák a magyar gyakorlatból jönnek: számlarend, nyitott tételek, évváltás.</p>
+<h2>Az adatátvétel dönti el a régi szoftver kiváltásának sikerét</h2>
+<p>A régi szoftver kiváltása akkor hoz üzleti előnyt, ha a törzsadatok, a nyitó egyenlegek és a könyvelési előzmények pontosan és visszakereshetően érkeznek meg az új rendszerbe, nem pedig akkor, ha a felület korszerűbb. Ha az első hónapzáráskor a vevői egyenlegek nem stimmelnek, a csapat hetekig a különbségeket keresi, és az új rendszer ígérete elhalványul.</p>
+<p>A "veszteség nélkül" cél ellenőrizhető feltétel, nem abszolút garancia. Azt jelenti, hogy minden adatkörnél van előre kijelölt egyeztetési pont, és minden eltérést megmagyarázunk és dokumentálunk, mielőtt továbblépünk.</p>
+<h3>Miért nem elég az adatok egyszerű átmásolása?</h3>
+<p>A régi rendszer adatai a saját logikája szerint állnak össze: egyedi számlarendet, saját partnerkódokat és évek alatt felhalmozott kerülőmegoldásokat tartalmaznak. Az új rendszer más szerkezetű, ezért a puszta másolás ezeket a hibákat is átviszi, csak már nehezebben megtalálható helyen.</p>
+<p>Tipikus eset a vevő, aki a régi rendszerben több partnerkóddal és eltérő névírással szerepel. A nyitott tételek ilyenkor két partnerkártyán élnek tovább, és a vevői egyenleg sem lesz helyes. Az összevonást adószám és cím alapján érdemes egyeztetni, nem a név alapján.</p>
+<p>Az évváltás sem kivétel: a lezárt év eredményszámláinak átvezetése és az eredménytartalék kezelése külön döntést kíván. Ha Ön ezeket a pontokat a tervben előre rögzíti, az átállás menetrendszerűvé válik.</p>
+<h2>ERP-migráció tervezése: felelősségek és döntési pontok</h2>
+<p>A migrációs projektek kockázata ritkán a technikai átvitelben rejlik. Gyakrabban a forrásadatok minőségéből adódik, és abból, hogy az üzleti oldal nem vállalja a jóváhagyás felelősségét. Ezért a könyvelés és az adatgazdák aláírása legyen a terv szerves része. A migráció ütemezését egyébként érdemes a teljes projekt keretében látni, ehhez a <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-bevezetes-lepesei-utemterv-kkv">havi ütemterv egy ERP-bevezetéshez</a> ad támpontot.</p>
+<h3>Felelősségi mátrix: ki mit hagy jóvá a migrációban</h3>
+<p>A törzsadatok és a nyitó egyenlegek tulajdonosa elsősorban az üzleti oldal, nem kizárólag az IT. Az informatika betölti az adatot, de azt, hogy helyes-e, a könyvelésvezető és az adatgazda tudja eldönteni.</p>
+<table>
+<thead>
+<tr>
+<th>Szerep</th>
+<th>Mit hagy jóvá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vezetői megbízó</td>
+<td>Cut-off dátum, go/no-go döntés, kockázatvállalás</td>
+</tr>
+<tr>
+<td>Projektvezető</td>
+<td>Ütemterv, próbamigrációs körök, eltérésnapló</td>
+</tr>
+<tr>
+<td>Könyvelésvezető</td>
+<td>Nyitó egyenlegek, számlarend-leképezés, validálási jegyzőkönyv</td>
+</tr>
+<tr>
+<td>Adatgazdák</td>
+<td>Partner-, termék- és készletadatok tisztasága</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>Betöltő szkriptek, verziókezelés, visszalépési lépések</td>
+</tr>
+<tr>
+<td>Szoftverszállító</td>
+<td>Leképezési szabályok, betöltési sablonok, hibajavítás a betöltő oldalán</td>
+</tr>
+</tbody>
+</table>
+<p>Írásban három dolgot rögzítsen a tervben: a migrálandó adatkörök listáját, a lezárási határdátumot és a go/no-go feltételeit az aláírók nevével. Szóbeli megállapodásra ezeknél nem lehet építeni, mert a projekt közepén a szerepek és a határidők is mozognak.</p>
+<h3>Adatátvétel a régi rendszerből: mit migráljunk és mit archiváljunk</h3>
+<p>Teljes részletességgel érdemes átvinni a partnereket, a termékeket, a készletet, a nyitott tételeket, az eszközöket és a nyitó egyenlegeket, mert ezekkel dolgozik a cég az első naptól. A lezárt évek részletes tételsora ezzel szemben jellemzően olvasható archívumban maradhat. A számviteli bizonylatok megőrzési kötelezettségére tekintettel (a számviteli törvény általában legalább nyolc évet ír elő) az archívumnak visszakereshetőnek kell lennie, de nem kell az új főkönyvben élnie.</p>
+<p>Minden adatkörnél rögzítse a cut-off határdátumot: melyik napig érvényes a régi rendszer állapota, és mi történik az utána keletkező tételekkel. Ezt verziózott dokumentumban vezesse, mert erre épül az ERP-rendszerváltás adatátvétele. A kereskedelmi cégeknél a partner-, termék- és készletadatok adják a legnagyobb tömeget, ehhez a <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-rendszer-kereskedelmi-cegeknek-valasztas">kereskedelmi cégek ERP-választási szempontjai</a> is adnak kapaszkodót.</p>
+<h2>Adattisztítás és törzsadatok: a tiszta indulás alapja</h2>
+<p>Az adatmigráció az ERP-rendszerbe csak tiszta forrásra épülhet. A tisztítás a régi rendszerben kezdődik, nem az új betöltésekor, mert ott minden javítás már nehezebben követhető.</p>
+<h3>Törzsadatok tisztítása: duplikációk, kódok és mértékegységek</h3>
+<p>A partnereknél a duplikált vevőket és szállítókat adószám és közösségi adószám alapján vonja össze. A névazonosság önmagában megbízhatatlan: a "Kovács és Társa Kft." és a "Kovács és Társa Kereskedelmi Kft." lehet ugyanaz a cég, de két különböző is.</p>
+<p>A termékeknél és a készletnél a cikkszámokat, a mértékegységeket és a raktári kódokat egységesítse. Ha ugyanaz a termék db-ban és darabban, vagy két cikkszámmal fut, a készletérték már az első leltárnál eltér.</p>
+<h3>Törzsadatok migrálása az új szerkezethez: összerendelés és szabályok</h3>
+<p>A törzsadatok migrálását összerendelő táblázatra (mapping) építse. Ez rögzíti, hová kerül az új szerkezetben a régi számlarend, az áfakulcsok, az adónemek, a pénznemek és a raktárak, és ebből készülnek a betöltő szkriptek. Ha a táblázat hiányos, a szkript is az lesz, a hiba pedig csak a főkönyvi egyeztetésnél derül ki.</p>
+<p>A duplikátumkeresés gépi tanulással is segíthető, mert hasonlósági pontszámmal jelöli a gyanús párokat. A végső egyeztetést viszont mindig az adatgazda végzi: az eszköz javasol, az ember dönt.</p>
+<h3>Adatminőségi kapuk: mikor számít egy törzsadat-kör tisztának</h3>
+<p>Az adatminőségi kapukat előre, a betöltés előtt határozza meg. Blokkolja az átvitelt például a hiányzó adószám egy aktív vevőnél, az ismeretlen áfakód vagy a két különböző mértékegységgel vezetett cikk. Tolerálható lehet a hiányzó másodlagos telefonszám vagy egy inaktív partner hiányos címe.</p>
+<p>Egy adatkör akkor kész, ha a blokkoló hibák száma nulla, a tolerált hibák listája dokumentált, és az adatgazda aláírta az átadást. Ez nem jelenti a tökéletes adatbázist, csak azt, hogy minden megmaradt hiba szándékos és ismert.</p>
+<h2>Nyitó egyenlegek és főkönyvi tételek: egyeztetés a záró mérleggel</h2>
+<p>Itt dől el, hogy a könyvelés elfogadja-e az új rendszert. Ön a számokon keresztül látja, hogy a migráció sikerült-e, ezért ennél a szakasznál nincs helye kompromisszumnak.</p>
+<h3>Nyitó egyenlegek átvezetése: a záró mérleg a kiindulópont</h3>
+<p>Az új rendszer nyitó egyenlegei akkor fogadhatók el, ha számláról számlára megegyeznek a régi rendszer lezárt záró mérlegével és főkönyvi egyenlegeivel. Az eltérésnek nincs tűrési tartománya: minden különbséget meg kell magyarázni, akár egy forintról van szó.</p>
+<p>A gyakorlatban a főkönyvi egyenlegeket számlánként vetjük össze az új rendszer nyitó adataival, majd a vevői, szállítói, bank-, pénztár- és eszközanalitikát tételes listával zárjuk le.</p>
+<h3>Nyitott tételek és analitikák: vevők, szállítók, bank, pénztár, eszközök</h3>
+<p>A nyitott vevői és szállítói tételeket a számlaszámmal, a fizetési határidővel és a részteljesítésekkel együtt kell átvinni. Enélkül az első esedékességi lista és a behajtás is hibás lesz.</p>
+<p>A bank- és pénztáregyenleget kivonattal, illetve pénztárjelentéssel kell igazolni, vagyis a rendszer egyenlege mellé külső bizonylat is kerül. Az eszközöknél a beszerzési érték, a halmozott értékcsökkenés és a maradványérték hármasának egyeznie kell a főkönyvi értékkel és az eszköznyilvántartással is.</p>
+<p>Az analitika főkönyvi összege és a főkönyvi számla egyenlege akkor is egyezzen, ha az új rendszer a tételeket más bontásban tárolja.</p>
+<h3>Könyvelési tételek tisztítása: függő tételek és korrekciók</h3>
+<p>Vannak tételek, amelyeket az átvitel előtt rendezni kell: a függő és átmeneti számlákon álló összegek, a duplán rögzített bizonylatok és a helytelen számlára könyvelt összegek. Ezeket a régi rendszerben javítsa sztornó- és korrekciós tételekkel, hogy a nyomvonal megmaradjon.</p>
+<p>Az új rendszerben kézzel igazítani nem szabad. Ha ott írjuk át az egyenleget, a régi és az új főkönyv eltér, a különbség pedig bizonyíthatatlanná válik egy későbbi ellenőrzésnél.</p>
+<p>Évváltásnál külön ellenőrizze az eredményszámlák lezárását és az eredménytartalék kezelését, mert a nyitó egyenleg ezen a ponton sérül a leggyakrabban.</p>
+<h2>Próbamigráció és validálás: többkörös futtatás az éles indulás előtt</h2>
+<p>A próbamigráció ERP-rendszerben nem formaság. Itt derül ki, hogy a leképezési szabályok és a tisztított adatok együtt működnek-e, miközben a tévedés még semmibe sem kerül.</p>
+<h3>Próbamigrációk sorozata: ismételhető futtatás és naplózás</h3>
+<p>Minden kör a forrásadatból, verziózott betöltő szkriptekkel fut újra. A hibát a forrásban vagy a leképezési szabályban javítjuk, az új rendszerben soha, és minden körről napló készül. Így a következő kör ugyanazt az eredményt adja, az eltérések pedig nyomon követhetők.</p>
+<p>Három-négy kör általában reális, de a számot nem a naptár, hanem az eredmény határozza meg: a következő körre akkor lépünk, ha az előző eltéréslistája lezárult.</p>
+<h3>Validálás: összesítő és számlaszintű egyeztetés</h3>
+<p>A validálás két szinten zajlik. Összesítő szinten pivot-jellegű kimutatásokkal egyeztetjük a rekordszámokat, a vevői és szállítói egyenlegeket, a készletértéket és a főkönyvi forgalmakat. Számlaszinten kézzel ellenőrizzük a kiválasztott partnerek teljes tételsorát és néhány nyitott bizonylatot, kiegészítve a mérleg és a főkönyvi kivonat párhuzamos futtatásával.</p>
+<p>Az összesítő egyezés még nem bizonyítja, hogy minden tétel a helyén van, hiszen két hiba kiolthatja egymást. Ezért kell a mintavételes, kézi ellenőrzés is.</p>
+<h3>Üzleti elfogadás és visszalépési terv</h3>
+<p>A go/no-go döntés feltételeit előre rögzítse. A nyitó egyenlegeknél nincs tűrési tartomány, a törzsadatoknál csak dokumentált kivétel lehet, az aláírók köre pedig előre ismert. Ha egy feltétel nem teljesül, a döntés "no-go", és ezt senkinek nem kell indokolnia.</p>
+<p>A visszalépési terv ugyanilyen fontos. A régi rendszer rövid ideig olvasható marad, a visszatérés lépéseit pedig előre kipróbálják, mert tartalék, amelyet még senki nem próbált ki, nem tekinthető tartaléknak.</p>
+<h2>ERP-rendszerváltás időzítése évváltáshoz: mit kell eldönteni 2027-re</h2>
+<p>Ha az üzleti éve megegyezik a naptári évvel, a 2027-es évváltás három héten belül itt van. Az alábbi szempontok ezért most időszerűek, és Önnek már most döntenie kell, melyik határpontot célozza.</p>
+<h3>Miért kínálkozik az évváltás átállási pontnak</h3>
+<p>Az évváltás tiszta határdátumot ad, és a nyitó egyenlegek a régi év lezárt számaira épülhetnek. Nincs félbehagyott időszak, amelyet két rendszerben kellene követni.</p>
+<p>Az évváltásnál a próbamigrációk előzetes egyenlegekkel futnak, a végleges nyitó egyenlegek a régi év lezárása után kerülnek be, az utolsó ellenőrzött körre pedig közvetlenül az indulás előtt kerül sor.</p>
+<p>A kockázat is valós: az éves zárás és a beszámolókészítés egybeesik az átállással, így ugyanaz a csapat két nagy feladaton dolgozik egyszerre.</p>
+<h3>Ha a 2027-es indulás szűk: alternatív határpontok</h3>
+<p>Ha a próbamigrációk és a validálás még nem zárultak le, ne erőltesse a januári indulást. A végleges átállás hónap- vagy negyedévvégi határra is tolható, a régi rendszer pedig addig marad a hivatalos forrás. Egy ellenőrzött, későbbi indulás olcsóbb kockázat, mint egy sietve betöltött nyitó egyenleg.</p>
+<p>Ebben az esetben is érdemes most lezárni a felelősségi mátrixot és a cut-off szabályt, hogy 2027 elején a munka a próbakörökkel folytatódhasson.</p>
+<h2>Összegzés: ellenőrzött átállás és következő lépés</h2>
+<p>A veszteség nélküli átvitel három pilléren áll: tiszta törzsadatokon, a záró mérleggel egyeztetett nyitó egyenlegeken és ismételhető próbamigráción. Ha ezek megvannak, az átállás ellenőrizhető, nem pedig bizakodásra épül.</p>
+<h3>Ingyenes konzultáció és szoftverdemó a migrációs tervről</h3>
+<p>Ha szívesen átbeszélné a saját adatkörét, munkatársunk az <a href="https://www.smarterp.hu/hu/demo-igenyles/index.html">ingyenes konzultáció</a> keretében átnézi a migrációs tervet és a régi rendszer adatait. Ezt követően szoftverdemón bemutatjuk a megoldásainkat és az együttműködés lehetőségeit. Örömmel állunk rendelkezésére, amikor Önnek megfelel.</p>
+<h2>Gyakran ismételt kérdések</h2>
+<h3>Hány próbamigrációs kör szükséges egy ERP-váltásnál?</h3>
+<p>Általában három-négy kör reális, de a számot az eredmény dönti el. A következő körre akkor lépünk, ha az előző eltéréslistája lezárult, és a nyitó egyenlegek egyeznek a záró mérleggel.</p>
+<h3>Mit tegyek, ha a régi rendszerben hibás tételek vannak?</h3>
+<p>Javítsa őket a régi rendszerben sztornó- és korrekciós tétellel, így a nyomvonal megmaradik. Az új rendszerben kézzel igazítani nem szabad, mert a két főkönyv közötti különbség később nem bizonyítható.</p>
+<h3>Minden történeti adatot át kell vinni az új rendszerbe?</h3>
+<p>Nem. A partnereket, termékeket, készletet, nyitott tételeket, eszközöket és nyitó egyenlegeket érdemes teljes részletességgel átvinni. A lezárt évek részletes tételei olvasható archívumban maradhatnak, ha a számviteli megőrzési kötelezettség teljesül.</p>
+<h3>Ki hagyja jóvá a nyitó egyenlegeket?</h3>
+<p>A könyvelésvezető, a vezetői megbízó jóváhagyásával. Az IT betölti az adatot, de a helyességét az üzleti oldal igazolja, ezért az aláírók körét a tervben előre rögzítjük.</p>
+<h3>Mi a teendő, ha a 2027-es évváltásra nem készülünk el?</h3>
+<p>Tolja a végleges átállást hónap- vagy negyedévvégi határra. A régi rendszer addig marad a hivatalos forrás, a próbamigrációk pedig előzetes egyenlegekkel folytatódhatnak.</p></div>
+        <div style="margin-top:32px;padding:20px 24px;border-radius:10px;background:#F1F5F9;border:1px solid #CBD5E1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div style="font-size:0.85rem;color:#334155;">
+            <strong>SmartERP Canonical URL:</strong><br />
+            <span style="font-family:monospace;font-size:0.8rem;">https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel</span>
+          </div>
+          <a href="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" class="smarterp-cta-btn">Élő cikk megtekintése a SmartERP portálon &rarr;</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

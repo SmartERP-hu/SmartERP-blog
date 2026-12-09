@@ -1,0 +1,200 @@
+---
+title: "ERP migráció régi rendszerből: adatátvétel veszteség nélkül"
+description: "Az ERP migráció régi rendszerből akkor sikeres, ha az adatátvétel pontos. Tudja meg, hogyan egyeztethetők a nyitó egyenlegek és törzsadatok biztonságosan."
+slug: "erp-migracio-regi-rendszerbol-adatatvitel"
+lang: "hu"
+edward_article_id: "bb9c129c-8bf8-4071-b569-f6a63f96ee76"
+published_at: "2026-12-09T12:46:09.944Z"
+canonical_url: "https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel"
+tags: ["adatmigráció erp rendszerbe","erp rendszer váltás adatátvétel","törzsadatok migrálása","nyitó egyenlegek átvezetése","próbamigráció erp","régi szoftver kiváltása"]
+featured_image: "/content/blog/images/erp-migracio-regi-rendszerbol-adatatvitel-bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg"
+---
+
+Egy új ERP-rendszer annyit ér, amennyit az első munkanapon megtalálnak benne a könyvelők. Az ERP migráció régi rendszerből ezért nem pusztán informatikai költöztetés, hanem számviteli feladat is: a partnerek, a nyitó egyenlegek és a könyvelési előzmények döntik el, hogy a vezetés megbízik-e az új rendszer számaiban.
+
+## A legfontosabb tanulságok
+
+- A "veszteség nélküli" migráció ellenőrizhető feltétel: minden adatkörnél előre kijelölt egyeztetési pont van, és minden eltérés dokumentált.
+
+- A törzsadatok és a nyitó egyenlegek tulajdonosa az üzleti oldal, ezért a könyvelés és az adatgazdák aláírása a terv része.
+
+- A duplikált partnereket adószám és közösségi adószám alapján kell összevonni, mert a névazonosság önmagában megbízhatatlan.
+
+- A nyitó egyenlegeknél nincs tűrési tartomány: számláról számlára egyezniük kell a régi rendszer lezárt záró mérlegével.
+
+- Ha a próbamigrációk és a validálás nem zárultak le, a végleges átállás hónap- vagy negyedévvégi határra tolható.
+
+Ez az írás a módszertanra fókuszál. Végigmegyünk azon, mit érdemes átvinni és mit archiválni, hogyan tisztíthatók a törzsadatok, hogyan egyeztethetők a nyitó egyenlegek a záró mérleggel, és hogyan épül fel a többkörös próbamigráció. A példák a magyar gyakorlatból jönnek: számlarend, nyitott tételek, évváltás.
+
+## Az adatátvétel dönti el a régi szoftver kiváltásának sikerét
+
+A régi szoftver kiváltása akkor hoz üzleti előnyt, ha a törzsadatok, a nyitó egyenlegek és a könyvelési előzmények pontosan és visszakereshetően érkeznek meg az új rendszerbe, nem pedig akkor, ha a felület korszerűbb. Ha az első hónapzáráskor a vevői egyenlegek nem stimmelnek, a csapat hetekig a különbségeket keresi, és az új rendszer ígérete elhalványul.
+
+A "veszteség nélkül" cél ellenőrizhető feltétel, nem abszolút garancia. Azt jelenti, hogy minden adatkörnél van előre kijelölt egyeztetési pont, és minden eltérést megmagyarázunk és dokumentálunk, mielőtt továbblépünk.
+
+### Miért nem elég az adatok egyszerű átmásolása?
+
+A régi rendszer adatai a saját logikája szerint állnak össze: egyedi számlarendet, saját partnerkódokat és évek alatt felhalmozott kerülőmegoldásokat tartalmaznak. Az új rendszer más szerkezetű, ezért a puszta másolás ezeket a hibákat is átviszi, csak már nehezebben megtalálható helyen.
+
+Tipikus eset a vevő, aki a régi rendszerben több partnerkóddal és eltérő névírással szerepel. A nyitott tételek ilyenkor két partnerkártyán élnek tovább, és a vevői egyenleg sem lesz helyes. Az összevonást adószám és cím alapján érdemes egyeztetni, nem a név alapján.
+
+Az évváltás sem kivétel: a lezárt év eredményszámláinak átvezetése és az eredménytartalék kezelése külön döntést kíván. Ha Ön ezeket a pontokat a tervben előre rögzíti, az átállás menetrendszerűvé válik.
+
+## ERP-migráció tervezése: felelősségek és döntési pontok
+
+A migrációs projektek kockázata ritkán a technikai átvitelben rejlik. Gyakrabban a forrásadatok minőségéből adódik, és abból, hogy az üzleti oldal nem vállalja a jóváhagyás felelősségét. Ezért a könyvelés és az adatgazdák aláírása legyen a terv szerves része. A migráció ütemezését egyébként érdemes a teljes projekt keretében látni, ehhez a havi ütemterv egy ERP-bevezetéshez ad támpontot.
+
+### Felelősségi mátrix: ki mit hagy jóvá a migrációban
+
+A törzsadatok és a nyitó egyenlegek tulajdonosa elsősorban az üzleti oldal, nem kizárólag az IT. Az informatika betölti az adatot, de azt, hogy helyes-e, a könyvelésvezető és az adatgazda tudja eldönteni.
+
+Szerep
+Mit hagy jóvá
+
+Vezetői megbízó
+Cut-off dátum, go/no-go döntés, kockázatvállalás
+
+Projektvezető
+Ütemterv, próbamigrációs körök, eltérésnapló
+
+Könyvelésvezető
+Nyitó egyenlegek, számlarend-leképezés, validálási jegyzőkönyv
+
+Adatgazdák
+Partner-, termék- és készletadatok tisztasága
+
+IT
+Betöltő szkriptek, verziókezelés, visszalépési lépések
+
+Szoftverszállító
+Leképezési szabályok, betöltési sablonok, hibajavítás a betöltő oldalán
+
+Írásban három dolgot rögzítsen a tervben: a migrálandó adatkörök listáját, a lezárási határdátumot és a go/no-go feltételeit az aláírók nevével. Szóbeli megállapodásra ezeknél nem lehet építeni, mert a projekt közepén a szerepek és a határidők is mozognak.
+
+### Adatátvétel a régi rendszerből: mit migráljunk és mit archiváljunk
+
+Teljes részletességgel érdemes átvinni a partnereket, a termékeket, a készletet, a nyitott tételeket, az eszközöket és a nyitó egyenlegeket, mert ezekkel dolgozik a cég az első naptól. A lezárt évek részletes tételsora ezzel szemben jellemzően olvasható archívumban maradhat. A számviteli bizonylatok megőrzési kötelezettségére tekintettel (a számviteli törvény általában legalább nyolc évet ír elő) az archívumnak visszakereshetőnek kell lennie, de nem kell az új főkönyvben élnie.
+
+Minden adatkörnél rögzítse a cut-off határdátumot: melyik napig érvényes a régi rendszer állapota, és mi történik az utána keletkező tételekkel. Ezt verziózott dokumentumban vezesse, mert erre épül az ERP-rendszerváltás adatátvétele. A kereskedelmi cégeknél a partner-, termék- és készletadatok adják a legnagyobb tömeget, ehhez a kereskedelmi cégek ERP-választási szempontjai is adnak kapaszkodót.
+
+## Adattisztítás és törzsadatok: a tiszta indulás alapja
+
+Az adatmigráció az ERP-rendszerbe csak tiszta forrásra épülhet. A tisztítás a régi rendszerben kezdődik, nem az új betöltésekor, mert ott minden javítás már nehezebben követhető.
+
+### Törzsadatok tisztítása: duplikációk, kódok és mértékegységek
+
+A partnereknél a duplikált vevőket és szállítókat adószám és közösségi adószám alapján vonja össze. A névazonosság önmagában megbízhatatlan: a "Kovács és Társa Kft." és a "Kovács és Társa Kereskedelmi Kft." lehet ugyanaz a cég, de két különböző is.
+
+A termékeknél és a készletnél a cikkszámokat, a mértékegységeket és a raktári kódokat egységesítse. Ha ugyanaz a termék db-ban és darabban, vagy két cikkszámmal fut, a készletérték már az első leltárnál eltér.
+
+### Törzsadatok migrálása az új szerkezethez: összerendelés és szabályok
+
+A törzsadatok migrálását összerendelő táblázatra (mapping) építse. Ez rögzíti, hová kerül az új szerkezetben a régi számlarend, az áfakulcsok, az adónemek, a pénznemek és a raktárak, és ebből készülnek a betöltő szkriptek. Ha a táblázat hiányos, a szkript is az lesz, a hiba pedig csak a főkönyvi egyeztetésnél derül ki.
+
+A duplikátumkeresés gépi tanulással is segíthető, mert hasonlósági pontszámmal jelöli a gyanús párokat. A végső egyeztetést viszont mindig az adatgazda végzi: az eszköz javasol, az ember dönt.
+
+### Adatminőségi kapuk: mikor számít egy törzsadat-kör tisztának
+
+Az adatminőségi kapukat előre, a betöltés előtt határozza meg. Blokkolja az átvitelt például a hiányzó adószám egy aktív vevőnél, az ismeretlen áfakód vagy a két különböző mértékegységgel vezetett cikk. Tolerálható lehet a hiányzó másodlagos telefonszám vagy egy inaktív partner hiányos címe.
+
+Egy adatkör akkor kész, ha a blokkoló hibák száma nulla, a tolerált hibák listája dokumentált, és az adatgazda aláírta az átadást. Ez nem jelenti a tökéletes adatbázist, csak azt, hogy minden megmaradt hiba szándékos és ismert.
+
+## Nyitó egyenlegek és főkönyvi tételek: egyeztetés a záró mérleggel
+
+Itt dől el, hogy a könyvelés elfogadja-e az új rendszert. Ön a számokon keresztül látja, hogy a migráció sikerült-e, ezért ennél a szakasznál nincs helye kompromisszumnak.
+
+### Nyitó egyenlegek átvezetése: a záró mérleg a kiindulópont
+
+Az új rendszer nyitó egyenlegei akkor fogadhatók el, ha számláról számlára megegyeznek a régi rendszer lezárt záró mérlegével és főkönyvi egyenlegeivel. Az eltérésnek nincs tűrési tartománya: minden különbséget meg kell magyarázni, akár egy forintról van szó.
+
+A gyakorlatban a főkönyvi egyenlegeket számlánként vetjük össze az új rendszer nyitó adataival, majd a vevői, szállítói, bank-, pénztár- és eszközanalitikát tételes listával zárjuk le.
+
+### Nyitott tételek és analitikák: vevők, szállítók, bank, pénztár, eszközök
+
+A nyitott vevői és szállítói tételeket a számlaszámmal, a fizetési határidővel és a részteljesítésekkel együtt kell átvinni. Enélkül az első esedékességi lista és a behajtás is hibás lesz.
+
+A bank- és pénztáregyenleget kivonattal, illetve pénztárjelentéssel kell igazolni, vagyis a rendszer egyenlege mellé külső bizonylat is kerül. Az eszközöknél a beszerzési érték, a halmozott értékcsökkenés és a maradványérték hármasának egyeznie kell a főkönyvi értékkel és az eszköznyilvántartással is.
+
+Az analitika főkönyvi összege és a főkönyvi számla egyenlege akkor is egyezzen, ha az új rendszer a tételeket más bontásban tárolja.
+
+### Könyvelési tételek tisztítása: függő tételek és korrekciók
+
+Vannak tételek, amelyeket az átvitel előtt rendezni kell: a függő és átmeneti számlákon álló összegek, a duplán rögzített bizonylatok és a helytelen számlára könyvelt összegek. Ezeket a régi rendszerben javítsa sztornó- és korrekciós tételekkel, hogy a nyomvonal megmaradjon.
+
+Az új rendszerben kézzel igazítani nem szabad. Ha ott írjuk át az egyenleget, a régi és az új főkönyv eltér, a különbség pedig bizonyíthatatlanná válik egy későbbi ellenőrzésnél.
+
+Évváltásnál külön ellenőrizze az eredményszámlák lezárását és az eredménytartalék kezelését, mert a nyitó egyenleg ezen a ponton sérül a leggyakrabban.
+
+## Próbamigráció és validálás: többkörös futtatás az éles indulás előtt
+
+A próbamigráció ERP-rendszerben nem formaság. Itt derül ki, hogy a leképezési szabályok és a tisztított adatok együtt működnek-e, miközben a tévedés még semmibe sem kerül.
+
+### Próbamigrációk sorozata: ismételhető futtatás és naplózás
+
+Minden kör a forrásadatból, verziózott betöltő szkriptekkel fut újra. A hibát a forrásban vagy a leképezési szabályban javítjuk, az új rendszerben soha, és minden körről napló készül. Így a következő kör ugyanazt az eredményt adja, az eltérések pedig nyomon követhetők.
+
+Három-négy kör általában reális, de a számot nem a naptár, hanem az eredmény határozza meg: a következő körre akkor lépünk, ha az előző eltéréslistája lezárult.
+
+### Validálás: összesítő és számlaszintű egyeztetés
+
+A validálás két szinten zajlik. Összesítő szinten pivot-jellegű kimutatásokkal egyeztetjük a rekordszámokat, a vevői és szállítói egyenlegeket, a készletértéket és a főkönyvi forgalmakat. Számlaszinten kézzel ellenőrizzük a kiválasztott partnerek teljes tételsorát és néhány nyitott bizonylatot, kiegészítve a mérleg és a főkönyvi kivonat párhuzamos futtatásával.
+
+Az összesítő egyezés még nem bizonyítja, hogy minden tétel a helyén van, hiszen két hiba kiolthatja egymást. Ezért kell a mintavételes, kézi ellenőrzés is.
+
+### Üzleti elfogadás és visszalépési terv
+
+A go/no-go döntés feltételeit előre rögzítse. A nyitó egyenlegeknél nincs tűrési tartomány, a törzsadatoknál csak dokumentált kivétel lehet, az aláírók köre pedig előre ismert. Ha egy feltétel nem teljesül, a döntés "no-go", és ezt senkinek nem kell indokolnia.
+
+A visszalépési terv ugyanilyen fontos. A régi rendszer rövid ideig olvasható marad, a visszatérés lépéseit pedig előre kipróbálják, mert tartalék, amelyet még senki nem próbált ki, nem tekinthető tartaléknak.
+
+## ERP-rendszerváltás időzítése évváltáshoz: mit kell eldönteni 2027-re
+
+Ha az üzleti éve megegyezik a naptári évvel, a 2027-es évváltás három héten belül itt van. Az alábbi szempontok ezért most időszerűek, és Önnek már most döntenie kell, melyik határpontot célozza.
+
+### Miért kínálkozik az évváltás átállási pontnak
+
+Az évváltás tiszta határdátumot ad, és a nyitó egyenlegek a régi év lezárt számaira épülhetnek. Nincs félbehagyott időszak, amelyet két rendszerben kellene követni.
+
+Az évváltásnál a próbamigrációk előzetes egyenlegekkel futnak, a végleges nyitó egyenlegek a régi év lezárása után kerülnek be, az utolsó ellenőrzött körre pedig közvetlenül az indulás előtt kerül sor.
+
+A kockázat is valós: az éves zárás és a beszámolókészítés egybeesik az átállással, így ugyanaz a csapat két nagy feladaton dolgozik egyszerre.
+
+### Ha a 2027-es indulás szűk: alternatív határpontok
+
+Ha a próbamigrációk és a validálás még nem zárultak le, ne erőltesse a januári indulást. A végleges átállás hónap- vagy negyedévvégi határra is tolható, a régi rendszer pedig addig marad a hivatalos forrás. Egy ellenőrzött, későbbi indulás olcsóbb kockázat, mint egy sietve betöltött nyitó egyenleg.
+
+Ebben az esetben is érdemes most lezárni a felelősségi mátrixot és a cut-off szabályt, hogy 2027 elején a munka a próbakörökkel folytatódhasson.
+
+## Összegzés: ellenőrzött átállás és következő lépés
+
+A veszteség nélküli átvitel három pilléren áll: tiszta törzsadatokon, a záró mérleggel egyeztetett nyitó egyenlegeken és ismételhető próbamigráción. Ha ezek megvannak, az átállás ellenőrizhető, nem pedig bizakodásra épül.
+
+### Ingyenes konzultáció és szoftverdemó a migrációs tervről
+
+Ha szívesen átbeszélné a saját adatkörét, munkatársunk az ingyenes konzultáció keretében átnézi a migrációs tervet és a régi rendszer adatait. Ezt követően szoftverdemón bemutatjuk a megoldásainkat és az együttműködés lehetőségeit. Örömmel állunk rendelkezésére, amikor Önnek megfelel.
+
+## Gyakran ismételt kérdések
+
+### Hány próbamigrációs kör szükséges egy ERP-váltásnál?
+
+Általában három-négy kör reális, de a számot az eredmény dönti el. A következő körre akkor lépünk, ha az előző eltéréslistája lezárult, és a nyitó egyenlegek egyeznek a záró mérleggel.
+
+### Mit tegyek, ha a régi rendszerben hibás tételek vannak?
+
+Javítsa őket a régi rendszerben sztornó- és korrekciós tétellel, így a nyomvonal megmaradik. Az új rendszerben kézzel igazítani nem szabad, mert a két főkönyv közötti különbség később nem bizonyítható.
+
+### Minden történeti adatot át kell vinni az új rendszerbe?
+
+Nem. A partnereket, termékeket, készletet, nyitott tételeket, eszközöket és nyitó egyenlegeket érdemes teljes részletességgel átvinni. A lezárt évek részletes tételei olvasható archívumban maradhatnak, ha a számviteli megőrzési kötelezettség teljesül.
+
+### Ki hagyja jóvá a nyitó egyenlegeket?
+
+A könyvelésvezető, a vezetői megbízó jóváhagyásával. Az IT betölti az adatot, de a helyességét az üzleti oldal igazolja, ezért az aláírók körét a tervben előre rögzítjük.
+
+### Mi a teendő, ha a 2027-es évváltásra nem készülünk el?
+
+Tolja a végleges átállást hónap- vagy negyedévvégi határra. A régi rendszer addig marad a hivatalos forrás, a próbamigrációk pedig előzetes egyenlegekkel folytatódhatnak.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel](https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel)

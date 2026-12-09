@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERP Migration from an Old System: Data Transfer Without Loss | SmartERP Blog</title>
+    <meta name="description" content="An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely." />
+    <link rel="canonical" href="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" />
+    <link rel="alternate" hreflang="hu" href="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" />
+    <link rel="alternate" hreflang="en" href="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" />
+    <link rel="alternate" hreflang="de" href="https://smarterp.hu/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" />
+    <link rel="alternate" hreflang="es" href="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SmartERP Solutions" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="ERP Migration from an Old System: Data Transfer Without Loss" />
+    <meta property="og:description" content="An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely." />
+    <meta property="og:url" content="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" />
+    <meta property="og:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ERP Migration from an Old System: Data Transfer Without Loss" />
+    <meta name="twitter:description" content="An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely." />
+    <meta name="twitter:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/styles.css" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/theme.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ERP Migration from an Old System: Data Transfer Without Loss","description":"An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely.","inLanguage":"en","url":"https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss","datePublished":"2026-12-09T12:46:09.944Z","dateModified":"2026-12-09T12:46:11.463Z","keywords":"Data Migration to an ERP System, ERP System Migration: Data Transfer, Migration of Master Data, Posting of Opening Balances, ERP trial migration, Replacing Old Software","image":"https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg","publisher":{"@type":"Organization","name":"SmartERP Solutions","url":"https://smarterp.hu"}}</script>
+    <style>
+      /* Fallback tokens & unlayered prose typography aligned with https://www.smarterp.hu/theme.css */
+      :root {
+        --smarterp-hero-bg: #1e4a81;
+        --smarterp-hero-to: #2563eb;
+        --smarterp-bg-page: #F8FAFC;
+        --smarterp-bg-card: #FFFFFF;
+        --smarterp-bg-elevated: #F1F5F9;
+        --smarterp-border: rgba(15, 23, 42, 0.08);
+        --smarterp-accent: #2563eb;
+        --smarterp-cta-from: #2563eb;
+        --smarterp-cta-to: #1d4ed8;
+        --smarterp-text-primary: #0F172A;
+        --smarterp-text-secondary: #334155;
+        --smarterp-text-muted: #475569;
+        --smarterp-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--smarterp-bg-page); color: var(--smarterp-text-primary); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; }
+      .smarterp-hero { background: linear-gradient(135deg, var(--smarterp-hero-bg) 0%, var(--smarterp-hero-to) 100%); color: #FFFFFF; padding: 48px 24px; }
+      .smarterp-card { background: var(--smarterp-bg-card); border: 1px solid var(--smarterp-border); border-radius: 12px; box-shadow: var(--smarterp-card-shadow); padding: 36px; }
+      .smarterp-prose h2 { color: var(--smarterp-text-primary); font-size: 1.45rem; font-weight: 700; line-height: 1.3; margin: 2rem 0 0.75rem; }
+      .smarterp-prose h3 { color: var(--smarterp-text-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: 1.5rem 0 0.5rem; }
+      .smarterp-prose p { color: var(--smarterp-text-secondary); margin: 0 0 1.15rem; }
+      .smarterp-prose ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose li { margin-bottom: 0.45rem; }
+      .smarterp-prose strong { font-weight: 700; color: var(--smarterp-text-primary); }
+      .smarterp-prose a { color: var(--smarterp-accent); text-decoration: underline; }
+      .smarterp-prose blockquote { margin: 1.5rem 0; padding: 16px 20px; background: var(--smarterp-bg-elevated); border-left: 4px solid var(--smarterp-accent); border-radius: 8px; font-style: italic; }
+      .smarterp-cta-btn { display: inline-block; background: linear-gradient(to right, var(--smarterp-cta-from), var(--smarterp-cta-to)); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.875rem; padding: 10px 18px; border-radius: 8px; }
+      @media print {
+        @page { size: A4; margin: 14mm 12mm; }
+        body { background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .smarterp-no-print { display: none !important; }
+        .smarterp-hero { border-radius: 10px; padding: 32px 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header style="background:#FFFFFF;border-bottom:1px solid var(--smarterp-border);">
+      <div style="max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <a href="/en/blog" class="nav-brand-link" style="display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;color:#0F172A;text-decoration:none;">
+          <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:12px;background:linear-gradient(to right,#1e4a81,#2563eb);box-shadow:0 1px 2px rgba(0,0,0,0.06);border-style:none;">
+            <img src="https://www.smarterp.hu/assets/aistudio/SmartERPlogo_GoogleAIS_31cb88c8_c97e1a80.webp" alt="SmartERP customized enterprise solutions" style="height:48px;width:auto;max-width:none;object-fit:contain;display:block;" />
+          </span>
+          <span>Blog</span>
+        </a>
+        <div class="smarterp-no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><a href="/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">HU</a><a href="/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#2563EB;color:#FFFFFF;border-color:#2563EB;">EN</a><a href="/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">DE</a><a href="/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">ES</a></div>
+      </div>
+    </header>
+    <section class="smarterp-hero">
+      <div style="max-width:820px;margin:0 auto;">
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.82);margin-bottom:12px;">
+          English (EN) &middot; 2026-12-09
+        </div>
+        <h1 style="margin:0 0 12px;font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.18;">ERP Migration from an Old System: Data Transfer Without Loss</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.9);">An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely.</p>
+      </div>
+    </section>
+    <main style="max-width:820px;margin:-24px auto 56px;padding:0 20px;">
+      <article class="smarterp-card">
+        <div class="smarterp-no-print" style="margin-bottom:20px;">
+          <a href="/en/blog" style="font-size:0.875rem;font-weight:600;color:#2563EB;text-decoration:none;">&larr; Back to SmartERP Blog</a>
+        </div>
+        <img src="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" alt="ERP Migration from an Old System: Data Transfer Without Loss" referrerpolicy="no-referrer" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin-bottom:24px;" />
+        <div class="smarterp-prose"><p>A new ERP system is only as valuable as what the accountants find in it on the first day of work. ERP migration from an old system is therefore not merely an IT migration, but also an accounting task: business partners, opening balances, and accounting history determine whether management trusts the numbers in the new system.</p>
+<h2>Key Lessons Learned</h2>
+<ul>
+<li>A “loss-free” migration is a verifiable condition: there are pre-designated reconciliation points for every data set, and every discrepancy is documented.</li>
+<li>The business side owns the master data and opening balances, so signatures from accounting and data owners are part of the plan.</li>
+<li>Duplicate partners must be merged based on tax ID and VAT numbers, as name matching alone is unreliable.</li>
+<li>There is no tolerance range for opening balances: they must match account by account with the closed balance sheet from the old system.</li>
+<li>If the test migrations and validation have not been completed, the final migration can be postponed until the end of the month or quarter.</li>
+</ul>
+<p>This article focuses on the methodology. We’ll go over what should be transferred and what should be archived, how master data can be cleaned, how opening balances can be reconciled with the closing balance sheet, and how a multi-round test migration is structured. The examples are drawn from Hungarian practice: chart of accounts, open items, and year-end closing.</p>
+<h2>Data migration determines the success of replacing the old software</h2>
+<p>Replacing the old software brings business benefits only if the master data, opening balances, and accounting history are transferred to the new system accurately and in a traceable manner—not simply because the interface is more modern. If customer balances don’t match during the first month-end closing, the team will spend weeks searching for discrepancies, and the promise of the new system will fade.</p>
+<p>The “zero loss” goal is a verifiable condition, not an absolute guarantee. It means that for every data set, there is a predefined reconciliation point, and we explain and document every discrepancy before moving forward.</p>
+<h3>Why isn’t simply copying the data enough?</h3>
+<p>Data from the old system is organized according to its own logic: it contains a unique account structure, proprietary partner codes, and workarounds accumulated over the years. The new system has a different structure, so simply copying the data carries these errors over as well—only now they’re harder to find.</p>
+<p>A typical example is a customer who appears in the old system with multiple partner codes and different spellings of their name. In such cases, open items will continue to exist on two partner cards, and the customer’s balance will be incorrect. It’s best to reconcile records based on tax ID and address, not on the name.</p>
+<p>The year-end transition is no exception: transferring the income statements from the closed year and managing retained earnings require separate decisions. If you outline these points in advance in your plan, the transition will proceed according to schedule.</p>
+<h2>Planning an ERP Migration: Responsibilities and Decision Points</h2>
+<p>The risk in migration projects rarely lies in the technical transfer itself. More often, it stems from the quality of the source data and the fact that the business side does not take responsibility for approval. Therefore, the signatures of the accounting department and data owners should be an integral part of the plan. It’s also worth viewing the migration schedule within the context of the entire project; a <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-bevezetes-lepesei-utemterv-kkv">monthly schedule for an ERP implementation</a> provides a useful reference point for this.</p>
+<h3>Responsibility Matrix: Who Approves What During Migration</h3>
+<p>The business side—not exclusively IT—is primarily responsible for master data and opening balances. IT loads the data, but it is up to the accounting manager and the data owner to determine whether it is correct.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>What is approved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executive Sponsor</td>
+<td>Cut-off date, go/no-go decision, risk-taking</td>
+</tr>
+<tr>
+<td>Project Manager</td>
+<td>Schedule, test migration cycles, deviation log</td>
+</tr>
+<tr>
+<td>Accounting Manager</td>
+<td>Opening balances, chart of accounts mapping, validation report</td>
+</tr>
+<tr>
+<td>Data Owners</td>
+<td>Accuracy of partner, product, and inventory data</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>Import scripts, version control, rollback procedures</td>
+</tr>
+<tr>
+<td>Software vendor</td>
+<td>Mapping rules, import templates, error correction on the import side</td>
+</tr>
+</tbody>
+</table>
+<p>In writing, specify three things in the plan: the list of data sets to be migrated, the completion deadline, and the go/no-go criteria, along with the names of the signatories. You cannot rely on verbal agreements for these, because roles and deadlines are subject to change even in the middle of the project.</p>
+<h3>Data Transfer from the Old System: What to Migrate and What to Archive</h3>
+<p>It’s worth transferring partners, products, inventory, open items, assets, and opening balances in full detail, as the company will be working with these from day one. In contrast, the detailed line items for closed fiscal years can typically remain in the archive. Given the legal requirement to retain accounting documents (the Accounting Act generally mandates a retention period of at least eight years), the archive must be searchable but does not need to be maintained in the new general ledger.</p>
+<p>For each data set, record the cut-off date: the last day the old system’s data is valid, and what happens to entries generated after that date. Maintain this information in a version-controlled document, as the data migration for the ERP system transition is based on it. For trading companies, partner, product, and inventory data make up the bulk of the data; <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-rendszer-kereskedelmi-cegeknek-valasztas">the ERP selection criteria for trading companies</a> also provide guidance in this regard.</p>
+<h2>Data Cleansing and Master Data: The Foundation for a Clean Start</h2>
+<p>Data migration into the ERP system can only be based on clean source data. The cleansing process begins in the old system, not when the data is loaded into the new one, because once in the new system, it becomes much harder to track any corrections.</p>
+<h3>Master data cleansing: duplicates, codes, and units of measure</h3>
+<p>For business partners, merge duplicate customers and suppliers based on tax ID and VAT number. Name similarity alone is unreliable: “Kovács és Társa Kft.” and “Kovács és Társa Kereskedelmi Kft.” could be the same company, or they could be two different ones.</p>
+<p>For products and inventory, standardize item numbers, units of measure, and warehouse codes. If the same product is listed in “pcs” and “units” or under two different item numbers, the inventory value will already differ in the first inventory count.</p>
+<h3>Migrating Master Data to the New Structure: Mapping and Rules</h3>
+<p>Base the migration of master data on a mapping table. This table specifies where the old account structure, VAT rates, tax types, currencies, and warehouses will be placed in the new structure, and the import scripts are generated based on this. If the table is incomplete, the script will be as well, and the error will only become apparent during general ledger reconciliation.</p>
+<p>Machine learning can also assist with duplicate detection, as it flags suspicious pairs with a similarity score. The final reconciliation, however, is always performed by the data owner: the tool makes suggestions, but the person makes the decision.</p>
+<h3>Data Quality Gates: When Is a Master Data Set Considered Clean?</h3>
+<p>Data quality gates are defined in advance, before data is loaded. For example, the system blocks the transfer if an active customer is missing a tax ID number, has an unknown VAT code, or if an item is recorded with two different units of measure. A missing secondary phone number or an incomplete address for an inactive partner may be tolerated.</p>
+<p>A data set is considered complete when the number of blocking errors is zero, the list of tolerated errors is documented, and the data owner has signed off on the transfer. This does not mean the database is perfect; it simply means that any remaining errors are intentional and known.</p>
+<h2>Opening Balances and General Ledger Entries: Reconciliation with the Closing Balance Sheet</h2>
+<p>This is where it is determined whether the accounting department will accept the new system. You can tell from the numbers whether the migration was successful, so there is no room for compromise at this stage.</p>
+<h3>Transferring opening balances: the closing balance sheet is the starting point</h3>
+<p>The opening balances in the new system are acceptable only if they match, account by account, the closed closing balance sheet and general ledger balances of the old system. There is no tolerance range for discrepancies: every difference must be explained, even if it amounts to just one forint.</p>
+<p>In practice, we compare the general ledger balances account by account with the opening data of the new system, then close out the customer, vendor, bank, cash, and asset ledgers with itemized lists.</p>
+<h3>Open Items and Analyses: Customers, Suppliers, Bank, Cash, Assets</h3>
+<p>Open customer and vendor items must be carried over along with the account number, payment due date, and partial payments. Without this, the first due date list and the collection process will be incorrect.</p>
+<p>Bank and cash balances must be verified with a bank statement or cash report; in other words, an external document must accompany the system’s balance. For assets, the sum of the acquisition cost, accumulated depreciation, and residual value must match both the general ledger value and the asset register.</p>
+<p>The general ledger total for the analytical account and the general ledger account balance must match even if the new system stores the items under a different breakdown.</p>
+<h3>Cleaning Up Accounting Entries: Pending Items and Adjustments</h3>
+<p>There are entries that must be resolved before the transfer: amounts in suspense and transitional accounts, duplicate entries, and amounts posted to the wrong account. Correct these in the old system using reversal and adjustment entries to preserve the audit trail.</p>
+<p>Do not make manual adjustments in the new system. If you re-enter the balance there, the old and new general ledgers will differ, and the discrepancy will become unverifiable during a later audit.</p>
+<p>At the year-end, check the closing of the income statements and the handling of retained earnings separately, as the opening balance is most often compromised at this point.</p>
+<h2>Test Migration and Validation: Multiple Runs Before Going Live</h2>
+<p>A test migration in an ERP system is not just a formality. This is where you find out whether the mapping rules and the cleaned data work together, while any errors still cost nothing.</p>
+<h3>Series of test migrations: repeatable runs and logging</h3>
+<p>Each round is rerun from the source data using versioned import scripts. We correct errors in the source or in the mapping rules—never in the new system—and a log is generated for every round. This ensures that the next round yields the same result, and any discrepancies can be tracked.</p>
+<p>Three to four cycles are generally realistic, but the number is determined not by the schedule but by the results: we move on to the next cycle once the list of discrepancies from the previous one has been resolved.</p>
+<h3>Validation: Summary-Level and Invoice-Level Reconciliation</h3>
+<p>Validation takes place on two levels. At the summary level, we reconcile record counts, customer and supplier balances, inventory value, and general ledger transactions using pivot-style reports. At the account level, we manually check the entire line items for selected partners and a few open documents, supplemented by running the balance sheet and general ledger statements in parallel.</p>
+<p>A summary reconciliation does not yet prove that every line item is correct, as two errors can cancel each other out. This is why a sample-based, manual audit is also necessary.</p>
+<h3>Business Acceptance and Fallback Plan</h3>
+<p>Establish the criteria for the go/no-go decision in advance. There is no tolerance range for opening balances; for master data, only documented exceptions are allowed; and the group of signatories is known in advance. If a condition is not met, the decision is “no-go,” and no one needs to justify it.</p>
+<p>The fallback plan is just as important. The old system will remain accessible for a short time, and the steps for reverting back will be tested in advance, because a contingency plan that no one has ever tested cannot be considered a contingency plan.</p>
+<h2>Timing an ERP System Migration for the Year-End Transition: What Needs to Be Decided by 2027</h2>
+<p>If your fiscal year aligns with the calendar year, the 2027 year-end is just three weeks away. The following considerations are therefore timely, and you must decide now which milestone to aim for.</p>
+<h3>Why the year-end transition is an ideal cutoff point</h3>
+<p>The year-end provides a clear cutoff date, and opening balances can be based on the closed figures from the previous year. There are no incomplete periods that would need to be tracked in two systems.</p>
+<p>At the year-end, test migrations run with preliminary balances; the final opening balances are entered after the old year is closed, and the final verification round takes place immediately before go-live.</p>
+<p>There is also a real risk: the year-end closing and financial reporting coincide with the migration, so the same team is working on two major tasks at the same time.</p>
+<h3>If the January 2027 launch deadline is tight: alternative milestones</h3>
+<p>If the test migrations and validation are not yet complete, do not force a January launch. The final migration can be postponed to the end of a month or quarter, and the old system will remain the official source until then. A controlled, later launch is a lower-risk option than a hastily populated initial balance.</p>
+<p>In this case as well, it’s worth finalizing the responsibility matrix and the cut-off rule now so that work can continue with test runs in early 2027.</p>
+<h2>Summary: Controlled Transition and Next Steps</h2>
+<p>A loss-free migration rests on three pillars: clean master data, opening balances reconciled with the closing balance sheet, and repeatable test migrations. Once these are in place, the migration is verifiable rather than based on mere hope.</p>
+<h3>Free consultation and software demo on the migration plan</h3>
+<p>If you’d like to discuss your specific data set, one of our team members will review the migration plan and the data from your legacy system during a <a href="https://www.smarterp.hu/hu/demo-igenyles/index.html">free consultation</a>. Following that, we’ll present our solutions and opportunities for collaboration through a software demo. We’re happy to assist you at your convenience.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>How many trial migration cycles are needed for an ERP migration?</h3>
+<p>Generally, three to four rounds are realistic, but the actual number depends on the results. We move on to the next round once the discrepancy list from the previous round has been resolved and the opening balances match the closing balance sheet.</p>
+<h3>What should I do if there are incorrect entries in the old system?</h3>
+<p>Correct them in the old system using reversal and adjustment entries so that the audit trail remains intact. Do not make manual adjustments in the new system, because discrepancies between the two general ledgers cannot be verified later.</p>
+<h3>Do I need to transfer all historical data to the new system?</h3>
+<p>No. It is advisable to transfer partners, products, inventory, open items, assets, and opening balances in full detail. Detailed entries for closed fiscal years may remain in a readable archive, provided that accounting retention requirements are met.</p>
+<h3>Who approves the opening balances?</h3>
+<p>The bookkeeper, with the approval of management. The IT department enters the data, but the business side verifies its accuracy; therefore, the list of signatories is specified in advance in the plan.</p>
+<h3>What should we do if we are not ready for the 2027 year-end transition?</h3>
+<p>Postpone the final migration to the end of a month or quarter. The old system will remain the official source until then, and test migrations can continue using preliminary balances.</p></div>
+        <div style="margin-top:32px;padding:20px 24px;border-radius:10px;background:#F1F5F9;border:1px solid #CBD5E1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div style="font-size:0.85rem;color:#334155;">
+            <strong>SmartERP Canonical URL:</strong><br />
+            <span style="font-family:monospace;font-size:0.8rem;">https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss</span>
+          </div>
+          <a href="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" class="smarterp-cta-btn">Read live article on SmartERP &rarr;</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+---
+title: "ERP Migration from an Old System: Data Transfer Without Loss"
+description: "An ERP migration from an old system is successful only if the data transfer is accurate. Learn how to reconcile opening balances and master data securely."
+slug: "erp-migration-from-an-old-system-data-transfer-without-loss"
+lang: "en"
+edward_article_id: "bb9c129c-8bf8-4071-b569-f6a63f96ee76"
+published_at: "2026-12-09T12:46:09.944Z"
+canonical_url: "https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss"
+tags: ["Data Migration to an ERP System","ERP System Migration: Data Transfer","Migration of Master Data","Posting of Opening Balances","ERP trial migration","Replacing Old Software"]
+featured_image: "/content/blog/images/erp-migracio-regi-rendszerbol-adatatvitel-bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg"
+---
+
+A new ERP system is only as valuable as what the accountants find in it on the first day of work. ERP migration from an old system is therefore not merely an IT migration, but also an accounting task: business partners, opening balances, and accounting history determine whether management trusts the numbers in the new system.
+
+## Key Lessons Learned
+
+- A “loss-free” migration is a verifiable condition: there are pre-designated reconciliation points for every data set, and every discrepancy is documented.
+
+- The business side owns the master data and opening balances, so signatures from accounting and data owners are part of the plan.
+
+- Duplicate partners must be merged based on tax ID and VAT numbers, as name matching alone is unreliable.
+
+- There is no tolerance range for opening balances: they must match account by account with the closed balance sheet from the old system.
+
+- If the test migrations and validation have not been completed, the final migration can be postponed until the end of the month or quarter.
+
+This article focuses on the methodology. We’ll go over what should be transferred and what should be archived, how master data can be cleaned, how opening balances can be reconciled with the closing balance sheet, and how a multi-round test migration is structured. The examples are drawn from Hungarian practice: chart of accounts, open items, and year-end closing.
+
+## Data migration determines the success of replacing the old software
+
+Replacing the old software brings business benefits only if the master data, opening balances, and accounting history are transferred to the new system accurately and in a traceable manner—not simply because the interface is more modern. If customer balances don’t match during the first month-end closing, the team will spend weeks searching for discrepancies, and the promise of the new system will fade.
+
+The “zero loss” goal is a verifiable condition, not an absolute guarantee. It means that for every data set, there is a predefined reconciliation point, and we explain and document every discrepancy before moving forward.
+
+### Why isn’t simply copying the data enough?
+
+Data from the old system is organized according to its own logic: it contains a unique account structure, proprietary partner codes, and workarounds accumulated over the years. The new system has a different structure, so simply copying the data carries these errors over as well—only now they’re harder to find.
+
+A typical example is a customer who appears in the old system with multiple partner codes and different spellings of their name. In such cases, open items will continue to exist on two partner cards, and the customer’s balance will be incorrect. It’s best to reconcile records based on tax ID and address, not on the name.
+
+The year-end transition is no exception: transferring the income statements from the closed year and managing retained earnings require separate decisions. If you outline these points in advance in your plan, the transition will proceed according to schedule.
+
+## Planning an ERP Migration: Responsibilities and Decision Points
+
+The risk in migration projects rarely lies in the technical transfer itself. More often, it stems from the quality of the source data and the fact that the business side does not take responsibility for approval. Therefore, the signatures of the accounting department and data owners should be an integral part of the plan. It’s also worth viewing the migration schedule within the context of the entire project; a monthly schedule for an ERP implementation provides a useful reference point for this.
+
+### Responsibility Matrix: Who Approves What During Migration
+
+The business side—not exclusively IT—is primarily responsible for master data and opening balances. IT loads the data, but it is up to the accounting manager and the data owner to determine whether it is correct.
+
+Role
+What is approved
+
+Executive Sponsor
+Cut-off date, go/no-go decision, risk-taking
+
+Project Manager
+Schedule, test migration cycles, deviation log
+
+Accounting Manager
+Opening balances, chart of accounts mapping, validation report
+
+Data Owners
+Accuracy of partner, product, and inventory data
+
+IT
+Import scripts, version control, rollback procedures
+
+Software vendor
+Mapping rules, import templates, error correction on the import side
+
+In writing, specify three things in the plan: the list of data sets to be migrated, the completion deadline, and the go/no-go criteria, along with the names of the signatories. You cannot rely on verbal agreements for these, because roles and deadlines are subject to change even in the middle of the project.
+
+### Data Transfer from the Old System: What to Migrate and What to Archive
+
+It’s worth transferring partners, products, inventory, open items, assets, and opening balances in full detail, as the company will be working with these from day one. In contrast, the detailed line items for closed fiscal years can typically remain in the archive. Given the legal requirement to retain accounting documents (the Accounting Act generally mandates a retention period of at least eight years), the archive must be searchable but does not need to be maintained in the new general ledger.
+
+For each data set, record the cut-off date: the last day the old system’s data is valid, and what happens to entries generated after that date. Maintain this information in a version-controlled document, as the data migration for the ERP system transition is based on it. For trading companies, partner, product, and inventory data make up the bulk of the data; the ERP selection criteria for trading companies also provide guidance in this regard.
+
+## Data Cleansing and Master Data: The Foundation for a Clean Start
+
+Data migration into the ERP system can only be based on clean source data. The cleansing process begins in the old system, not when the data is loaded into the new one, because once in the new system, it becomes much harder to track any corrections.
+
+### Master data cleansing: duplicates, codes, and units of measure
+
+For business partners, merge duplicate customers and suppliers based on tax ID and VAT number. Name similarity alone is unreliable: “Kovács és Társa Kft.” and “Kovács és Társa Kereskedelmi Kft.” could be the same company, or they could be two different ones.
+
+For products and inventory, standardize item numbers, units of measure, and warehouse codes. If the same product is listed in “pcs” and “units” or under two different item numbers, the inventory value will already differ in the first inventory count.
+
+### Migrating Master Data to the New Structure: Mapping and Rules
+
+Base the migration of master data on a mapping table. This table specifies where the old account structure, VAT rates, tax types, currencies, and warehouses will be placed in the new structure, and the import scripts are generated based on this. If the table is incomplete, the script will be as well, and the error will only become apparent during general ledger reconciliation.
+
+Machine learning can also assist with duplicate detection, as it flags suspicious pairs with a similarity score. The final reconciliation, however, is always performed by the data owner: the tool makes suggestions, but the person makes the decision.
+
+### Data Quality Gates: When Is a Master Data Set Considered Clean?
+
+Data quality gates are defined in advance, before data is loaded. For example, the system blocks the transfer if an active customer is missing a tax ID number, has an unknown VAT code, or if an item is recorded with two different units of measure. A missing secondary phone number or an incomplete address for an inactive partner may be tolerated.
+
+A data set is considered complete when the number of blocking errors is zero, the list of tolerated errors is documented, and the data owner has signed off on the transfer. This does not mean the database is perfect; it simply means that any remaining errors are intentional and known.
+
+## Opening Balances and General Ledger Entries: Reconciliation with the Closing Balance Sheet
+
+This is where it is determined whether the accounting department will accept the new system. You can tell from the numbers whether the migration was successful, so there is no room for compromise at this stage.
+
+### Transferring opening balances: the closing balance sheet is the starting point
+
+The opening balances in the new system are acceptable only if they match, account by account, the closed closing balance sheet and general ledger balances of the old system. There is no tolerance range for discrepancies: every difference must be explained, even if it amounts to just one forint.
+
+In practice, we compare the general ledger balances account by account with the opening data of the new system, then close out the customer, vendor, bank, cash, and asset ledgers with itemized lists.
+
+### Open Items and Analyses: Customers, Suppliers, Bank, Cash, Assets
+
+Open customer and vendor items must be carried over along with the account number, payment due date, and partial payments. Without this, the first due date list and the collection process will be incorrect.
+
+Bank and cash balances must be verified with a bank statement or cash report; in other words, an external document must accompany the system’s balance. For assets, the sum of the acquisition cost, accumulated depreciation, and residual value must match both the general ledger value and the asset register.
+
+The general ledger total for the analytical account and the general ledger account balance must match even if the new system stores the items under a different breakdown.
+
+### Cleaning Up Accounting Entries: Pending Items and Adjustments
+
+There are entries that must be resolved before the transfer: amounts in suspense and transitional accounts, duplicate entries, and amounts posted to the wrong account. Correct these in the old system using reversal and adjustment entries to preserve the audit trail.
+
+Do not make manual adjustments in the new system. If you re-enter the balance there, the old and new general ledgers will differ, and the discrepancy will become unverifiable during a later audit.
+
+At the year-end, check the closing of the income statements and the handling of retained earnings separately, as the opening balance is most often compromised at this point.
+
+## Test Migration and Validation: Multiple Runs Before Going Live
+
+A test migration in an ERP system is not just a formality. This is where you find out whether the mapping rules and the cleaned data work together, while any errors still cost nothing.
+
+### Series of test migrations: repeatable runs and logging
+
+Each round is rerun from the source data using versioned import scripts. We correct errors in the source or in the mapping rules—never in the new system—and a log is generated for every round. This ensures that the next round yields the same result, and any discrepancies can be tracked.
+
+Three to four cycles are generally realistic, but the number is determined not by the schedule but by the results: we move on to the next cycle once the list of discrepancies from the previous one has been resolved.
+
+### Validation: Summary-Level and Invoice-Level Reconciliation
+
+Validation takes place on two levels. At the summary level, we reconcile record counts, customer and supplier balances, inventory value, and general ledger transactions using pivot-style reports. At the account level, we manually check the entire line items for selected partners and a few open documents, supplemented by running the balance sheet and general ledger statements in parallel.
+
+A summary reconciliation does not yet prove that every line item is correct, as two errors can cancel each other out. This is why a sample-based, manual audit is also necessary.
+
+### Business Acceptance and Fallback Plan
+
+Establish the criteria for the go/no-go decision in advance. There is no tolerance range for opening balances; for master data, only documented exceptions are allowed; and the group of signatories is known in advance. If a condition is not met, the decision is “no-go,” and no one needs to justify it.
+
+The fallback plan is just as important. The old system will remain accessible for a short time, and the steps for reverting back will be tested in advance, because a contingency plan that no one has ever tested cannot be considered a contingency plan.
+
+## Timing an ERP System Migration for the Year-End Transition: What Needs to Be Decided by 2027
+
+If your fiscal year aligns with the calendar year, the 2027 year-end is just three weeks away. The following considerations are therefore timely, and you must decide now which milestone to aim for.
+
+### Why the year-end transition is an ideal cutoff point
+
+The year-end provides a clear cutoff date, and opening balances can be based on the closed figures from the previous year. There are no incomplete periods that would need to be tracked in two systems.
+
+At the year-end, test migrations run with preliminary balances; the final opening balances are entered after the old year is closed, and the final verification round takes place immediately before go-live.
+
+There is also a real risk: the year-end closing and financial reporting coincide with the migration, so the same team is working on two major tasks at the same time.
+
+### If the January 2027 launch deadline is tight: alternative milestones
+
+If the test migrations and validation are not yet complete, do not force a January launch. The final migration can be postponed to the end of a month or quarter, and the old system will remain the official source until then. A controlled, later launch is a lower-risk option than a hastily populated initial balance.
+
+In this case as well, it’s worth finalizing the responsibility matrix and the cut-off rule now so that work can continue with test runs in early 2027.
+
+## Summary: Controlled Transition and Next Steps
+
+A loss-free migration rests on three pillars: clean master data, opening balances reconciled with the closing balance sheet, and repeatable test migrations. Once these are in place, the migration is verifiable rather than based on mere hope.
+
+### Free consultation and software demo on the migration plan
+
+If you’d like to discuss your specific data set, one of our team members will review the migration plan and the data from your legacy system during a free consultation. Following that, we’ll present our solutions and opportunities for collaboration through a software demo. We’re happy to assist you at your convenience.
+
+## Frequently Asked Questions
+
+### How many trial migration cycles are needed for an ERP migration?
+
+Generally, three to four rounds are realistic, but the actual number depends on the results. We move on to the next round once the discrepancy list from the previous round has been resolved and the opening balances match the closing balance sheet.
+
+### What should I do if there are incorrect entries in the old system?
+
+Correct them in the old system using reversal and adjustment entries so that the audit trail remains intact. Do not make manual adjustments in the new system, because discrepancies between the two general ledgers cannot be verified later.
+
+### Do I need to transfer all historical data to the new system?
+
+No. It is advisable to transfer partners, products, inventory, open items, assets, and opening balances in full detail. Detailed entries for closed fiscal years may remain in a readable archive, provided that accounting retention requirements are met.
+
+### Who approves the opening balances?
+
+The bookkeeper, with the approval of management. The IT department enters the data, but the business side verifies its accuracy; therefore, the list of signatories is specified in advance in the plan.
+
+### What should we do if we are not ready for the 2027 year-end transition?
+
+Postpone the final migration to the end of a month or quarter. The old system will remain the official source until then, and test migrations can continue using preliminary balances.
+
+---
+
+**Read live article on SmartERP:** [https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss](https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss)

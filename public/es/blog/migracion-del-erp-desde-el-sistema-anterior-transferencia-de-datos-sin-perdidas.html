@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas | SmartERP Blog</title>
+    <meta name="description" content="La migración del ERP desde el sistema anterior solo tendrá éxito si la transferencia de datos es precisa. Descubre cómo conciliar de forma segura los saldos iniciales y los datos maestros." />
+    <link rel="canonical" href="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" />
+    <link rel="alternate" hreflang="hu" href="https://smarterp.hu/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" />
+    <link rel="alternate" hreflang="en" href="https://smarterp.hu/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" />
+    <link rel="alternate" hreflang="de" href="https://smarterp.hu/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" />
+    <link rel="alternate" hreflang="es" href="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="SmartERP Solutions" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas" />
+    <meta property="og:description" content="La migración del ERP desde el sistema anterior solo tendrá éxito si la transferencia de datos es precisa. Descubre cómo conciliar de forma segura los saldos iniciales y los datos maestros." />
+    <meta property="og:url" content="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" />
+    <meta property="og:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas" />
+    <meta name="twitter:description" content="La migración del ERP desde el sistema anterior solo tendrá éxito si la transferencia de datos es precisa. Descubre cómo conciliar de forma segura los saldos iniciales y los datos maestros." />
+    <meta name="twitter:image" content="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/styles.css" />
+    <link rel="stylesheet" href="https://www.smarterp.hu/theme.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas","description":"La migración del ERP desde el sistema anterior solo tendrá éxito si la transferencia de datos es precisa. Descubre cómo conciliar de forma segura los saldos iniciales y los datos maestros.","inLanguage":"es","url":"https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas","datePublished":"2026-12-09T12:46:09.944Z","dateModified":"2026-12-09T12:46:11.479Z","keywords":"migración de datos al sistema ERP, Transferencia de datos tras el cambio de sistema ERP, migración de datos maestros, Traspaso de los saldos iniciales, migración de prueba erp, sustitución del software antiguo","image":"https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg","publisher":{"@type":"Organization","name":"SmartERP Solutions","url":"https://smarterp.hu"}}</script>
+    <style>
+      /* Fallback tokens & unlayered prose typography aligned with https://www.smarterp.hu/theme.css */
+      :root {
+        --smarterp-hero-bg: #1e4a81;
+        --smarterp-hero-to: #2563eb;
+        --smarterp-bg-page: #F8FAFC;
+        --smarterp-bg-card: #FFFFFF;
+        --smarterp-bg-elevated: #F1F5F9;
+        --smarterp-border: rgba(15, 23, 42, 0.08);
+        --smarterp-accent: #2563eb;
+        --smarterp-cta-from: #2563eb;
+        --smarterp-cta-to: #1d4ed8;
+        --smarterp-text-primary: #0F172A;
+        --smarterp-text-secondary: #334155;
+        --smarterp-text-muted: #475569;
+        --smarterp-card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--smarterp-bg-page); color: var(--smarterp-text-primary); font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.7; }
+      .smarterp-hero { background: linear-gradient(135deg, var(--smarterp-hero-bg) 0%, var(--smarterp-hero-to) 100%); color: #FFFFFF; padding: 48px 24px; }
+      .smarterp-card { background: var(--smarterp-bg-card); border: 1px solid var(--smarterp-border); border-radius: 12px; box-shadow: var(--smarterp-card-shadow); padding: 36px; }
+      .smarterp-prose h2 { color: var(--smarterp-text-primary); font-size: 1.45rem; font-weight: 700; line-height: 1.3; margin: 2rem 0 0.75rem; }
+      .smarterp-prose h3 { color: var(--smarterp-text-primary); font-size: 1.2rem; font-weight: 700; line-height: 1.35; margin: 1.5rem 0 0.5rem; }
+      .smarterp-prose p { color: var(--smarterp-text-secondary); margin: 0 0 1.15rem; }
+      .smarterp-prose ul { list-style: disc; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose ol { list-style: decimal; padding-left: 1.5rem; margin: 0 0 1.15rem; color: var(--smarterp-text-secondary); }
+      .smarterp-prose li { margin-bottom: 0.45rem; }
+      .smarterp-prose strong { font-weight: 700; color: var(--smarterp-text-primary); }
+      .smarterp-prose a { color: var(--smarterp-accent); text-decoration: underline; }
+      .smarterp-prose blockquote { margin: 1.5rem 0; padding: 16px 20px; background: var(--smarterp-bg-elevated); border-left: 4px solid var(--smarterp-accent); border-radius: 8px; font-style: italic; }
+      .smarterp-cta-btn { display: inline-block; background: linear-gradient(to right, var(--smarterp-cta-from), var(--smarterp-cta-to)); color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 0.875rem; padding: 10px 18px; border-radius: 8px; }
+      @media print {
+        @page { size: A4; margin: 14mm 12mm; }
+        body { background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .smarterp-no-print { display: none !important; }
+        .smarterp-hero { border-radius: 10px; padding: 32px 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header style="background:#FFFFFF;border-bottom:1px solid var(--smarterp-border);">
+      <div style="max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <a href="/es/blog" class="nav-brand-link" style="display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:1rem;color:#0F172A;text-decoration:none;">
+          <span style="display:inline-flex;align-items:center;padding:4px 10px;border-radius:12px;background:linear-gradient(to right,#1e4a81,#2563eb);box-shadow:0 1px 2px rgba(0,0,0,0.06);border-style:none;">
+            <img src="https://www.smarterp.hu/assets/aistudio/SmartERPlogo_GoogleAIS_31cb88c8_c97e1a80.webp" alt="SmartERP customized enterprise solutions" style="height:48px;width:auto;max-width:none;object-fit:contain;display:block;" />
+          </span>
+          <span>Blog</span>
+        </a>
+        <div class="smarterp-no-print" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><a href="/hu/blog/erp-migracio-regi-rendszerbol-adatatvitel" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">HU</a><a href="/en/blog/erp-migration-from-an-old-system-data-transfer-without-loss" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">EN</a><a href="/de/blog/erp-migration-aus-dem-altsystem-datenubernahme-ohne-datenverlust" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#FFFFFF;color:#0F172A;border-color:#CBD5E1;">DE</a><a href="/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" style="padding:6px 12px;border-radius:6px;border:1px solid;font-size:12px;font-weight:600;text-decoration:none;background:#2563EB;color:#FFFFFF;border-color:#2563EB;">ES</a></div>
+      </div>
+    </header>
+    <section class="smarterp-hero">
+      <div style="max-width:820px;margin:0 auto;">
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.82);margin-bottom:12px;">
+          Español (ES) &middot; 2026-12-09
+        </div>
+        <h1 style="margin:0 0 12px;font-size:clamp(1.75rem,3.5vw,2.5rem);line-height:1.18;">Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas</h1>
+        <p style="margin:0;color:rgba(255,255,255,0.9);">La migración del ERP desde el sistema anterior solo tendrá éxito si la transferencia de datos es precisa. Descubre cómo conciliar de forma segura los saldos iniciales y los datos maestros.</p>
+      </div>
+    </section>
+    <main style="max-width:820px;margin:-24px auto 56px;padding:0 20px;">
+      <article class="smarterp-card">
+        <div class="smarterp-no-print" style="margin-bottom:20px;">
+          <a href="/es/blog" style="font-size:0.875rem;font-weight:600;color:#2563EB;text-decoration:none;">&larr; Volver al blog de SmartERP</a>
+        </div>
+        <img src="https://storage.meetedward.com/articles/bb9c129c-8bf8-4071-b569-f6a63f96ee76-1796801721615.jpg" alt="Migración del ERP desde el sistema anterior: transferencia de datos sin pérdidas" referrerpolicy="no-referrer" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin-bottom:24px;" />
+        <div class="smarterp-prose"><p>Un nuevo sistema ERP vale lo que los contables encuentren en él el primer día de trabajo. Por eso, la migración a un ERP desde un sistema antiguo no es solo un traslado informático, sino también una tarea contable: los socios, los saldos iniciales y el historial contable determinan si la dirección confía en las cifras del nuevo sistema.</p>
+<h2>Las lecciones más importantes</h2>
+<ul>
+<li>La migración «sin pérdidas» es una condición verificable: cada conjunto de datos cuenta con un punto de conciliación preestablecido y cada discrepancia queda documentada.</li>
+<li>El departamento comercial es el responsable de los datos maestros y los saldos iniciales, por lo que la firma de los responsables de contabilidad y de los datos forma parte del plan.</li>
+<li>Los socios duplicados deben fusionarse en función del número de identificación fiscal y del número de identificación fiscal de la UE, ya que la coincidencia de nombres por sí sola no es fiable.</li>
+<li>No hay margen de tolerancia en los saldos iniciales: deben coincidir, cuenta por cuenta, con el balance de cierre del antiguo sistema.</li>
+<li>Si las migraciones de prueba y la validación no han concluido, la transición definitiva puede aplazarse hasta el final del mes o del trimestre.</li>
+</ul>
+<p>Este artículo se centra en la metodología. Repasaremos qué conviene transferir y qué archivar, cómo se pueden depurar los datos maestros, cómo se pueden conciliar los saldos iniciales con el balance de cierre y cómo se estructura una migración de prueba en varias fases. Los ejemplos proceden de la práctica húngara: plan de cuentas, partidas abiertas y cambio de ejercicio.</p>
+<h2>La transferencia de datos es determinante para el éxito de la sustitución del software antiguo</h2>
+<p>La sustitución del software antiguo solo aporta ventajas empresariales si los datos maestros, los saldos iniciales y el historial contable se transfieren al nuevo sistema de forma precisa y con capacidad de rastreo, y no simplemente porque la interfaz sea más moderna. Si en el primer cierre mensual los saldos de los clientes no cuadran, el equipo pasará semanas buscando las diferencias y la promesa del nuevo sistema se desvanecerá.</p>
+<p>El objetivo de «sin pérdidas» es una condición verificable, no una garantía absoluta. Significa que cada conjunto de datos tiene un punto de conciliación preestablecido, y que explicamos y documentamos cada discrepancia antes de seguir adelante.</p>
+<h3>¿Por qué no basta con simplemente copiar los datos?</h3>
+<p>Los datos del sistema antiguo se organizan según su propia lógica: contienen un orden de contabilidad específico, códigos de interlocutor propios y soluciones provisionales acumuladas a lo largo de los años. El nuevo sistema tiene una estructura diferente, por lo que una mera copia traslada también estos errores, solo que a un lugar donde son más difíciles de detectar.</p>
+<p>Un caso típico es el de un cliente que, en el antiguo sistema, figura con varios códigos de interlocutor y con diferentes grafías de su nombre. En estos casos, las partidas pendientes se mantienen en dos fichas de interlocutor y el saldo del cliente tampoco será correcto. Conviene realizar la fusión basándose en el número de identificación fiscal y la dirección, no en el nombre.</p>
+<p>El cambio de año tampoco es una excepción: el traspaso de las cuentas de resultados del año cerrado y la gestión de las reservas de resultados requieren una decisión específica. Si se establecen estos puntos de antemano en el plan, la transición se llevará a cabo según lo previsto.</p>
+<h2>Planificación de la migración de un ERP: responsabilidades y puntos de decisión</h2>
+<p>El riesgo de los proyectos de migración rara vez radica en la transferencia técnica. Con mayor frecuencia se debe a la calidad de los datos de origen y a que el departamento comercial no asume la responsabilidad de la aprobación. Por ello, la firma de los responsables de contabilidad y de la gestión de datos debe formar parte integrante del plan. Por otra parte, conviene considerar la planificación de la migración en el marco del proyecto completo; para ello, el <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-bevezetes-lepesei-utemterv-kkv">calendario mensual de una implantación de ERP</a> sirve de referencia.</p>
+<h3>Matriz de responsabilidades: quién aprueba qué en la migración</h3>
+<p>Los responsables de los datos maestros y los saldos iniciales son, ante todo, el departamento comercial, no exclusivamente el de TI. El departamento de TI introduce los datos, pero son el jefe de contabilidad y el responsable de datos quienes pueden determinar si son correctos.</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>¿Quién da el visto bueno?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable directivo</td>
+<td>Fecha límite, decisión de seguir adelante o no, asunción de riesgos</td>
+</tr>
+<tr>
+<td>Jefe de proyecto</td>
+<td>Calendario, rondas de migración de prueba, registro de desviaciones</td>
+</tr>
+<tr>
+<td>Jefe de contabilidad</td>
+<td>Saldos iniciales, asignación de cuentas, acta de validación</td>
+</tr>
+<tr>
+<td>Responsables de datos</td>
+<td>Integridad de los datos de socios, productos y existencias</td>
+</tr>
+<tr>
+<td>TI</td>
+<td>Scripts de importación, gestión de versiones, pasos de reversión</td>
+</tr>
+<tr>
+<td>Proveedor de software</td>
+<td>Reglas de mapeo, plantillas de carga, corrección de errores por parte del proveedor de carga</td>
+</tr>
+</tbody>
+</table>
+<p>Deje constancia por escrito de tres cosas en el plan: la lista de conjuntos de datos que se van a migrar, la fecha límite de finalización y las condiciones de «adelante/no adelante», junto con los nombres de los firmantes. No se puede basar el proyecto en acuerdos verbales sobre estos puntos, ya que, a mitad del proyecto, tanto las funciones como los plazos pueden sufrir cambios.</p>
+<h3>Transferencia de datos del sistema antiguo: qué migrar y qué archivar</h3>
+<p>Conviene transferir con todo detalle los socios, los productos, el stock, las partidas abiertas, los activos y los saldos iniciales, ya que la empresa trabajará con ellos desde el primer día. Por el contrario, el detalle de las partidas de los ejercicios cerrados puede permanecer, por lo general, en un archivo consultable. Teniendo en cuenta la obligación de conservación de los documentos contables (la ley de contabilidad suele exigir un mínimo de ocho años), el archivo debe ser consultable, pero no es necesario que figure en el nuevo libro mayor.</p>
+<p>Para cada conjunto de datos, registra la fecha límite de corte: hasta qué día es válido el estado del sistema antiguo y qué ocurre con los asientos que se generen a partir de entonces. Mantén esta información en un documento con versiones, ya que en ello se basa la transferencia de datos durante la transición al sistema ERP. En las empresas comerciales, los datos de socios, productos y existencias constituyen el mayor volumen; <a href="http://m33t3dw4rd.smarterp.hu/blog/erp-rendszer-kereskedelmi-cegeknek-valasztas">los criterios de selección de un ERP por parte de estas empresas</a> también sirven de referencia en este sentido.</p>
+<h2>Limpieza de datos y datos maestros: la base para un nuevo comienzo</h2>
+<p>La migración de datos al sistema ERP solo puede basarse en una fuente limpia. La limpieza comienza en el sistema antiguo, no al cargar el nuevo, ya que en este último resulta más difícil hacer un seguimiento de todas las correcciones.</p>
+<h3>Limpieza de los datos maestros: duplicados, códigos y unidades de medida</h3>
+<p>En el caso de los socios, agrupa a los clientes y proveedores duplicados en función del número de identificación fiscal y del número de identificación fiscal de la UE. La coincidencia de nombres por sí sola no es fiable: «Kovács és Társa Kft.» y «Kovács és Társa Kereskedelmi Kft.» pueden ser la misma empresa, pero también dos diferentes.</p>
+<p>En cuanto a los productos y el stock, unifica los números de artículo, las unidades de medida y los códigos de almacén. Si un mismo producto figura en unidades y en piezas, o tiene dos números de artículo, el valor del stock ya variará en el primer inventario.</p>
+<h3>Migración de los datos maestros a la nueva estructura: correspondencias y reglas</h3>
+<p>Base la migración de los datos maestros en una tabla de asignación (mapping). Esta tabla registra dónde se ubican en la nueva estructura la antigua numeración de facturas, los tipos de IVA, los tipos de impuesto, las divisas y los almacenes, y a partir de ella se crean los scripts de importación. Si la tabla está incompleta, el script también lo estará, y el error solo se detectará durante la conciliación del libro mayor.</p>
+<p>La búsqueda de duplicados también puede facilitarse mediante el aprendizaje automático, ya que señala los pares sospechosos con una puntuación de similitud. Sin embargo, la conciliación final siempre la realiza el responsable de los datos: la herramienta sugiere, la persona decide.</p>
+<h3>Controles de calidad de los datos: cuándo se considera «limpio» un conjunto de datos maestros</h3>
+<p>Los filtros de calidad de datos se definen de antemano, antes de la importación. Por ejemplo, se bloquea la transferencia si falta el número de identificación fiscal de un cliente activo, si el código de IVA es desconocido o si un artículo se gestiona con dos unidades de medida diferentes. En cambio, puede ser tolerable que falte un número de teléfono secundario o que la dirección de un socio inactivo esté incompleta.</p>
+<p>Un conjunto de datos se considera listo cuando el número de errores que bloquean la transferencia es cero, la lista de errores tolerados está documentada y el responsable de los datos ha firmado la transferencia. Esto no significa que la base de datos sea perfecta, sino solo que todos los errores restantes son intencionados y conocidos.</p>
+<h2>Saldos iniciales y partidas del libro mayor: conciliación con el balance de cierre</h2>
+<p>Aquí es donde se decide si el departamento de contabilidad acepta el nuevo sistema. A través de las cifras se comprueba si la migración ha tenido éxito, por lo que en esta fase no hay lugar para concesiones.</p>
+<h3>Traspaso de los saldos iniciales: el balance de cierre es el punto de partida</h3>
+<p>Los saldos iniciales del nuevo sistema solo se aceptarán si coinciden, cuenta por cuenta, con el balance de cierre y los saldos del libro mayor del sistema anterior. No hay margen de tolerancia para las discrepancias: hay que explicar cada diferencia, aunque sea de un solo forint.</p>
+<p>En la práctica, comparamos los saldos del libro mayor, cuenta por cuenta, con los datos iniciales del nuevo sistema y, a continuación, cerramos los análisis de clientes, proveedores, bancos, caja y activos mediante una lista detallada.</p>
+<h3>Partidas pendientes y analíticas: clientes, proveedores, banco, caja y activos</h3>
+<p>Las partidas pendientes de clientes y proveedores deben transferirse junto con el número de cuenta, la fecha de vencimiento y los pagos parciales. De lo contrario, tanto la primera lista de vencimientos como el cobro serán erróneos.</p>
+<p>El saldo bancario y el de caja deben justificarse mediante un extracto o un informe de caja; es decir, junto al saldo del sistema se adjunta un comprobante externo. En el caso de los activos, la suma del valor de adquisición, la amortización acumulada y el valor residual debe coincidir tanto con el valor del libro mayor como con el registro de activos.</p>
+<p>El importe del libro mayor analítico y el saldo de la cuenta del libro mayor deben coincidir incluso si el nuevo sistema almacena las partidas con un desglose diferente.</p>
+<h3>Depuración de partidas contables: partidas pendientes y correcciones</h3>
+<p>Hay partidas que deben regularizarse antes de la transferencia: los importes que figuran en cuentas pendientes y transitorias, los comprobantes registrados por duplicado y los importes contabilizados en una cuenta incorrecta. Corríjalos en el sistema antiguo mediante partidas de anulación y corrección, para que se conserve el rastro contable.</p>
+<p>No se deben realizar ajustes manuales en el nuevo sistema. Si se reescribe allí el saldo, el libro mayor antiguo y el nuevo diferirán, y la diferencia no podrá justificarse en una auditoría posterior.</p>
+<p>Al cambiar de ejercicio, compruebe especialmente el cierre de las cuentas de resultados y la gestión de las reservas de resultados, ya que es en este punto donde el saldo inicial suele verse afectado con mayor frecuencia.</p>
+<h2>Migración de prueba y validación: ejecución en varias rondas antes de la puesta en marcha definitiva</h2>
+<p>La migración de prueba en un sistema ERP no es una mera formalidad. Es aquí donde se comprueba si las reglas de mapeo y los datos depurados funcionan conjuntamente, sin que los errores supongan aún ningún coste.</p>
+<h3>Serie de migraciones de prueba: ejecuciones repetibles y registro</h3>
+<p>Cada ciclo se vuelve a ejecutar a partir de los datos de origen, con scripts de carga versionados. Corregimos el error en el origen o en la regla de mapeo, nunca en el nuevo sistema, y se genera un registro de cada ciclo. De este modo, el siguiente ciclo arroja el mismo resultado y las discrepancias se pueden rastrear.</p>
+<p>Por lo general, tres o cuatro ciclos son realistas, pero el número no lo determina el calendario, sino el resultado: pasamos al siguiente ciclo cuando se ha cerrado la lista de discrepancias del anterior.</p>
+<h3>Validación: conciliación a nivel de resumen y de factura</h3>
+<p>La validación se lleva a cabo en dos niveles. A nivel de resumen, conciliamos mediante estados de tipo «pívot» los números de registro, los saldos de clientes y proveedores, el valor de las existencias y los movimientos del libro mayor. A nivel de cuenta, verificamos manualmente la línea completa de partidas de los socios seleccionados y algunos documentos pendientes, complementándolo con la ejecución paralela del balance y el extracto del libro mayor.</p>
+<p>La conciliación global aún no demuestra que todas las partidas estén en su sitio, ya que dos errores pueden anularse entre sí. Por eso es necesaria también la verificación manual por muestreo.</p>
+<h3>Aceptación comercial y plan de contingencia</h3>
+<p>Establezca de antemano las condiciones para la decisión de «seguir adelante» o «no seguir adelante». En los saldos iniciales no hay margen de tolerancia; en los datos maestros solo pueden existir excepciones documentadas, y el círculo de firmantes se conoce de antemano. Si no se cumple una condición, la decisión es «no-go», y nadie tiene que justificarla.</p>
+<p>El plan de retroceso es igual de importante. El sistema antiguo seguirá estando disponible durante un breve periodo de tiempo, y los pasos para la vuelta al sistema anterior se probarán de antemano, ya que un plan de contingencia que nadie haya probado aún no puede considerarse tal.</p>
+<h2>Calendario de la transición del sistema ERP para el cambio de año: qué hay que decidir de cara a 2027</h2>
+<p>Si el ejercicio fiscal coincide con el año natural, el cambio de año de 2027 llegará en tres semanas. Por lo tanto, los siguientes aspectos son de gran actualidad y usted debe decidir ya qué fecha límite se propone.</p>
+<h3>¿Por qué el cambio de año es un buen momento para el cierre?</h3>
+<p>El cambio de año ofrece una fecha límite clara, y los saldos iniciales pueden basarse en las cifras cerradas del año anterior. No hay ningún periodo a medio tratar que deba gestionarse en dos sistemas.</p>
+<p>En el cambio de año, las migraciones de prueba se ejecutan con saldos preliminares; los saldos iniciales definitivos se introducen tras el cierre del año anterior, y la última ronda de comprobaciones tiene lugar justo antes del inicio.</p>
+<p>El riesgo también es real: el cierre anual y la elaboración de los informes coinciden con la transición, por lo que el mismo equipo trabaja en dos grandes tareas a la vez.</p>
+<h3>Si el plazo para la puesta en marcha en 2027 es ajustado: fechas límite alternativas</h3>
+<p>Si las migraciones de prueba y la validación aún no han concluido, no fuerce la puesta en marcha en enero. La transición definitiva puede aplazarse hasta el final de un mes o de un trimestre, y el sistema antiguo seguirá siendo la fuente oficial hasta entonces. Una puesta en marcha controlada y posterior supone un riesgo menor que un saldo inicial introducido a toda prisa.</p>
+<p>En este caso también conviene cerrar ahora la matriz de responsabilidades y la regla de corte, para que a principios de 2027 el trabajo pueda continuar con las rondas de pruebas.</p>
+<h2>Resumen: transición controlada y siguiente paso</h2>
+<p>Una migración sin pérdidas se sustenta en tres pilares: datos maestros limpios, saldos iniciales conciliados con el balance de cierre y una migración de prueba repetible. Si se cumplen estos requisitos, la transición será controlable y no se basará en meras esperanzas.</p>
+<h3>Consulta gratuita y demostración del software sobre el plan de migración</h3>
+<p>Si desea analizar su propio conjunto de datos, uno de nuestros colaboradores revisará el plan de migración y los datos del sistema anterior en el marco de <a href="https://www.smarterp.hu/hu/demo-igenyles/index.html">una consulta gratuita</a>. A continuación, le presentaremos nuestras soluciones y las posibilidades de colaboración mediante una demostración del software. Estaremos encantados de atenderle cuando le resulte más conveniente.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿Cuántas rondas de migración de prueba se necesitan para un cambio de ERP?</h3>
+<p>Por lo general, lo razonable es realizar entre tres y cuatro ciclos, pero el número definitivo lo determina el resultado. Pasamos al siguiente ciclo cuando se ha cerrado la lista de discrepancias del anterior y los saldos iniciales coinciden con el balance de cierre.</p>
+<h3>¿Qué debo hacer si hay partidas erróneas en el sistema antiguo?</h3>
+<p>Corríjalas en el sistema antiguo mediante partidas de anulación y corrección, de modo que se conserve el rastro contable. No se deben ajustar manualmente en el nuevo sistema, ya que las diferencias entre los dos libros mayores no se podrán justificar posteriormente.</p>
+<h3>¿Hay que transferir todos los datos históricos al nuevo sistema?</h3>
+<p>No. Conviene transferir con todo detalle a los socios, productos, existencias, partidas abiertas, activos y saldos iniciales. Las partidas detalladas de los ejercicios cerrados pueden permanecer en un archivo de consulta, siempre que se cumpla la obligación de conservación de la documentación contable.</p>
+<h3>¿Quién aprueba los saldos iniciales?</h3>
+<p>El responsable de contabilidad, con la autorización del directivo encargado. El departamento de TI introduce los datos, pero su exactitud la verifica el departamento comercial, por lo que el círculo de firmantes se establece de antemano en el plan.</p>
+<h3>¿Qué hay que hacer si no estamos preparados para el cambio de año 2027?</h3>
+<p>Aplaza la transición definitiva hasta el cierre de un mes o de un trimestre. Hasta entonces, el sistema antiguo seguirá siendo la fuente oficial, y las migraciones de prueba podrán continuar con saldos provisionales.</p></div>
+        <div style="margin-top:32px;padding:20px 24px;border-radius:10px;background:#F1F5F9;border:1px solid #CBD5E1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <div style="font-size:0.85rem;color:#334155;">
+            <strong>SmartERP Canonical URL:</strong><br />
+            <span style="font-family:monospace;font-size:0.8rem;">https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas</span>
+          </div>
+          <a href="https://smarterp.hu/es/blog/migracion-del-erp-desde-el-sistema-anterior-transferencia-de-datos-sin-perdidas" class="smarterp-cta-btn">Ver artículo en vivo en SmartERP &rarr;</a>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
