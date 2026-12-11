@@ -1,0 +1,173 @@
+---
+title: "Business Central vs magyar ERP: mikor melyiket válaszd?"
+description: "Business Central vs magyar ERP összehasonlítás: NAV-kapcsolat, áfa és támogatás. Tudja meg, melyik rendszer felel meg jobban cége működésének!"
+slug: "business-central-vs-magyar-erp-valasztas"
+lang: "hu"
+edward_article_id: "ad44ecb2-925a-4d87-974a-773ff780f26b"
+published_at: "2026-12-11T00:08:07.314Z"
+canonical_url: "https://smarterp.hu/hu/blog/business-central-vs-magyar-erp-valasztas"
+tags: ["business central ár","dynamics 365 magyar lokalizáció","magyar erp előnyei","erp nav kapcsolat","erp helyi támogatás"]
+featured_image: "/content/blog/images/business-central-vs-magyar-erp-valasztas-ad44ecb2-925a-4d87-974a-773ff780f26b-1795502143157.jpg"
+---
+
+Aki ERP-rendszert választ, a bemutatókon jellemzően a funkciókat látja: főkönyv, készlet, szállítói számlák, riportok. A magyar működésben azonban a döntés gyakran nem ezen múlik, hanem azon, hogy a számla hibátlanul eljut-e az adóhatósághoz, stimmel-e az áfa-bevallás, és van-e kihez fordulni, amikor a zárás előtti napon elakad valami.
+
+Ez a cikk ezért a Business Central és a magyar ERP összevetését a jogszabályi megfelelés és a helyi támogatás oldaláról közelíti meg. Nem rangsort ad, hanem kérdéslistát és döntési szempontokat.
+
+## Business Central és a magyar ERP: két eltérő kiindulópont
+
+A Dynamics 365 Business Central nemzetközileg fejlesztett üzleti rendszer, amelyet a gyártó több piacra készít, a helyi szabályokat pedig lokalizáció és partneri kiegészítések viszik bele. A magyar ERP ezzel szemben nem egyetlen termék, hanem rendszerkategória: olyan megoldások gyűjtőneve, amelyek a hazai jogi és adózási környezetből indultak.
+
+A kiindulópont meghatározza, mi van alapból a rendszerben, és mit kell pótolni. A nemzetközi rendszer erőssége a globális működés, a hazai szabályok kezelése viszont a lokalizáción és a partnerén múlik. A hazai rendszernél általában fordított a helyzet: a számlázás, az áfa és a zárás áll a középpontban, a nemzetközi igények lehetnek a szűk keresztmetszet.
+
+Egyik kiindulópont sem jobb vagy rosszabb a másiknál. A döntéshozóknak azt kell megállapítania, hogy a cége nagyobb kockázata a hazai szabályokban (illetve: az azoknak való megfelelésben) vagy a nemzetközi cégstruktúrájú működéshez kapcsolódó követelményekben rejlik.
+
+Egy sajátos szabályt érdemes előre rögzíteni a cikk olvasásához a félreértések elkerülése érdekében: a cikkben a NAV mindig az adóhatóságot jelöli, a régi terméket pedig Dynamics NAV-nak hívjuk.
+
+## Dynamics 365 Business Central magyar lokalizációja: alapfunkciók és kiegészítések
+
+A Dynamics 365 magyar lokalizáció pontos tartalma verziónként és kiadásonként változhat, ezért egy bemutatón látott funkcióból nem érdemes az Ön saját verziójára következtetni. Az aktuális verzió dokumentációját a partnerrel együtt kell végigvenni, és ugyanezt a kérdéslistát kell végigvinni a magyar ERP-nél is, hogy a két oldal összevethető maradjon.
+
+### Nyelv, számlarend és bizonylattípusok
+
+Négy terület dönti el, mennyire "magyar" a rendszer: a felhasználói felület nyelve, a számlarend, az áfa-kódok és a hazai bizonylattípusok. Mindegyiknél azt kell tisztázni, hogy alapfunkció-e, partneri bővítmény vagy egyedi fejlesztés.
+
+Business Centralnál jellemzően a NAV-kapcsolatnál és a speciális hazai riportoknál merül fel bővítmény vagy fejlesztés igénye. A magyar ERP-nél ezek gyakran a standard részei, viszont itt is rákérdezhet: mi a rendszer nyelve a riportokban, és mi történik, ha a vállalat több országban működik?
+
+A kérdéslista egyszerű, de a válaszokat írásban kérje, mert az ajánlat összehasonlíthatósága ezen múlik.
+
+## Jogszabályi megfelelés: NAV-kapcsolat, áfa és könyvelés
+
+Ez a cikk fő különbségtétele: a megfelelést nem funkciólistaként, hanem folyamatként érdemes nézni. Nem az számít, hogy szerepel-e a "NAV-kapcsolat" a termékismertetőben, hanem az, hogy ki építi, ki tartja karban, és ki javítja, ha valami változik. A bevezetési és karbantartási munkáink során rendre ugyanazokon a pontokon látunk elakadást: az adatszolgáltatás, az áfa-beállítások és a zárás lépéseinél.
+
+### ERP és NAV-kapcsolat: az online számla adatszolgáltatása
+
+Az Online Számla rendszerben a számlaadatoknak az előírt szerkezetben kell eljutniuk az adóhatósághoz. Ha az ERP és a NAV-kapcsolat közötti adatforgalom hibás vagy gazdátlan, a számlázás és a bevallás adatai eltérhetnek egymástól, és utólagos javításra lehet szükség.
+
+A kapcsolat háromféleképpen valósulhat meg: beépítve, bővítménnyel vagy egyedi fejlesztéssel. Három kérdésre kell választ kapnia a választás előtt:
+
+- Ki módosítja a kapcsolatot, ha az adóhatóság az interfészen változtat?
+
+- Van-e tesztkörnyezet az éles indítás előtt?
+
+- Ki felel, ha egy számla adatszolgáltatása hibával megáll?
+
+Az interfész részleteit mindig a NAV hivatalos tájékoztatóiban ellenőrizze, ne a szállító összefoglalójában.
+
+### Áfa-kezelés és bevallás: a helyi szabályok nyomon követése
+
+Az áfa a magyar gyakorlatban helyi beállítást igényel: a kulcsok, a mentességi okok és a fordított adózású ügyletek külön logikával kezelhetők. Ha ezek nem az alapbeállítások részei, a bevallás előtt kézi korrekcióra lehet szükség, ami a zárás hetében a legdrágább hibaforrás.
+
+Konkrét kulcsot itt szándékosan nem közlünk, mert a szabályok változhatnak. A számít, hogy a rendszerben ki és milyen gyorsan tudja átvezetni a változást, és hogy a bevallás adatai a főkönyvvel egyeznek-e.
+
+### Könyvelés és zárás: a magyar számviteli gyakorlat
+
+A havi és az éves zárásnak magyar lépései vannak: időbeli elhatárolások, értékelések, kötelező kimutatások. A kérdés az, hogy ezek a rendszerben végigvihetők-e kézi táblázatok nélkül.
+
+Kérjen próbazárást a saját adatain. Ha a zárás csak külső táblázatokkal vagy utólagos korrekciókkal megy végig, az a rendszer valódi lefedettségét mutatja, függetlenül attól, mit ígér a prospektus.
+
+## ERP helyi támogatás a hazai működésben
+
+A támogatás a hazai működésben nem másodlagos szempont. Itt dől el, ki segít a napi hibaelhárításban, és ki reagál, ha a jogszabály módosul, vagyis ez az a pont, ahol a legtöbb vállalat a bevezetés után szembesül a döntése következményeivel.
+
+### Nyelv, elérhetőség és a segítségnyújtás csatornái
+
+Kérdezze meg, milyen nyelven és milyen időablakban érhető el a támogatás, és milyen csatornán (telefon, e-mail, jegykezelő) lehet hibát jelenteni. Egy könyvelési hibát magyarul, a szakkifejezésekkel együtt kell tudni leírni, és a válaszadónak értenie kell, mit jelent például egy zárási eltérés.
+
+A SmarterERP üzleti irányítási szoftverek fejlesztésével, testreszabásával, támogatásával, bevezetésével és karbantartásával foglalkozik; a támogatás tehát a bevezető csapat munkájának folytatása, nem külön, ismeretlen szereplő.
+
+### Jogszabályi változások és frissítések kezelése
+
+Amikor a jogszabály módosul, három feladatot kell kiosztani: ki értelmezi a változást, ki frissíti a beállításokat, és ki teszteli azt magyar környezetben az élesítés előtt. Ha ezek közül bármelyik gazdátlan marad, a hiba a következő bevallásnál jelentkezik.
+
+Nemzetközi rendszernél a gyártó frissítései és a helyi partner bővítményei külön ütemben érkezhetnek, ezért érdemes tisztázni, hogy a két frissítési ciklus hogyan illeszkedik egymáshoz. A magyar ERP-nél a változáskezelés egyszerűbb lehet, mert egy szállító felel mindenért, de ez csak akkor előny, ha a szállító ezt írásban vállalja.
+
+### Hibaelhárítás és szolgáltatási szint: mit érdemes szerződésben rögzíteni
+
+A szóbeli ígéret nem szolgáltatási szint. Érdemes írásban rögzíteni a reagálási időt, a hibák súlyossági besorolását, a támogatás időablakát és azt, hogy a jogszabályi változásból eredő módosítás a díjba tartozik-e.
+
+Az ERP helyi támogatás akkor jelent valódi előnyt, ha a hazai szabályok és a napi hibaelhárítás a működés fő kockázatai. Ha a cég túlnyomórészt nemzetközi, és a hazai adminisztráció csekély, ez az előny kisebb súllyal esik latba.
+
+## Testreszabás és integráció: a frissíthetőség határai
+
+Az egyedi igény minden rendszerben felmerül, a kérdés az, mennyibe kerül a következő verzióváltáskor. Aki ma módosít, holnap frissíteni akar, és a kettőnek nem szabad kizárnia egymást.
+
+### Testreszabás frissíthetően: bővítmény a módosítás helyett
+
+A testreszabás akkor marad frissíthető, ha az egyedi igény külön bővítményként vagy elkülönített modulként készül, nem a standard kód átírásával. A Business Central bővítményes (extension) fejlesztése pontosan erre épül: a standard rész érintetlen marad, így a verzióváltás nem írja felül az egyedi logikát.
+
+A magyar ERP-knél ez a szállító architektúrájától és a forráskódhoz való hozzáféréstől függ. Ha a módosítás a standard kódot írja át, minden frissítés újratesztelést és kézi egyeztetést jelent. Kérdezze meg a szállítót, hogyan választja szét a standardot és az egyedi fejlesztést.
+
+### Integráció és adatelemzés: OLAP és pivot a vállalati adatokon
+
+Az integrációnál a banki kapcsolat és a külső rendszerek adatcseréje a fő kérdés: milyen formátumban, milyen gyakorisággal és milyen hibakezeléssel érkeznek az adatok. A SmarterERP munkájának része az integráció, a migráció és az adatcsere is.
+
+Az OLAP- és pivot-elemzésnél a döntéshozónak érthető, ellenőrizhető riportra van szüksége. Ha egy kimutatás számáról nem derül ki, melyik tételekből áll össze, akkor az nem döntési alap, hanem találgatás; a jó elemzés a főkönyvig visszavezethető.
+
+## Business Central költségei: a licencdíjtól a bevezetésig
+
+A Business Central ára keresőkifejezésként gyakori, de a licencdíj csak a költségek egyik tétele. Itt szándékosan nem szerepelnek díjtételek vagy listaárak, mert a valós költség a cég igényeitől függ. A szélesebb képhez az ERP-költségekről kkv-knak szóló cikkünk ad támpontot.
+
+### Licencmodell: milyen díjtételekkel kell számolni
+
+A teljes tulajdonlási költséget nem csak a licencdíj határozza meg. A bevezetés, a magyar kiegészítések, a testreszabás, a támogatás és a verzióváltások együttes tétele számít, és a két megoldás ugyanezzel a tételsorral hasonlítható össze.
+
+Ez a gyakorlatban azt jelenti, hogy két ajánlatot csak akkor vethet össze, ha mindkettő ugyanazokat a sorokat tartalmazza. Ha a NAV-kapcsolat az egyiknél a licenc része, a másiknál külön bővítmény, a két végösszeg nem összemérhető.
+
+### Bevezetés és migráció: az átállás költségtényezői
+
+A Dynamics NAV-ről Business Centralra való átállás jellemzően migrációs projekt: a magyar könyvelési adatok, a NAV-kapcsolat és a riportok átemelését külön kell tervezni. A gyakorlatban a párhuzamos futtatás és a zárási próba dönti el, mikor lehet élesíteni.
+
+Mindkét lépés munkaidőt és belső kapacitást igényel. A konkrét ajánlat egyedi konzultáción készül, mert a tényleges költség az adatok állapotától és a szükséges kiegészítésektől függ.
+
+## Mikor melyiket érdemes választani: döntési forgatókönyvek
+
+A választás forgatókönyvtől függ. A szempontok: a vállalat mérete és tevékenysége, a jogszabályi megfelelés intenzitása, a nemzetközi jelenlét, a meglévő rendszerek, a belső IT-kapacitás és a támogatási elvárások. Minden esetben a másik megoldás korlátját is kimondjuk.
+
+### Business Central, ha a működés nemzetközi vagy többpénznemű
+
+Ha a cég több országban működik, többpénznemű könyvelést vezet, vagy csoportszintű jelentést kell készítenie, a nemzetközileg fejlesztett rendszer természetes választás. A korlátja a hazai oldal: a NAV-kapcsolat, az áfa és a magyar zárás lefedettségét verziónként ellenőrizni kell, és a hiányt bővítménnyel vagy fejlesztéssel kell pótolni.
+
+### A magyar ERP előnyei, ha a hazai szabályok állnak a középpontban
+
+A magyar ERP előnyei ott a legnagyobbak, ahol a hazai adózási terhelés erős: sok számla, összetett áfa-esetek, gyakori adóhatósági adatszolgáltatás. Itt a helyi támogatás és a gyors jogszabály-követés valódi értéket ad. Nem ez az Ön megoldása, ha a cég gyorsan nemzetközivé válik, mert a többországos és csoportszintű igények kiszolgálása a hazai rendszereknél szűkebb lehet.
+
+### Átállás és vegyes megoldás: meglévő Dynamics NAV-felhasználóknak
+
+Aki ma Dynamics NAV-ot használ, annak az átállás és a hazai rendszerre váltás közötti döntést a meglévő testreszabások, a riportok és a belső IT-kapacitás határozzák meg. Vegyes megoldás is létezhet, például nemzetközi főrendszer hazai adatszolgáltatási modullal, de ilyenkor az interfész karbantartója külön tisztázandó.
+
+Az AI-funkciókról annyit: a hatékonyságnövelő AI csak rendezett adatminőség és biztonságos integráció mellett hasznos, ezért ezt a bevezetés elé kell tenni, nem utána.
+
+## Összegzés: a döntés és a következő lépés
+
+A jogszabályi megfelelés, a helyi támogatás és a teljes költség együtt dönt, nem egyetlen funkció. Vegye végig a NAV Online Számla, az áfa-bevallás és a zárás követelményeit a kiválasztás előtt, és ahol a rendszer nem fedi le őket, tervezzen bővítményt vagy fejlesztést.
+
+A SmarterERP üzleti irányítási szoftverek fejlesztésével, testreszabásával, támogatásával, bevezetésével és karbantartásával segíti vállalatokat, a pénzügytől és könyveléstől a kontrollingon és riportoláson át az integrációig és migrációig.
+
+Ha szeretné a döntési szempontokat a saját rendszerigényein átbeszélni, szívesen állunk rendelkezésére: ingyenes konzultáció kérése vagy szoftverbemutató esetén bemutatjuk a megoldásainkat és az együttműködés kereteit, kötelezettség nélkül.
+
+## Gyakran ismételt kérdések
+
+### A Business Central alapból tud mindent, amit a NAV előír?
+
+Nem lehet általánosan kijelenteni, mert a magyar lokalizáció lefedettsége és a NAV-kapcsolat megvalósítása (beépített vagy bővítményes) verziónként változhat. Az Online Számla, az áfa-bevallás és a zárás követelményeit az Ön aktuális verziójában kell végigvenni. Ahol a rendszer nem fedi le őket, bővítménnyel vagy fejlesztéssel pótolható.
+
+### Mikor éri meg magyar ERP-t választani Business Central helyett?
+
+Akkor, ha a hazai szabályok és a napi hibaelhárítás a működés fő kockázatai: sok számla, összetett áfa-esetek, gyors jogszabály-követés. Ilyenkor a helyi támogatás és a magyar nyelvű segítségnyújtás valódi előny. Ha a cég nemzetközi vagy többpénznemű, a Business Central lehet a jobb kiindulópont.
+
+### Mi határozza meg az ERP teljes költségét a licencdíjon kívül?
+
+A bevezetés, a magyar kiegészítések, a testreszabás, a támogatás és a verzióváltások együtt alakítják a költséget. A két megoldás csak úgy hasonlítható össze, ha az ajánlatok ugyanezeket a tételeket tartalmazzák. A konkrét ajánlat egyedi konzultáción készül.
+
+### Hogyan lehet a testreszabást frissíthetően megoldani?
+
+Az egyedi igényt külön bővítményként vagy elkülönített modulként kell megvalósítani, nem a standard kód átírásával. A Business Central bővítményes fejlesztése erre épül. Ha a standard kódot módosítják, minden verzióváltás újratesztelést és kézi egyeztetést igényel.
+
+### Mit érdemes szerződésben rögzíteni a támogatásról?
+
+A reagálási időt, a hibák súlyossági besorolását, a támogatás időablakát és a nyelvet. Érdemes azt is rögzíteni, hogy a jogszabályi változásból eredő módosítás a támogatási díjba tartozik-e, és ki tesztel az élesítés előtt.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/business-central-vs-magyar-erp-valasztas](https://smarterp.hu/hu/blog/business-central-vs-magyar-erp-valasztas)
