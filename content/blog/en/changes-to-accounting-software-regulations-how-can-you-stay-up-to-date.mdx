@@ -1,0 +1,182 @@
+---
+title: "Changes to Accounting Software Regulations: How Can You Stay Up to Date?"
+description: "Handling changes in legislation within accounting software is not just a legal issue. Find out how to implement the new rules into your system reliably and securely!"
+slug: "changes-to-accounting-software-regulations-how-can-you-stay-up-to-date"
+lang: "en"
+edward_article_id: "939783fb-56aa-4662-9683-94961cd848a0"
+published_at: "2026-12-14T12:10:13.678Z"
+canonical_url: "https://smarterp.hu/en/blog/changes-to-accounting-software-regulations-how-can-you-stay-up-to-date"
+tags: ["accounting software update","VAT Changes Software","tax law change ERP","automation of accounting processes","accounting software support","Compliance Accounting"]
+featured_image: "/content/blog/images/changes-to-accounting-software-regulations-how-can-you-stay-up-to-date-939783fb-56aa-4662-9683-94961cd848a0-1797249583307.jpg"
+---
+
+If you search for information on changes to accounting software following changes in the law, you’ll mostly find legal summaries that answer the question: What has changed? Accountants and business owners, however, are more concerned with how these changes will be reflected in documents, master data, and the software itself. This article addresses that gap, because reliable accounting is a matter of organization, not just a matter of knowing the legal text.
+
+## Key Points to Know
+
+- The real tasks involved in implementing the legislative change are the coordinated updating of invoicing, master data, reports, and tax return outputs—not simply familiarizing oneself with the text of the law.
+
+- Tracking changes requires a designated person responsible for each area (VAT, accounting and taxation, software expenses), and the change log must separately record the publication date, effective date, and date of first application.
+
+- Updates must first be tested on anonymized real data in a separate test environment, scheduled outside of closing periods and tax filing deadlines, and protected by a tested recovery plan.
+
+- In the event of a VAT change, the invoicing template, the product and partner master data, and the VAT summary report must be prepared for the same effective date; a separate test case is required for discrepancies between the issuance and performance dates.
+
+- The accountant is responsible for the professional interpretation, while implementation is the responsibility of IT or the vendor; documentation for each change and the audit trail within the system provide verifiable proof of compliance.
+
+## More Than Just Text: How Legislative Changes Are Reflected in Accounting
+
+When a new rule takes effect, it simultaneously affects invoicing, reports, and tax returns.
+
+If these three don’t stay in sync, the work slips through unnoticed: the invoice already reflects the new rule, the summary report still calculates using the old logic, and the tax return carries forward the discrepancy between the two. You typically only notice this at month-end, during the reconciliation process, when there is little time left to make corrections.
+
+### The gap between information and practice
+
+The text of the law is one thing; accounting practice is another. The text states the rule; operational practice determines in which field, which template, and which report the rule appears. Until this translation is organized, the company spends its energy on understanding the law, leaving little for the actual data entry.
+
+The real work, therefore, lies in the process of transferring master data and software. This approach does not replace professional interpretation, nor does it intend to: it is up to the accountant or tax advisor to determine what a rule means for your company’s accounting.
+
+## Tracking Legislative Changes: The Change-Tracking Process
+
+Change tracking works when each area has a designated person in charge and a specified information source, and an impact analysis is prepared for every change. In cases where this is not done, changes reach the system randomly, thanks to the attention of individual colleagues.
+
+### Assigning Responsible Parties and Information Sources
+
+Assign a specific person to be responsible for VAT, accounting and tax regulations, and software expenses. “Finance” or “IT” isn’t responsible—only one person is.
+
+The roles of the various sources also differ. The Hungarian Official Gazette provides the official publication of legislation, NAV (National Tax and Customs Administration) guidance outlines the details of implementation, and vendor expense notes detail the impact on software; together, these three form the basis for tracking changes. None of them can replace the others.
+
+### Impact Analysis: Which Processes, Data, and Documents Are Affected by the Change
+
+It is advisable to map every change to five areas: invoicing, master data, documents, reports, and tax return outputs. These are then categorized into two groups: those requiring a software update and those requiring only a procedural adjustment.
+
+Making this distinction saves a lot of unnecessary development work. For example, a new verification step can often be handled through internal procedures, while a new VAT handling rule almost always requires a configuration change or template modification.
+
+### Change Log and Priorities Based on Effective Dates
+
+The change log should include separate fields for the publication date, the effective date, and the first application date, as these often differ from one another. Priority is determined by the earliest mandatory deadline, not by the significance of the change.
+
+A simple spreadsheet is sufficient, provided everyone uses the same one and the name of the person responsible is listed next to each row.
+
+## Updating and Testing Accounting Software: The Technical Foundation for Stable Operation
+
+The risks associated with an update can be mitigated by using a test environment, scheduling the installation outside of closing periods, and having a documented recovery plan. As a software provider, from the perspective of installation, customization, and maintenance, we see that the problem is rarely caused by the text of the legislation itself: much more often, it stems from custom settings, master data, and user permissions. Therefore, these elements should also be included in the test suite.
+
+### Test Environment and Regression Testing
+
+Ideally, before every accounting software update, you should verify invoicing, VAT calculations, advance payments, and corrections, as well as tax return outputs, in a separate test environment using anonymized real data. If possible, avoid encountering the update and its changes for the first time in a production environment—especially during the “rush” between two tax filing deadlines.
+
+Expand the test suite with every change. This way, in the second and third years, you won’t be starting from scratch, but rather from an increasingly precise checklist.
+
+### Scheduling Updates: Closing, Filing Deadlines, and Vendor Payments
+
+Avoid monthly, quarterly, and annual closing periods, as well as the time around filing deadlines. Coordinate the timing with the vendor’s release cycle as well.
+
+This depends on the model your company operates under. With cloud-based systems, most updates occur according to the vendor’s schedule; with on-premises installations, the company decides the timing and bears the responsibility; comparing cloud-based and on-premises systems is therefore a useful starting point when it comes to scheduling. For the sequence of steps, you can use the same project-based approach as described in the article “Implementation Timeline for SMEs.”
+
+The year-end close and the start of the year in January present a narrow time window. It is therefore advisable to schedule testing for the 2027 transition now, rather than waiting until the last week.
+
+### Recovery Plan and Backup
+
+A documented backup and recovery procedure ensures that even a faulty release remains a controlled risk. The plan should specify who decides on the recovery, within what timeframe, and from which backup.
+
+Create the backup before installation, and test the restore process at least once. An untested backup is just a hope, not a plan.
+
+## VAT Changes and Data Reporting: The Tax Return Is the Final Checkpoint
+
+To ensure VAT changes are correctly recorded, you must verify the master data, invoice templates, and date-handling logic together, and then compare them with the tax return outputs. The tax return is the final checkpoint because it is here that you can see whether the previous steps have indeed aligned.
+
+### Implementing Tax Law Changes in Master Data and Templates
+
+In the event of a VAT rate change, modifications to the invoicing template, the product and partner master data, and the VAT summary report must be scheduled to take effect on the same date. If only one of these is completed on time, the data on the issued invoice and the tax return may differ.
+
+Date handling requires special attention. The invoice date and the date of performance do not always coincide, so documents issued around the effective date may be subject to either the old or the new rules. Describe this scenario as a separate test case, and verify the details based on the VAT Act before generalizing.
+
+### Verifying Data Reporting and Tax Return Outputs Using Reports
+
+It is advisable to compare the figures from tax returns and official data reports for the periods before and after the change using pivot or OLAP-style reports. This way, discrepancies by tax rate and by period become immediately apparent, rather than being uncovered by an inquiry from the tax authority.
+
+The software assists with the reconciliation, but interpreting the legal content is not its job. If a discrepancy stems from a question of interpretation, it is up to the accountant to decide.
+
+a computer screen with a bunch of code on it
+## Accounting and IT Collaboration: Who Interprets, Who Implements?
+
+The two fields work together effectively when the roles of professional interpretation and technical implementation are clearly defined, and change requests are finalized with approval.
+
+### Roles: Who is responsible for the professional content, and who is responsible for implementation?
+
+According to the division of labor common in professional practice, the accountant or tax advisor is responsible for interpreting the law, while IT or the vendor is responsible for implementation. If these two roles become blurred, it becomes difficult to track decisions later on.
+
+Document this division of responsibilities in writing to ensure that decision-making and implementation do not get mixed up. The software vendor provides technical and process support, but not legal advice; professional responsibility remains with the accountant.
+
+### Handoff Point: Change Requests and Approval
+
+The handoff point should be a simple change request. It includes four elements: what has changed, which process it affects, who approved it, and the test results.
+
+This form also provides management with a clear picture of risks: at a glance, they can see where a change stands and who is taking it forward. It won’t become bureaucratic if it’s no longer than one page.
+
+## Documentation and audit trail: how to demonstrate compliance in accounting
+
+Compliance is evidence built into the process, not a retrospective reconstruction. During an audit, you won’t have to explain things from memory; instead, you can simply present the documentation prepared for this purpose.
+
+### Documentation for Each Change: Minimum Requirements
+
+For every change, record the source of the legislation, the effective date and the go-live date, the decision and its rationale, the test results, and the name of the approver. These elements are derived from the change log, so they require very little additional work.
+
+Together, they demonstrate that the change was implemented in accordance with regulations and in a traceable manner.
+
+### In-System Audit Trail and Access Control
+
+The system logs changes to master data and accounting rules and uses role-based permissions to control who can access them. The retention period should align with internal policies and the deadlines prescribed by law.
+
+Permissions provide real control here: if anyone can change the VAT code assignment, the log won’t reveal why an output changed in the middle of the month.
+
+## Automation of Accounting Processes and Accounting Software Support
+
+Automation delivers real benefits for routine tasks with clear rules, while support and maintenance ensure ongoing stability. Anyone selecting a system should consider these two areas when evaluating ERP options.
+
+### Automation Where the Rules Are Clear
+
+It’s worth automating VAT code assignments, posting templates, and validation rules because these do not require judgment. Route exceptions to a separate verification queue, where the accountant makes decisions as a human.
+
+Artificial intelligence can speed up the process of systematizing changes and classifying exceptions. However, manage the output with human approval and logging, and do not entrust it with legal interpretation: where the rule is ambiguous, automation only multiplies errors.
+
+### Support and Maintenance: From Expenses to Bug Fixes
+
+Support and maintenance are part of our services. We consider it a good standard when release notes are clear, there is a designated contact person, planned maintenance windows are known in advance, and you receive assistance even after an update.
+
+In practice, this means that when the next regulatory update is released, you won’t have to learn the process from scratch.
+
+## Summary: Stable Accounting Amid Constant Change
+
+Stability rests on three pillars. The first is change tracking assigned to specific individuals; the second is a tested and well-scheduled update; and the third is shared roles and a documented audit trail.
+
+Our team specializes in the development, customization, implementation, and maintenance of business management software in the areas of finance, accounting, controlling, and tax reporting. In this partnership, we provide technical and process support; professional and legal interpretation remains the accountant’s responsibility.
+
+If you’d like, we’d be happy to introduce ourselves during a free consultation or software demonstration and review your company’s accounting and IT processes together. We’d be happy to meet with you at a time that’s convenient for you.
+
+## Frequently Asked Questions
+
+### When should you start preparing for the 2027 fiscal year?
+
+Right now, because the year-end closing and the start of the fiscal year in January leave a narrow window of time. Testing must be conducted in a test environment either before or after the closing period, not during it. This leaves time to fix errors and allows you to test your recovery plan. Although most Hungarian businesses have been granted additional preparation time due to the statutory extension of the ÁNYK phase-out deadline, everyone affected should begin preparations as soon as possible.
+
+### What is the difference between updating a cloud-based system and an on-premises system?
+
+With cloud-based systems, most updates occur according to the provider’s schedule, so you must follow the release notes and align your own testing with their cycle. With on-premises installations, the business decides the timing and is also responsible for the installation. Testing is required in both cases.
+
+### What should a change request include?
+
+Four elements: what has changed, which process it affects, who approved it, and what the test results are. This is the handoff point between business interpretation and technical implementation. It also provides management with a clear picture of the risks.
+
+### Which accounting steps are worth automating?
+
+Those where the rules are clear: VAT code assignment, account assignment templates, and validation rules. Exceptions should be routed to a separate verification queue, where the accountant makes the final decision. Artificial intelligence can classify entries, but its output must be managed with human approval and logging.
+
+### Does the software vendor provide legal advice regarding changes in legislation?
+
+No. The software provider offers technical and process support: it assists with configuration, testing, and maintenance. The interpretation of the law and professional responsibility remain with the accountant or tax advisor.
+
+---
+
+**Read live article on SmartERP:** [https://smarterp.hu/en/blog/changes-to-accounting-software-regulations-how-can-you-stay-up-to-date](https://smarterp.hu/en/blog/changes-to-accounting-software-regulations-how-can-you-stay-up-to-date)
