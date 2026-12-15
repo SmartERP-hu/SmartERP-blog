@@ -1,0 +1,181 @@
+---
+title: "OLAP pivot elemzés: ismerd meg jobban a céged adatait"
+description: "Az OLAP pivot elemzés segít megismerni a céged adatait. Egységes modell, gyors lefúrás és megbízható riportok a jobb üzleti döntésekért."
+slug: "olap-pivot-elemzes-ceg-adatok"
+lang: "hu"
+edward_article_id: "d6ece34b-c50c-4d82-9222-1c04bf4f9cee"
+published_at: "2026-12-15T08:11:43.717Z"
+canonical_url: "https://smarterp.hu/hu/blog/olap-pivot-elemzes-ceg-adatok"
+tags: ["olap kocka mi az","pivot tábla vállalatirányítás","többdimenziós elemzés","erp riportolás","költségelemzés pivot","bevétel elemzés olap"]
+featured_image: "/content/blog/images/olap-pivot-elemzes-ceg-adatok-d6ece34b-c50c-4d82-9222-1c04bf4f9cee-1797264081499.jpg"
+---
+
+A hónap végén három fájl van az asztalodon, és három különböző végösszeg. A pénzügy táblázata szerint a bevétel ennyi, az értékesítésé szerint annyi, a controllingé pedig egy harmadik szám, mert más időszakhatárral és más vevőcsoportosítással számol. Ilyenkor a cégvezető nem elemez, hanem egyeztet.
+
+## A legfontosabb tanulságok
+
+- Az OLAP-kocka dimenziókból (idő, termék, vevő, költséghely, régió) és mérőszámokból (árbevétel, költség, fedezeti összeg) áll, a pivot nézet pedig ugyanennek az adatnak az átrendezhető megjelenítése.
+
+- Az Excel pivot egyéni, gyors elemzésre kiváló, de több felhasználónál, rendszeres vezetői riportnál és több forrásrendszernél a kézi frissítés és a fájlverziók miatt romlik a megbízhatósága.
+
+- Az árréselemzésben a keverékhatás miatt az összesített árrés stabil maradhat, miközben egy termékcsoport vagy régió árrése romlik, és ezt csak a részletes kockában látod.
+
+- A P/L elemzés rétegei akkor használhatók döntéshez, ha minden szint visszaadja a fölötte lévő szint összegét, ezért a számlarendet, a kiosztási kulcsokat és a belső elszámolásokat előre rögzíteni kell.
+
+- Az első OLAP-bemutatón saját vagy anonimizált adatokkal, konkrét kérdésekkel érdemes tesztelni a lefúrást, a frissítést, a jogosultságokat és a visszakövethetőséget.
+
+Erre a helyzetre ad választ az OLAP-kocka: előre rendezett, többdimenziós adatmodell, amelyben a mérőszámokat és a nézőpontokat egyszer, egységesen definiálják. A pivot nézet ugyanennek az adatnak az interaktív, átrendezhető megjelenítése. Húzással cserélheted a sorokat, az oszlopokat és a szűrőket, a szám pedig minden elrendezésben ugyanaz marad.
+
+Az OLAP (online analitikai feldolgozás) kifejezést E. F. Codd és munkatársai vezették be 1993-ban, az üzleti elemzőknek szánt, többdimenziós elemzési képesség igényéből kiindulva. A fogalom története ma is ehhez a gondolathoz kapcsolódik. A FASMI-jellemzés (Fast Analysis of Shared Multidimensional Information) később mércét adott hozzá: a rendszernek gyors, megosztott és többdimenziós információelemzést kell támogatnia. Ez segít eldönteni, hogy egy megoldás valóban OLAP-e, vagy csak jól formázott táblázat.
+
+## OLAP-kocka és pivot elemzés: a működés alapjai
+
+Két fogalmat érdemes szétválasztani, mielőtt bármit összehasonlítasz: a modellt és a nézetet.
+
+### Mi az OLAP-kocka: dimenziók és mérőszámok
+
+A kocka két építőelemből áll. A dimenziók megmondják, honnan nézzük a számokat: ilyen az idő, a termék, a vevő, a költséghely vagy a régió. A mérőszámok azt adják meg, amit mérünk: például az árbevételt, a költséget vagy a fedezeti összeget.
+
+A dimenziók hierarchiát is tartalmaznak. Az idő évből negyedévre, hónapra és napra bontható, a termék termékcsoportból cikkszámra. A kocka az összegzéseket előre kiszámolja, ezért a lefúrás másodpercek alatt megy akkor is, ha a mögötte lévő adatbázis sok millió tételt tartalmaz.
+
+### Többdimenziós elemzés: ugyanaz az adat, több nézőpontból
+
+Ugyanazt az árbevételt megnézheted termékcsoportonként, aztán régiónként, aztán vevőnként, és ehhez nem kell új lekérdezést írni. A pivot nézetben egyszerűen átrendezed a dimenziókat. A modell minden nézetben ugyanabból a definícióból számol, ezért a számok nem csúsznak el egymástól.
+
+Van határa is: az OLAP nem javítja ki a hibás vagy hiányos adatot, csak gyorsabban és következetesebben mutatja meg. Ha a bemenet rendezetlen, a kocka a rendetlenséget is többdimenziósan jeleníti meg.
+
+## OLAP és Excel pivot: a táblázat határai és az OLAP-kocka előnyei
+
+A kérdés nem az, hogy melyik eszköz a jobb, hanem hogy melyik illik a feladathoz, amelyet éppen megoldasz.
+
+### Az Excel pivot erőssége: gyors, rugalmas, egyéni elemzés
+
+Az ERP-ből exportált adatokon az Excel pivot kiváló. Egy elemző percek alatt összerakja, ha a vezetőség ad hoc kérdést tesz fel, és nincs szükség előzetes modellezésre. Egyszeri vizsgálatnál, kis adatmennyiségnél és egyetlen forrásrendszernél ennél gyorsabb út nincs.
+
+### Pivot tábla a vállalatirányításban: ahol a táblázat elakad
+
+A pivot tábla vállalatirányítási használatánál a bajok a méretekkel jönnek. Ha többen dolgoznak ugyanazon a riporton, ha a vezetői riport havonta vagy hetente ismétlődik, és ha az adat több rendszerből érkezik, a táblázat megbízhatósága romlik. A kézi frissítés kimarad, a fájlból több verzió kering, a jogosultságokat nehéz szétválasztani, és minden fájlban kicsit másképp számolják a fedezeti összeget.
+
+Ezek nem az Excel hibái, hanem a kézi folyamat természetes következményei. Egy rossz másolás vagy egy elfelejtett szűrő elég ahhoz, hogy két vezető két különböző számot lásson ugyanarról az időszakról.
+
+### Az OLAP-kocka előnye: egységes definíciók és gyors fúrás
+
+A kocka legfőbb értéke az, hogy a definíciók, például a nettó árbevétel vagy a fedezeti összeg, egyszer készülnek el, és mindenki ugyanabból a modellből dolgozik. A frissítés automatikus, a jogosultság felhasználónként szabályozható, a lefúrás pedig az összegtől a tételig ugyanazon a modellen belül marad.
+
+A döntéshez öt szempontot érdemes végigvenni: hányan használják az adatot, mekkora az adatmennyiség, milyen gyakran kell frissíteni, hány forrásrendszerből jön az adat, és kell-e auditnyomvonal. Ha egy elemző havonta egyszer néz meg egy exportot, a kocka felesleges befektetés, és nem is ez a célja.
+
+Gyakori és jól működő felállás, hogy a kocka adja a megbízható adatréteget, az Excel pedig az elemzési és prezentációs felület marad. Az elemzők megtartják megszokott eszközüket, de már ellenőrzött számokból dolgoznak.
+
+## Költség-, bevétel- és árréselemzés: példák cégvezetőknek
+
+Minden jó elemzés vezetői kérdéssel indul. Az alábbi esetek tipikus helyzeteket mutatnak be, kerek számokkal, a lefúrás logikájának szemléltetésére.
+
+### Költségelemzés pivot nézetben: költséghelyek és projektek szerint
+
+A kérdés: miért nő a közvetett költség az egyik üzletágban? A költségelemzés pivot nézetben az évi összegről indul. Ebből a hónapra fúrsz le, ahol kiderül, hogy a növekedés a harmadik negyedévben jelent meg. Onnan költséghelyre lépsz, végül a tételekre, és ott látod, hogy egy új bérleti szerződés és néhány külsős szolgáltatás okozta az emelkedést.
+
+Építőipari kivitelezőnél ugyanez projektenként működik. Ha a közvetlen anyag- és munkaköltségek projektenként és költséghelyenként gyűlnek, a költségtúllépés már a kivitelezés közben látszik, nem csak a zárás után. A témát részletesebben a projekt költségvetés építőipari cégeknek szóló cikkünkben fejtjük ki.
+
+Excelben ugyanez kézi másolgatással, költséghelyenként külön fülön, eltérő számítási logikával megy. Az egyeztetés pedig napokat visz el, mielőtt egyáltalán az okra kérdeznél.
+
+### Bevételelemzés OLAP-kockával: vevők, termékek és régiók szerint
+
+A kérdés: mely vevők hozták a bevétel növekedését? A bevétel elemzés OLAP-kockával három dimenzió mentén megy: vevő, termék, régió. Egy kereskedelmi cégnél gyakori, hogy a növekedés nagy része néhány nagyvevőtől jön, míg a kisebb vevők forgalma csendben csökken. Az összesített szám ezt eltakarja, a vevő × termék nézet viszont azonnal megmutatja.
+
+Hogy az ERP-ből ez a három dimenzió egyáltalán kinyerhető-e, már a rendszerválasztáskor eldől. Ehhez a kereskedelmi cégek ERP-választásának szempontjai adnak támpontot.
+
+### Árréselemzés: ahol a bevétel és a költség találkozik
+
+Az árrés a legérzékenyebb mutató, mert két adatforrás találkozik benne. A kérdés: melyik termékcsoport árrése romlik? Vegyünk egy tipikus esetet: az összesített árrés egész évben 24% körül marad, a vezetőség pedig nyugodt. A termék × régió × hónap nézetben viszont látszik, hogy az egyik termékcsoport egy régióban fokozatosan gyengül, mert a vevői összetétel eltolódott, és a nagyobb kedvezményt kérő vevők aránya nőtt.
+
+Ez a keverékhatás: az összesítő stabil, miközben a részletekben romlik a helyzet. Csak a részletes kockában veszed észre időben.
+
+## P/L elemzés rétegzése: a konszolidált eredménytől a tételekig
+
+A rétegzés lényege, hogy felülről indulsz, és csak a döntéshez szükséges mélységig mész le. Az egyeztetés itt nem formalitás: minden szintnek vissza kell adnia a fölötte lévő szint összegét, és ettől lesz az elemzés döntésre alkalmas.
+
+### Az eredménykimutatás rétegei: árbevétel, fedezet, üzemi eredmény
+
+A felső réteg a nettó árbevétel. Ebből levonva a közvetlen költségeket kapod a fedezeti összeget, majd a közvetett költségek után az üzemi eredményt. A rétegek elnevezését mindig a magyar számviteli és controlling szóhasználathoz igazítjuk, a konkrét besorolást pedig a cég számviteli politikája határozza meg.
+
+### Lefúrás a szintek között: üzletág, termékcsoport, vevő, tétel
+
+A konszolidált eredménykimutatásból üzletági bontásra, onnan termékcsoport- és vevőszintre, végül a könyvelési tételekig juthatsz el. Minden lépésnél a részek összege egyezik a fölötte lévő számmal. Ha nem egyezik, a hiba a modellben van, és ezt jobb a kocka építésekor kiszűrni, mint a vezetői megbeszélésen.
+
+A buktatók ismertek. Eltérő számlarend a különböző rendszerekben, eltérő költséghely-kiosztási kulcsok, időbeli elhatárolások és a belső elszámolások, amelyeket a konszolidálásnál ki kell szűrni. Ezeket az elején külön meg kell nevezni és rögzíteni, nem menet közben.
+
+### Ki melyik réteget használja: vezetőség, üzletágvezető, controlling
+
+A vezetőség az összesített réteget nézi, az üzletágvezető a saját szegmenseit, a controlling pedig a tételszintig megy le, mert neki kell magyarázatot adnia az eltérésekre. Ha mindenki ugyanazt a modellt használja más-más mélységben, a megbeszélés a döntésről szól, nem arról, ki melyik számot hozta.
+
+## ERP riportolás és adatforrások: az OLAP-kocka alapjai
+
+Az OLAP-elemzés minősége az ERP-adatok egységességén múlik, ezért a bevezetés elején érdemes rendezni őket. Ha még a rendszerválasztásnál tartasz, az ERP-választás 10 szempontja ebben segít.
+
+### Forrásrendszerek összekötése: könyvelés, készlet, értékesítés, projekt
+
+Az ERP riportolás akkor ad hiteles képet, ha a könyvelés, a készletkezelés, az értékesítés és a projektek adatai rendszeresen és egységes szerkezetben kerülnek a modellbe. Az integráció és az adatcsere ezért nem háttérfeladat, hanem az elemzés előfeltétele. A betöltés ütemezése is ide tartozik: a vezetőnek tudnia kell, hogy a riport melyik napi állapotot mutatja.
+
+### Törzsadatok és adatminőség: az egységes definíciók alapja
+
+A vevők, a termékek, a költséghelyek és a főkönyvi számok törzsadatai adják a dimenziókat. Ha ugyanaz a vevő háromféle néven szerepel, a bevételelemzés három külön vevőt mutat. A számlarend és a költséghely-struktúra változásait ezért verziókövetve kell kezelni, hogy a tavalyi és az idei adat összehasonlítható maradjon.
+
+Minden betöltés után ellenőrző riport fusson: a kocka összege egyezzen a főkönyvi egyenleggel. Az átállási és adatmigrációs munkát az ERP bevezetés lépései, hónapról hónapra szerint érdemes időben beilleszteni a projektbe.
+
+## Önkiszolgáló riportolás: a vezető saját kérdéseire válaszol
+
+Az önkiszolgáló riportolás azt jelenti, hogy te magad kapsz választ a napi kérdéseidre, és nem kell megvárnod, amíg valaki összeállítja a táblázatot. Ez azonban csak előre rögzített adatmodellel, jogosultsági szintekkel és közös definíciókkal biztonságos.
+
+### Biztonságos önkiszolgálás: jogosultságok és egyetlen igazságforrás
+
+Egyetlen igazságforrás mellett a vezető nem kérdezheti meg "rosszul" az adatot: a fedezeti összeg mindenkinél ugyanazt jelenti. A jogosultságok pedig biztosítják, hogy az üzletágvezető csak a saját szegmensét lássa, a bérjellegű vagy bizalmas adatok pedig ne kerüljenek ki. Ha a riportok elérhetősége kérdés, érdemes átgondolni a felhő alapú vagy helyi telepítésű ERP szempontjait is.
+
+Kialakulóban lévő lehetőség az AI-alapú, természetes nyelvű lekérdezés: a vezető mondatban teszi fel a kérdést, és kapja a riportot. A pontosságot és a bizalmat itt is az adatminőség és a jogosultságkezelés adja, a nyelvi felület ezen nem változtat.
+
+## Bemutató: mit érdemes ellenőrizni az első OLAP-elemzésnél
+
+Általános szoftverbemutatóból keveset tudsz meg a saját céged kérdéseiről. Ezért érdemes olyan demót kérni, amelyben a te adataidból építenek modellt.
+
+### Saját adattal, konkrét kérdésekkel: a bemutató forgatókönyve
+
+Hozz saját vagy anonimizált mintaadatot és három-négy valódi kérdést: egy költségnövekedést, egy bevételi eltolódást és egy árrésproblémát. A bemutatón ezeket futtassák le, és közben ellenőrizd a következőket:
+
+- mennyire gyors és érthető a lefúrás az összegtől a tételig;
+
+- hogyan frissül az adat, és milyen gyakran;
+
+- ki mit láthat, vagyis hogyan működnek a jogosultságok;
+
+- exportálható-e az eredmény Excelbe;
+
+- visszakövethető-e minden szám a forrástételig.
+
+A bemutató végén legyen egy konkrét, mérhető első lépés, például egy P/L-kocka vagy egy árréselemzés. Így a döntés egy kipróbált eredményre épül, nem ígéretekre.
+
+## Következtetés: a céged adatai a döntések szolgálatában
+
+Az OLAP-kocka és a pivot nézet az Excel gyorsaságát egységes, megbízható adatmodellel ötvözi. Ugyanabból az adatból válaszol költség-, bevétel- és árréskérdésekre, és minden szint visszaadja a fölötte lévő összeget. Az Excel közben nem tűnik el: a kocka alá kerül az ellenőrzött adatréteg, az elemzők pedig megtartják megszokott felületüket.
+
+Ha szeretnéd látni, hogyan illeszthető az OLAP-elemzés a meglévő ERP-rendszeredhez, szívesen áttekintjük a SmartERP szakembereivel. Egy ingyenes konzultáció vagy szoftverbemutató keretében röviden bemutatjuk magunkat, a témát és a megoldásainkat, és közösen átnézhetjük a céged költség-, bevétel- és árréskérdéseit. A beszélgetés kötelezettségmentes.
+
+## Gyakran ismételt kérdések
+
+### Az OLAP-kocka kiváltja az Excelt?
+
+Nem, a kettő jól kiegészíti egymást. A kocka adja a megbízható, egységesen definiált adatréteget, az Excel pedig az elemzési és prezentációs felület maradhat. Az elemzők így megtartják a megszokott eszközüket, de ellenőrzött számokból dolgoznak.
+
+### Mikor érdemes az Excel pivotról OLAP-kockára váltani?
+
+Akkor, ha több felhasználó dolgozik ugyanazokkal a számokkal, a vezetői riport rendszeresen ismétlődik, az adat több forrásrendszerből jön, vagy auditnyomvonalra van szükség. Ha egyetlen elemző néz meg alkalmanként egy exportot, az Excel pivot elegendő.
+
+### Mennyire múlik az OLAP-elemzés az adatminőségen?
+
+Döntően. A kocka a hibás törzsadatot is gyorsan és következetesen megmutatja, de nem javítja ki. Ezért érdemes az elején rendezni a vevők, termékek, költséghelyek és főkönyvi számok törzsadatait, és minden betöltés után ellenőrző riportot futtatni.
+
+### Mit vigyek magammal egy OLAP-bemutatóra?
+
+Saját vagy anonimizált mintaadatot és három-négy valódi vezetői kérdést, például egy költségnövekedésről, egy bevételi eltolódásról és egy romló árrésről. A bemutatón ezek alapján ellenőrizheted a lefúrás sebességét, az adatfrissítést, a jogosultságokat és az eredmények visszakövethetőségét.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/olap-pivot-elemzes-ceg-adatok](https://smarterp.hu/hu/blog/olap-pivot-elemzes-ceg-adatok)

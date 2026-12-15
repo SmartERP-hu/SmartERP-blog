@@ -1,0 +1,181 @@
+---
+title: "OLAP-Pivot-Analyse: Lernen Sie die Daten Ihres Unternehmens besser kennen"
+description: "Die OLAP-Pivot-Analyse hilft Ihnen dabei, die Daten Ihres Unternehmens besser zu verstehen. Ein einheitliches Modell, schnelle Detailansichten und zuverlässige Berichte für bessere Geschäftsentscheidungen."
+slug: "olap-pivot-analyse-lernen-sie-die-daten-ihres-unternehmens-besser-kennen"
+lang: "de"
+edward_article_id: "d6ece34b-c50c-4d82-9222-1c04bf4f9cee"
+published_at: "2026-12-15T08:11:43.717Z"
+canonical_url: "https://smarterp.hu/de/blog/olap-pivot-analyse-lernen-sie-die-daten-ihres-unternehmens-besser-kennen"
+tags: ["Was ist ein „Olap-Würfel“?","Pivot-Tabelle für Unternehmensführung","mehrdimensionale Analyse","ERP-Berichterstellung","Kostenanalyse-Pivot-Tabelle","Tabelle zur Umsatzanalyse"]
+featured_image: "/content/blog/images/olap-pivot-analyse-lernen-sie-die-daten-ihres-unternehmens-besser-kennen-d6ece34b-c50c-4d82-9222-1c04bf4f9cee-1797264081499.jpg"
+---
+
+Am Monatsende liegen drei Dateien auf deinem Schreibtisch und es gibt drei unterschiedliche Endbeträge. Laut der Finanztabelle beträgt der Umsatz so viel, laut Vertrieb so viel, und das Controlling kommt auf eine dritte Zahl, da es mit anderen Periodengrenzen und einer anderen Kundeneinteilung rechnet. In solchen Fällen analysiert der Geschäftsführer nicht, sondern gleicht die Zahlen ab.
+
+## Die wichtigsten Erkenntnisse
+
+- Die OLAP-Tabelle besteht aus Dimensionen (Zeit, Produkt, Kunde, Kostenstelle, Region) und Kennzahlen (Umsatz, Kosten, Deckungsbeitrag), während die Pivot-Ansicht eine anpassbare Darstellung derselben Daten darstellt.
+
+- Die Excel-Pivot-Tabelle eignet sich hervorragend für individuelle, schnelle Analysen, doch bei mehreren Benutzern, regelmäßigen Managementberichten und mehreren Quellsystemen leidet ihre Zuverlässigkeit aufgrund manueller Aktualisierungen und Dateiversionen.
+
+- Bei der Margenanalyse kann die Gesamtmarge aufgrund von Mix-Effekten stabil bleiben, während sich die Marge einer Produktgruppe oder Region verschlechtert – dies wird jedoch erst im Detailbereich sichtbar.
+
+- Die Ebenen der Gewinn- und Verlustrechnung können nur dann für Entscheidungen herangezogen werden, wenn jede Ebene die Summe der darüberliegenden Ebene wiedergibt; daher müssen die Kontenordnung, die Verteilungsschlüssel und die internen Verrechnungen im Voraus festgelegt werden.
+
+- Bei der ersten OLAP-Präsentation empfiehlt es sich, anhand eigener oder anonymisierter Daten und konkreter Fragen das Drilldown, die Aktualisierung, die Berechtigungen und die Rückverfolgbarkeit zu testen.
+
+Eine Lösung für diese Situation bietet der OLAP-Cube: ein vorab strukturiertes, mehrdimensionales Datenmodell, in dem Kennzahlen und Perspektiven einmalig und einheitlich definiert werden. Die Pivot-Ansicht ist eine interaktive, anpassbare Darstellung derselben Daten. Durch Ziehen kannst du Zeilen, Spalten und Filter austauschen, wobei die Zahlen in jeder Anordnung gleich bleiben.
+
+Der Begriff OLAP (Online Analytical Processing) wurde 1993 von E. F. Codd und seinen Mitarbeitern eingeführt, ausgehend vom Bedarf an mehrdimensionalen Analysefähigkeiten für Geschäftsanalysten. Die Geschichte des Begriffs ist auch heute noch mit diesem Gedanken verbunden. Die FASMI-Definition (Fast Analysis of Shared Multidimensional Information) fügte später einen Maßstab hinzu: Das System muss eine schnelle, gemeinsam genutzte und mehrdimensionale Informationsanalyse unterstützen. Dies hilft bei der Entscheidung, ob es sich bei einer Lösung tatsächlich um OLAP handelt oder nur um eine gut formatierte Tabelle.
+
+## OLAP-Cube und Pivot-Analyse: Grundlagen der Funktionsweise
+
+Bevor man irgendetwas vergleicht, sollte man zwei Begriffe voneinander unterscheiden: das Modell und die Ansicht.
+
+### Was ist ein OLAP-Cube: Dimensionen und Kennzahlen
+
+Der Cube besteht aus zwei Bausteinen. Die Dimensionen geben an, aus welcher Perspektive wir die Zahlen betrachten: Dazu gehören beispielsweise Zeit, Produkt, Kunde, Kostenstelle oder Region. Die Kennzahlen geben an, was gemessen wird: zum Beispiel den Umsatz, die Kosten oder den Deckungsbeitrag.
+
+Die Dimensionen enthalten auch eine Hierarchie. Die Zeit lässt sich von Jahren in Quartale, Monate und Tage unterteilen, das Produkt von Produktgruppen in Artikelnummern. Der Cube berechnet die Summen im Voraus, sodass das Drilldown innerhalb von Sekunden erfolgt, selbst wenn die zugrunde liegende Datenbank viele Millionen Datensätze enthält.
+
+### Mehrdimensionale Analyse: dieselben Daten aus verschiedenen Blickwinkeln
+
+Sie können denselben Umsatz nach Produktgruppen, dann nach Regionen und schließlich nach Kunden betrachten, ohne dafür eine neue Abfrage erstellen zu müssen. In der Pivot-Ansicht ordnen Sie die Dimensionen einfach neu an. Das Modell berechnet in jeder Ansicht anhand derselben Definition, daher weichen die Zahlen nicht voneinander ab.
+
+Es gibt jedoch auch Grenzen: OLAP korrigiert keine fehlerhaften oder unvollständigen Daten, sondern zeigt sie lediglich schneller und konsistenter an. Wenn die Eingabedaten ungeordnet sind, stellt der Cube diese Unordnung ebenfalls mehrdimensional dar.
+
+## OLAP und Excel-Pivot-Tabellen: Die Grenzen der Tabelle und die Vorteile des OLAP-Cubes
+
+Die Frage ist nicht, welches Tool das bessere ist, sondern welches zu der Aufgabe passt, die Sie gerade lösen möchten.
+
+### Die Stärke der Excel-Pivot-Tabelle: schnelle, flexible und individuelle Analyse
+
+Bei Daten, die aus dem ERP-System exportiert wurden, ist die Excel-Pivot-Tabelle hervorragend geeignet. Ein Analyst kann sie innerhalb weniger Minuten erstellen, wenn die Geschäftsleitung eine Ad-hoc-Frage stellt, und es ist keine vorherige Modellierung erforderlich. Bei einer einmaligen Untersuchung, kleinen Datenmengen und einem einzigen Quellsystem gibt es keinen schnelleren Weg.
+
+### Pivot-Tabellen im Unternehmensmanagement: Wo die Tabelle an ihre Grenzen stößt
+
+Bei der Verwendung von Pivot-Tabellen in der Unternehmensführung treten Probleme mit dem Umfang auf. Wenn mehrere Personen an demselben Bericht arbeiten, wenn der Managementbericht monatlich oder wöchentlich wiederholt wird und wenn die Daten aus mehreren Systemen stammen, leidet die Zuverlässigkeit der Tabelle. Manuelle Aktualisierungen bleiben aus, es kursieren mehrere Versionen der Datei, die Zugriffsrechte lassen sich nur schwer voneinander trennen, und in jeder Datei wird der Deckungsbetrag etwas anders berechnet.
+
+Dies sind keine Fehler von Excel, sondern natürliche Folgen des manuellen Prozesses. Ein falscher Kopiervorgang oder ein vergessenes Filter reicht aus, damit zwei Führungskräfte zwei unterschiedliche Zahlen für denselben Zeitraum sehen.
+
+### Der Vorteil des OLAP-Cubes: einheitliche Definitionen und schnelles Drilldown
+
+Der größte Vorteil des Cubes besteht darin, dass Definitionen – wie beispielsweise der Nettoumsatz oder der Deckungsbeitrag – einmalig festgelegt werden und alle mit demselben Modell arbeiten. Die Aktualisierung erfolgt automatisch, die Zugriffsrechte lassen sich benutzerspezifisch regeln, und die Drilldown-Funktion bleibt vom Gesamtbetrag bis zur Einzelposition innerhalb desselben Modells.
+
+Bei der Entscheidung sollten fünf Aspekte berücksichtigt werden: Wie viele Nutzer verwenden die Daten, wie groß ist das Datenvolumen, wie oft muss eine Aktualisierung erfolgen, aus wie vielen Quellsystemen stammen die Daten und ist ein Prüfpfad erforderlich? Wenn ein Analyst einmal im Monat einen Export einsehen möchte, ist die Datenwürfel-Lösung eine unnötige Investition – und das ist auch nicht ihr Zweck.
+
+Eine gängige und gut funktionierende Konstellation ist, dass das Datenwürfel-System die zuverlässige Datenebene bereitstellt, während Excel weiterhin als Plattform für Analysen und Präsentationen dient. Die Analysten behalten ihr gewohntes Werkzeug bei, arbeiten aber nun mit geprüften Zahlen.
+
+## Kosten-, Umsatz- und Margenanalyse: Beispiele für Führungskräfte
+
+Jede gute Analyse beginnt mit einer Frage der Unternehmensleitung. Die folgenden Beispiele veranschaulichen typische Situationen anhand von gerundeten Zahlen, um die Logik der Drilldown-Analyse zu verdeutlichen.
+
+### Kostenanalyse in der Pivot-Ansicht: nach Kostenstellen und Projekten
+
+Die Frage: Warum steigen die indirekten Kosten in einem Geschäftsbereich? Die Kostenanalyse in der Pivot-Ansicht beginnt mit dem Jahresgesamtbetrag. Von dort aus dringen Sie in die monatliche Ebene vor, wo sich herausstellt, dass der Anstieg im dritten Quartal auftrat. Von dort wechseln Sie zu den Kostenstellen und schließlich zu den Posten, wo Sie erkennen, dass ein neuer Mietvertrag und einige externe Dienstleistungen den Anstieg verursacht haben.
+
+Bei einem Bauunternehmen funktioniert das auf Projektbasis. Wenn die direkten Material- und Arbeitskosten pro Projekt und Kostenstelle erfasst werden, ist die Kostenüberschreitung bereits während der Ausführung erkennbar und nicht erst nach Abschluss des Projekts. Wir gehen näher auf dieses Thema in unserem Artikel zum Thema Projektbudgetierung für Bauunternehmen ein.
+
+In Excel erfolgt dies durch manuelles Kopieren, mit separaten Registerkarten pro Kostenstelle und unterschiedlicher Berechnungslogik. Die Abstimmung dauert Tage, bevor man überhaupt nach den Ursachen fragen kann.
+
+### Umsatzanalyse mit OLAP-Cube: nach Kunden, Produkten und Regionen
+
+Die Frage lautet: Welche Kunden haben zum Umsatzwachstum beigetragen? Die Umsatzanalyse mit einem OLAP-Cube erfolgt entlang dreier Dimensionen: Kunde, Produkt, Region. Bei Handelsunternehmen kommt es häufig vor, dass ein Großteil des Wachstums von einigen wenigen Großkunden stammt, während der Umsatz der kleineren Kunden still und leise zurückgeht. Die Gesamtzahl verschleiert dies, die Ansicht „Kunde × Produkt“ zeigt es hingegen sofort auf.
+
+Ob sich diese drei Dimensionen überhaupt aus dem ERP-System extrahieren lassen, entscheidet sich bereits bei der Systemauswahl. Als Anhaltspunkt dienen hierfür die Kriterien für die ERP-Auswahl von Handelsunternehmen.
+
+### Margenanalyse: Wo Umsatz und Kosten aufeinandertreffen
+
+Die Marge ist der empfindlichste Indikator, da hier zwei Datenquellen aufeinandertreffen. Die Frage lautet: Bei welcher Produktgruppe verschlechtert sich die Marge? Nehmen wir einen typischen Fall: Die Gesamtmarge bleibt das ganze Jahr über bei etwa 24 %, und die Geschäftsleitung ist beruhigt. In der Ansicht „Produkt × Region × Monat“ zeigt sich jedoch, dass eine Produktgruppe in einer Region allmählich an Boden verliert, da sich die Kundenzusammensetzung verschoben hat und der Anteil der Kunden, die größere Rabatte verlangen, gestiegen ist.
+
+Das ist der Mix-Effekt: Die Gesamtbilanz ist stabil, während sich die Situation im Detail verschlechtert. Das erkennt man erst rechtzeitig in der Detailansicht.
+
+## Schichtung der Gewinn- und Verlustrechnung: vom konsolidierten Ergebnis bis zu den Einzelposten
+
+Der Kern der Schichtung besteht darin, dass man von oben beginnt und nur so tief hinabgeht, wie es für die Entscheidung erforderlich ist. Die Abstimmung ist hier keine Formalität: Jede Ebene muss die Summe der darüber liegenden Ebene wiedergeben, und dadurch wird die Analyse entscheidungsfähig.
+
+### Die Ebenen der Gewinn- und Verlustrechnung: Umsatz, Deckungsbeitrag, Betriebsergebnis
+
+Die oberste Ebene ist der Nettoumsatz. Zieht man davon die direkten Kosten ab, erhält man die Deckungssumme, und nach Abzug der indirekten Kosten ergibt sich das Betriebsergebnis. Die Bezeichnungen der Ebenen passen wir stets an die ungarische Fachsprache im Bereich Rechnungswesen und Controlling an, wobei die konkrete Einordnung durch die Rechnungslegungsgrundsätze des Unternehmens bestimmt wird.
+
+### Aufschlüsselung nach Ebenen: Geschäftsbereich, Produktgruppe, Kunde, Posten
+
+Von der konsolidierten Gewinn- und Verlustrechnung gelangst du zur Aufschlüsselung nach Geschäftsbereichen, von dort zur Ebene der Produktgruppen und Kunden und schließlich zu den Buchungsposten. Bei jedem Schritt stimmt die Summe der Teilbeträge mit dem darüberliegenden Wert überein. Wenn dies nicht der Fall ist, liegt ein Fehler im Modell vor, und es ist besser, diesen bereits beim Aufbau des Modells zu erkennen als erst bei der Führungskräftesitzung.
+
+Die Fallstricke sind bekannt: unterschiedliche Kontenpläne in den verschiedenen Systemen, unterschiedliche Kostenstellenzuordnungsschlüssel, zeitliche Abgrenzungen und interne Verrechnungen, die bei der Konsolidierung herausgefiltert werden müssen. Diese müssen zu Beginn gesondert benannt und festgehalten werden, nicht erst im Laufe des Prozesses.
+
+### Wer nutzt welche Ebene: Geschäftsleitung, Geschäftsbereichsleiter, Controlling
+
+Die Geschäftsleitung betrachtet die aggregierte Ebene, der Geschäftsbereichsleiter seine eigenen Segmente, während das Controlling bis auf die Einzelpostenebene heruntergeht, da es die Abweichungen erklären muss. Wenn alle dasselbe Modell in unterschiedlicher Detailtiefe nutzen, dreht sich die Besprechung um die Entscheidung und nicht darum, wer welche Zahl vorgelegt hat.
+
+## ERP-Berichterstattung und Datenquellen: Grundlagen des OLAP-Cubes
+
+Die Qualität der OLAP-Analyse hängt von der Einheitlichkeit der ERP-Daten ab, daher lohnt es sich, diese zu Beginn der Einführung zu ordnen. Wenn Sie sich noch in der Phase der Systemauswahl befinden, helfen Ihnen die 10 Kriterien für die ERP-Auswahl dabei.
+
+### Anbindung von Quellsystemen: Buchhaltung, Lager, Vertrieb, Projekte
+
+Die ERP-Berichterstattung liefert nur dann ein aussagekräftiges Bild, wenn die Daten aus Buchhaltung, Bestandsverwaltung, Vertrieb und Projekten regelmäßig und in einheitlicher Struktur in das Modell eingespeist werden. Die Integration und der Datenaustausch sind daher keine Hintergrundaufgaben, sondern eine Voraussetzung für die Analyse. Dazu gehört auch die Planung der Datenübernahme: Die Führungskraft muss wissen, welchen Tagesstand der Bericht widerspiegelt.
+
+### Stammdaten und Datenqualität: die Grundlage für einheitliche Definitionen
+
+Die Stammdaten von Kunden, Produkten, Kostenstellen und Hauptbuchkonten bilden die Dimensionen. Wenn derselbe Kunde unter drei verschiedenen Namen geführt wird, zeigt die Umsatzanalyse drei separate Kunden an. Änderungen an der Rechnungsordnung und der Kostenstellenstruktur müssen daher versionsverfolgt verwaltet werden, damit die Daten des Vorjahres und des laufenden Jahres vergleichbar bleiben.
+
+Nach jedem Import sollte ein Kontrollbericht ausgeführt werden: Die Summe der Felder muss mit dem Hauptbuchsaldo übereinstimmen. Die Umstellungs- und Datenmigrationsarbeiten sollten entsprechend den Schritten der ERP-Einführung, Monat für Monat, rechtzeitig in das Projekt integriert werden.
+
+## Selbstbedienungs-Berichterstellung: Der Manager beantwortet seine eigenen Fragen
+
+Selbstbedienungs-Berichterstellung bedeutet, dass Sie selbst Antworten auf Ihre täglichen Fragen erhalten und nicht warten müssen, bis jemand die Tabelle erstellt hat. Dies ist jedoch nur mit einem vorab festgelegten Datenmodell, Berechtigungsstufen und gemeinsamen Definitionen sicher.
+
+### Sicheres Self-Service-Reporting: Berechtigungen und eine einzige Quelle der Wahrheit
+
+Bei einer einzigen Quelle der Wahrheit kann der Manager die Daten nicht „falsch“ abfragen: Der Deckungsbetrag hat für alle dieselbe Bedeutung. Die Berechtigungen stellen zudem sicher, dass der Geschäftsbereichsleiter nur sein eigenes Segment einsehen kann und dass lohnbezogene oder vertrauliche Daten nicht nach außen gelangen. Wenn die Verfügbarkeit der Berichte ein Thema ist, lohnt es sich, auch die Aspekte einer cloudbasierten oder lokal installierten ERP-Lösung zu berücksichtigen.
+
+Eine sich abzeichnende Möglichkeit ist die KI-basierte Abfrage in natürlicher Sprache: Der Manager stellt die Frage in einem Satz und erhält den Bericht. Auch hier werden Genauigkeit und Vertrauen durch die Datenqualität und die Berechtigungsverwaltung gewährleistet; die sprachliche Benutzeroberfläche ändert daran nichts.
+
+## Demonstration: Was Sie bei der ersten OLAP-Analyse überprüfen sollten
+
+Bei einer allgemeinen Software-Demo erfährst du nur wenig über die spezifischen Fragestellungen deines eigenen Unternehmens. Daher lohnt es sich, eine Demo anzufordern, bei der ein Modell anhand deiner eigenen Daten erstellt wird.
+
+### Mit eigenen Daten und konkreten Fragen: Das Szenario der Präsentation
+
+Bringen Sie eigene oder anonymisierte Beispieldaten sowie drei bis vier konkrete Fragen mit: eine Kostensteigerung, eine Umsatzverschiebung und ein Margenproblem. Lassen Sie diese während der Präsentation durchspielen und prüfen Sie dabei Folgendes:
+
+- Wie schnell und verständlich ist die Drilldown-Funktion vom Gesamtbetrag bis zur Einzelposition?
+
+- wie die Daten aktualisiert werden und wie oft;
+
+- wer was sehen kann, d. h. wie die Berechtigungen funktionieren;
+
+- ob das Ergebnis nach Excel exportiert werden kann;
+
+- ob sich jede Zahl bis zur Quellposition zurückverfolgen lässt.
+
+Am Ende der Präsentation sollte ein konkreter, messbarer erster Schritt stehen, zum Beispiel eine Gewinn- und Verlustrechnung oder eine Margenanalyse. So basiert die Entscheidung auf einem erprobten Ergebnis und nicht auf Versprechungen.
+
+## Fazit: Die Daten Ihres Unternehmens im Dienste der Entscheidungen
+
+Die OLAP-Kubus- und Pivot-Ansicht verbinden die Schnelligkeit von Excel mit einem einheitlichen, zuverlässigen Datenmodell. Aus denselben Daten werden Fragen zu Kosten, Erlösen und Margen beantwortet, und jede Ebene gibt die Summe der darüberliegenden Ebene wieder. Excel bleibt dabei erhalten: Die geprüfte Datenschicht wird unter die Cube-Struktur eingebunden, und die Analysten behalten ihre gewohnte Benutzeroberfläche bei.
+
+Wenn Sie sehen möchten, wie sich die OLAP-Analyse in Ihr bestehendes ERP-System integrieren lässt, besprechen wir dies gerne mit den Experten von SmartERP. Im Rahmen einer kostenlosen Beratung oder einer Software-Demonstration stellen wir uns, das Thema und unsere Lösungen kurz vor und können gemeinsam die Kosten-, Umsatz- und Margenfragen Ihres Unternehmens durchgehen. Das Gespräch ist unverbindlich.
+
+## Häufig gestellte Fragen
+
+### Ersetzt der OLAP-Cube Excel?
+
+Nein, die beiden ergänzen sich gut. Der Cube liefert die zuverlässige, einheitlich definierte Datenebene, während Excel weiterhin als Analyse- und Präsentationsplattform dienen kann. So behalten die Analysten ihr gewohntes Werkzeug, arbeiten aber mit geprüften Zahlen.
+
+### Wann lohnt es sich, von Excel-Pivot-Tabellen auf ein OLAP-Cube umzusteigen?
+
+Dann, wenn mehrere Nutzer mit denselben Zahlen arbeiten, sich das Management-Reporting regelmäßig wiederholt, die Daten aus mehreren Quellsystemen stammen oder ein Prüfpfad erforderlich ist. Wenn ein einzelner Analyst gelegentlich einen Export einsehen möchte, reicht eine Excel-Pivot-Tabelle aus.
+
+### Inwieweit hängt die OLAP-Analyse von der Datenqualität ab?
+
+Entscheidend. Das OLAP-Cube zeigt fehlerhafte Stammdaten zwar schnell und konsistent an, korrigiert sie jedoch nicht. Daher lohnt es sich, die Stammdaten von Kunden, Produkten, Kostenstellen und Hauptbuchkonten von Anfang an zu bereinigen und nach jedem Import einen Kontrollbericht auszuführen.
+
+### Was sollte ich zu einer OLAP-Präsentation mitbringen?
+
+Eigene oder anonymisierte Beispieldaten sowie drei bis vier konkrete Fragen aus der Unternehmensführung, zum Beispiel zu einem Kostenanstieg, einer Umsatzverschiebung und einer sich verschlechternden Marge. Anhand dieser Beispiele kannst du bei der Präsentation die Geschwindigkeit der Detailansicht, die Datenaktualisierung, die Zugriffsrechte und die Rückverfolgbarkeit der Ergebnisse überprüfen.
+
+---
+
+**Live-Artikel auf SmartERP ansehen:** [https://smarterp.hu/de/blog/olap-pivot-analyse-lernen-sie-die-daten-ihres-unternehmens-besser-kennen](https://smarterp.hu/de/blog/olap-pivot-analyse-lernen-sie-die-daten-ihres-unternehmens-besser-kennen)
