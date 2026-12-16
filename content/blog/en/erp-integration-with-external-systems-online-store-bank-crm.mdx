@@ -1,0 +1,185 @@
+---
+title: "ERP integration with external systems: online store, bank, CRM"
+description: "ERP integration with existing systems reduces manual work. Find out how to securely connect your online store, bank, and CRM!"
+slug: "erp-integration-with-external-systems-online-store-bank-crm"
+lang: "en"
+edward_article_id: "cec09d77-db0e-4a09-9ee1-1fda3d3ef86b"
+published_at: "2026-12-16T06:53:43.982Z"
+canonical_url: "https://smarterp.hu/en/blog/erp-integration-with-external-systems-online-store-bank-crm"
+tags: ["ERP e-commerce integration","ERP banking integration","data exchange between systems","ERP API connection","Custom Integration Development","ERP-CRM Integration"]
+featured_image: "/content/blog/images/erp-integration-with-external-systems-online-store-bank-crm-cec09d77-db0e-4a09-9ee1-1fda3d3ef86b-1797352068511.jpg"
+---
+
+The same customer is listed by a short name in the CRM, by their full company name in the ERP, and under a third name in the online store. Prices and inventory levels are also tracked in multiple places, and discrepancies often only come to light during month-end closing. ERP integration with existing systems provides a solution to this situation, but only if it is first determined what systems to connect, how to connect them, and what data synchronization and validation rules to apply.
+
+## Key Points to Know
+
+- The order of integrations is determined by the amount of manual work, the cost of error correction, and the time required for closing; for SMEs, the online store inventory and orders typically take priority, followed by bank imports, and finally the CRM.
+
+- All master data should have a single source system; two-way synchronization should only be implemented when justified, as it can lead to duplication and conflicts.
+
+- When connecting ERP and CRM, only converted customers should be transferred to the ERP based on their tax ID, while customer balances and order history should flow back.
+
+- File-based exchange is sufficient for legacy systems and banking data; APIs are needed for real-time queries, and webhooks for event-driven responses.
+
+- Bank data matching should be rule-based; machine learning should only make recommendations, and approval should remain a human decision.
+
+## ERP integration is a business decision, not merely an API task
+
+Most articles on integration focus on “endpoints” and “*data fields.” For you, however, the issue isn’t the endpoint itself, but rather which connection will reduce manual work the fastest and what level of risk each technical choice entails.
+
+That’s why this article takes a decision-maker’s perspective. We’ll examine which integration pays off first, how to avoid data duplication, and what it means from a business standpoint if a transfer fails silently while no one notices.
+
+Integration does not create order; rather, it reflects what already exists in the processes.
+
+## Which integrations pay off the fastest?
+
+The answer comes not from the technology, but from the process map. If you can map out who records the same data, where, and how often, the order will almost reveal itself.
+
+### Measurable factors for return on investment: manual work, errors, and closing time
+
+There are three things worth measuring. The first is manual labor: how many people spend how many hours transferring data from one system to another. The second is the cost of correcting erroneous entries—that is, the time spent fixing misrecorded orders, duplicate customers, and incorrect invoices. The third is the time required for reconciliation, because if reconciling bank and online store transactions takes days, that’s where integration delivers the greatest benefit.
+
+Even without specific numbers, a simple table is sufficient: process, number of entries, frequency of entries, and typical errors.
+
+### Typical order: inventory and orders, bank, then customer relations
+
+For many small businesses, synchronizing inventory and orders with the online store yields the fastest results, because this is where the most manual, daily data entry occurs. This is followed by bank data import, which speeds up the closing process, and finally customer relationship management—that is, integrating the CRM and ERP systems. Of course, the business model can reorder this list: for a project-based service provider, the CRM integration might take priority.
+
+It’s also worth keeping the ERP implementation schedule in mind so that the phases of integration don’t conflict with other implementation tasks.
+
+### When is it best to organize the processes first?
+
+If three people perform the same task in three different ways, integration won’t improve the situation—it will only spread the inconsistency more quickly. In this case, the first step is to designate a master data manager: someone responsible for customers, products, and prices. If a system replacement is also on the table, integration requirements should be included among the ten criteria for selecting an ERP system.
+
+## Top recommendation: How to avoid data duplication
+
+Data duplication occurs when two systems both consider themselves “entitled” to the same data. The solution is a rule, not software: every master record has exactly one owner system.
+
+### Master data owners: customer, product, price, inventory
+
+Assign a single source system to each master record; other systems should either read the data or update it according to the rule. Typically, products, prices, and inventory reside in the ERP; potential customers are in the CRM; and converted customers are then transferred to the ERP. If you document this in a single-page table and include the name of the person responsible, disputes will be resolved as early as the planning stage.
+
+### Synchronization Direction and Conflict Resolution
+
+Two-way synchronization may seem convenient, but it is a typical source of duplication and conflicts; therefore, it should only be implemented when justified, and even then, with a clear rule specifying which system’s changes take precedence. Unidirectional data flow is much easier to monitor and troubleshoot.
+
+### ERP-CRM Integration: Customer Identification Without Duplicates
+
+Imagine a business that is recorded in the CRM by its short name but in the ERP by its full company name. Without a tax ID, the two systems create two separate customer records, resulting in two separate account balances and two separate transaction histories.
+
+The ERP-CRM integration should therefore be based on the tax ID or VAT number, and only the converted customer should be transferred to the ERP. The customer balance and order history flow back into the CRM, so the sales representative can see whether the customer has an outstanding balance, but no duplicate customer records are created. In our own integration projects, master data reconciliation follows the same pattern: the unique identifier rule is determined before synchronization, not after.
+
+## Data Exchange with Existing Systems: Formats and APIs
+
+Choosing the channel is also a business decision: it depends on how quickly the data needs to arrive and what happens if a message gets stuck.
+
+### Data exchange between systems: API, webhook, or file
+
+An ERP API connection is justified when real-time queries or transactions are required—for example, when the online store requests a price or available inventory. A webhook provides an immediate response to an event: if the status of an order changes in one system, the other system is notified right away. File-based data exchange (CSV, XML, scheduled transfers) is suitable for older systems and banking data, where real-time updates are not required.
+
+Therefore, not every data exchange requires an API. If the connected system only outputs data once a day, a well-designed file transfer is a more cost-effective and reliable solution.
+
+### Should you develop a custom integration or use an existing data connection?
+
+A ready-made data connection is a good choice if the process is standardized and the connected system rarely changes. Developing a custom integration is justified when the process is truly unique, such as when special pricing or a multi-step approval process is involved. Four factors are decisive: the uniqueness of the process, the frequency of changes to the connected system, the deployment model, and who will be responsible for long-term maintenance. It also matters whether the ERP is cloud-based or on-premises, as this determines what kind of connection can be securely established.
+
+## ERP-Webshop Integration: Orders and Inventory in Sync
+
+For retail companies, ERP-webshop integration often delivers the fastest visible results, as the manual transfer of orders is immediately eliminated from daily operations.
+
+### Orders and statuses: a two-way process
+
+You must decide in advance when the order is transferred to the ERP system: after payment confirmation, or as soon as the order is placed. The first approach results in fewer canceled items, while the second reserves inventory sooner. The statuses follow the reverse order: picked, shipped, invoiced. This way, the customer can see the status of their order in the online store, and customer service doesn’t have to make follow-up calls.
+
+### Multi-channel inventory reservation: preventing overselling
+
+The online store still shows the item as in stock, even though it’s already out of stock in the warehouse. The order is canceled afterward, which erodes customer trust and triggers manual processing.
+
+Inventory must be managed as a single source of truth; the online store then retrieves the available inventory from there—that is, it subtracts the already reserved quantity from the physical inventory. Decide in advance whether reservations are made when an item is added to the cart, when the order is placed, or at checkout. The synchronization frequency should also be tailored to the product: real-time updates are necessary for fast-moving items, while scheduled updates are sufficient for slower-moving ones.
+
+## ERP-Bank Integration: Bank Statements and Invoicing
+
+ERP-bank integration primarily affects daily manual tasks and closing procedures, which is why the measurable benefits are greatest in this area.
+
+### Importing bank statements: MT940, camt.053 (BankToCustomerStatement), CSV, ...
+
+The import format depends on what the bank provides: it can be MT940, camt.053 XML, or various online banking file formats, such as CSV. Even more important than the format is the rule of importing without duplicates. Each transaction must have a unique bank reference, which the import process verifies, and if there are multiple bank accounts, the transactions must be separated by account. This way, even if a statement is imported twice, it will not result in double-entry bookkeeping.
+
+### Automatic Matching: Where Machine Learning Helps and Where Human Judgment Is Needed
+
+With many bank entries arriving with brief descriptions, manual matching becomes a bottleneck in the closing process. Rule-based matching (account number, amount, reference) resolves most items at the beginning of processing and refers uncertain cases for a decision.
+
+Machine learning helps where rules alone are no longer sufficient, such as in cases of incomplete descriptions. It can make suggestions, but approval should remain a human task, because incorrectly matched payments can cause damage to both the customer’s balance and the collection process.
+
+### Invoicing and Tax Authority Data Reporting: The Rules Are Changing
+
+NAV Online Invoice data reporting is relevant for companies subject to the obligation to report invoice data. Here, the handling of cancellation and correction documents is key, as their incorrect transmission causes discrepancies in data reporting. The detailed rules may change, so the interface must be designed to be configurable, not hard-coded. This requires the same approach as keeping up with legislative changes in accounting: adjustments should be made through configuration, not by redeveloping the system.
+
+## Error Handling and Monitoring: Silent Errors Are the Most Costly
+
+While everyone notices a glaring error, a silent one can go unnoticed for weeks, and it’s only at the close of the period that it becomes apparent that the two systems no longer show the same data. That’s why you need an integration that not only works but also clearly signals when errors occur.
+
+### Fault-tolerant transmission and error handling
+
+The transmission must be fault-tolerant: if the same message arrives twice, it should not result in two orders or two invoices. Failed items should be placed in an error queue so they are not lost. This way, the error remains traceable, can be reprocessed after correction, and does not disappear silently.
+
+### Alerts, Reconciliation Reports, and Areas of Responsibility
+
+Effective monitoring consists of three elements:
+
+- daily reconciliation: orders and invoices, inventory discrepancies, bank balance, and posted balance;
+
+- alerts triggered when thresholds are exceeded, which do not wait until the end of the month;
+
+- a designated person who actually addresses the alert.
+
+OLAP and pivot analysis help in reviewing discrepancies, as the duplicate-free data quickly reveals which processes are causing the discrepancies.
+
+## Summary and Next Steps: Request a Quote for Your Systems
+
+Three decisions determine whether the integration will pay off. The order of integrations should be based on measurable return on investment; every master data record should have an owner; and error handling should be part of the planning, not an afterthought. This approach is not suitable for cleaning up disorganized processes on its own, but if the processes are well-defined, it significantly reduces manual work and closing time.
+
+### What to Prepare for a Request for Proposal
+
+The accuracy of the proposal depends on the input data. Please provide the following:
+
+- a list of the systems involved and their versions;
+
+- designation of the master data administrators;
+
+- the volume of key processes, i.e., the monthly number of items;
+
+- the timeframe planned for 2027.
+
+Even without specific pricing details, this information provides a fairly accurate picture. If you’d like to see what to include in a request for proposal, you’ll find additional considerations there.
+
+We’d be happy to introduce ourselves, explain our solutions, and discuss how we can work together. If you feel it would be beneficial to discuss your integration priorities together, please request a free consultation or software demo from us; once we’re familiar with your systems, we can work together to determine the order of priority.
+
+## Frequently Asked Questions
+
+### Which ERP integration pays off the fastest for a small business?
+
+For retail companies, it’s typically the synchronization of online store inventory and orders, since this is where the most manual data entry occurs on a daily basis. Bank data import comes next, as it shortens closing times, and CRM integration is usually third. The business model can reorder this sequence, so it’s worth assessing first where the same data is entered most frequently.
+
+### How can you prevent the same customer from appearing twice in both the CRM and the ERP?
+
+A single host system must be designated for each customer, and identification must be based on a tax ID or VAT number. Only the converted customer should be transferred to the ERP, and before synchronization, the identification rule should filter out duplicates. This way, there won’t be two records for the same business—one with the short name and one with the full company name.
+
+### When is file-based data exchange sufficient, and when is an API or webhook required?
+
+File-based exchange (CSV, XML, scheduled transfer) is sufficient for older systems and banking data, where immediate updates aren’t required. An API connection is needed when the goal is real-time queries or transactions, such as checking available inventory. A webhook is ideal when you need to respond immediately to an event, such as a change in order status.
+
+### When is it worth developing a custom integration instead of using a ready-made connector?
+
+When the process is truly unique, the connected system changes frequently, or the off-the-shelf connector does not cover the required logic. For standard processes, an off-the-shelf connector is faster and simpler. Factors to consider when making this decision include whether the deployment is cloud-based or on-premises, as well as who will be responsible for long-term maintenance.
+
+### How can you prevent integration from failing silently?
+
+The transfer must be designed to be redundant, and failed items must be sent to a queue so they aren’t lost. Daily reconciliation of orders, invoices, inventory, and balances is required, along with alerts for values exceeding thresholds and a designated person in charge. This way, discrepancies are detected within days, not just at month-end closing.
+
+(* endpoint => a sub-address within a web service where machine-to-machine communication occurs; data field => a specific field in a database relation, or the name of one of the descriptive elements of the data used during an API connection)
+
+---
+
+**Read live article on SmartERP:** [https://smarterp.hu/en/blog/erp-integration-with-external-systems-online-store-bank-crm](https://smarterp.hu/en/blog/erp-integration-with-external-systems-online-store-bank-crm)

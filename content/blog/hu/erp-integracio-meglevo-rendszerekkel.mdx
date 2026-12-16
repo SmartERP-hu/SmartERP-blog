@@ -1,0 +1,185 @@
+---
+title: "ERP integráció külső rendszerekkel: webshop, bank, CRM"
+description: "Az ERP integráció meglévő rendszerekkel csökkenti a kézi munkát. Tudja meg, hogyan kösse össze biztonságosan a webshopot, a bankot és a CRM-et!"
+slug: "erp-integracio-meglevo-rendszerekkel"
+lang: "hu"
+edward_article_id: "cec09d77-db0e-4a09-9ee1-1fda3d3ef86b"
+published_at: "2026-12-16T06:53:43.982Z"
+canonical_url: "https://smarterp.hu/hu/blog/erp-integracio-meglevo-rendszerekkel"
+tags: ["erp webshop integráció","erp banki integráció","adatcsere rendszerek között","erp api kapcsolat","egyedi integráció fejlesztés","erp crm összekötés"]
+featured_image: "/content/blog/images/erp-integracio-meglevo-rendszerekkel-cec09d77-db0e-4a09-9ee1-1fda3d3ef86b-1797352068511.jpg"
+---
+
+Ugyanaz az ügyfél a CRM-ben rövid néven szerepel, az ERP-ben teljes cégnéven, a webshopban pedig egy harmadik címmel. Az ár és a készletszám is több helyen él, és az eltérés gyakran csak a hó végi zárásnál derül ki. Az ERP integráció meglévő rendszerekkel erre a helyzetre ad választ, de csak akkor, ha előbb eldől, mit mivel és milyen adatszinkronizációs / érvényesítési szabállyal kötünk össze.
+
+## A legfontosabb tudnivalók
+
+- Az integrációk sorrendjét a kézi munka, a hibajavítás költsége és a zárási idő határozza meg, kkv-knál jellemzően a webshop-készlet és -rendelés áll az élen, utána jön a banki import, végül a CRM.
+
+- Minden törzsadatnak egyetlen gazdarendszere legyen, a kétirányú szinkront pedig csak indokolt esetben építsék, mert ott keletkezik a duplikáció és az ütközés.
+
+- Az ERP-CRM összekötésnél csak a konvertált ügyfél kerüljön át az ERP-be adószám alapján, a vevői egyenleg és a rendelési előzmények pedig áramoljanak vissza.
+
+- A fájlalapú csere a régebbi rendszerekhez és a banki adatokhoz elég, az API a valós idejű lekérdezéshez, a webhook az eseményalapú reakcióhoz kell.
+
+- A banki párosítás induljon szabályalapon, a gépi tanulás csak javasoljon, a jóváhagyás maradjon emberi döntés.
+
+## Az ERP-integráció üzleti döntés, nem pusztán API-feladat
+
+Az integrációs cikkek többsége "végpontokról" és "*adatmezőkről"  szól. Önnek azonban nem a végpont a kérdés, hanem az, hogy melyik kapcsolat csökkenti leghamarabb a kézi munkát, és melyik technikai választás mekkora kockázatot hordoz.
+
+Ezért ez az írás döntéshozói szemmel halad. Sorra vesszük, melyik integráció térül meg elsőként, hogyan kerülhető el az adatduplikáció, és mit jelent üzleti szempontból, ha egy átvitel csendben hibázik, miközben senki sem veszi észre.
+
+Az integráció nem vezeti be a rendet, hanem tükrözi azt, ami a folyamatokban már megvan.
+
+## Mely integrációk térülnek meg leghamarabb?
+
+A válasz nem a technológiából, hanem a folyamattérképből jön. Ha Önök fel tudják rajzolni, hogy ki, hol és hányszor rögzíti ugyanazt az adatot, a sorrend szinte magától kirajzolódik.
+
+### A megtérülés mérhető tényezői: kézi munka, hibák, zárási idő
+
+Három dolgot érdemes mérni. Az első a kézi munka: hány ember hány órát tölt azzal, hogy egyik rendszerből átírja az adatot a másikba. A második a hibás tételek javításának költsége, vagyis az az idő, amit a félrerögzített rendelések, a duplikált ügyfelek és a rossz számlák kijavítása elvisz. A harmadik a zárás időigénye, mert ha a banki és a webshopos tételek egyeztetése napokat visz el, az integráció itt hozza a legtöbbet.
+
+Konkrét számok nélkül is elég egy egyszerű táblázat: folyamat, rögzítők száma, rögzítések gyakorisága, tipikus hibák.
+
+### Tipikus sorrend: készlet és rendelés, bank, majd ügyfélkapcsolat
+
+Sok kisvállalkozásnál a webshop készlet- és rendelésszinkronja hozza a leggyorsabb eredményt, mert itt a legnagyobb a naponta ismétlődő kézi rögzítés. Ezt követi a banki import, amely a zárást gyorsítja, végül az ügyfélkapcsolat, vagyis a CRM és az ERP összekötése. Az üzleti modell persze átrendezheti a listát: egy projektalapú szolgáltatónál a CRM-kapcsolat kerülhet előre.
+
+Az egyes lépéseket az ERP-bevezetés ütemterve is érdemes szem előtt tartani, hogy az integrációk fázisai ne ütközzenek a bevezetés más feladataival.
+
+### Mikor érdemes előbb rendezni a folyamatokat?
+
+Ha ugyanazt a feladatot három ember háromféleképpen végzi, az integráció nem javít a helyzeten, csak gyorsabban terjeszti a következetlenséget. Ilyenkor az első lépés a törzsadat-gazda kijelölése: valaki felel az ügyfelekért, a termékekért és az árakért. Ha rendszercsere is szóba kerül, az ERP-választás tíz szempontja között az integrációs igényeknek is helyük van.
+
+## Legfőbb ajánlás: így kerüljük el az adatduplikációt
+
+Az adatduplikáció ott keletkezik, ahol két rendszer is "jogosnak" érzi magát ugyanarra az adatra. A megoldás szabály, nem szoftver: minden törzsadatnak pontosan egy gazdarendszere van.
+
+### Törzsadatok gazdája: ügyfél, termék, ár, készlet
+
+Rendeljen minden törzsadathoz egyetlen forrásrendszert, a többi rendszer pedig vagy csak olvassa az adatot, vagy szabály szerint frissíti. Jellemzően a termék, az ár és a készlet az ERP-ben él, a potenciális ügyfél a CRM-ben, a konvertált ügyfél pedig onnantól az ERP-ben. Ha ezt egy oldalas táblázatban rögzítik, és a felelős nevét is ráírják, a viták már a tervezésnél eldőlnek.
+
+### A szinkron iránya és az ütközések kezelése
+
+A kétirányú szinkron kényelmesnek tűnik, de itt keletkezik a duplikáció és az ütközés tipikus forrása, ezért csak indokolt esetben érdemes építeni, és akkor is egyértelmű szabállyal arra, hogy melyik rendszer módosítása győz. Egy irányba menő adatáramlást sokkal könnyebb ellenőrizni és hibaelhárítani.
+
+### ERP-CRM összekötés: ügyfél-azonosítás duplikátumok nélkül
+
+Képzeljen el egy vállalkozást, amelyet a CRM-ben rövid névvel, az ERP-ben teljes cégnévvel rögzítettek. Adószám nélkül a két rendszer két ügyfelet hoz létre, és onnantól két külön egyenleg, két külön előzmény él.
+
+Az ERP CRM összekötés ezért az adószámra vagy a közösségi adószámra épüljön, és csak a konvertált ügyfél kerüljön át az ERP-be. A vevői egyenleg és a rendelési előzmények visszafelé áramlanak a CRM-be, így az értékesítő látja, hogy az ügyfél tartozik-e, de párhuzamos ügyfélrekord nem jön létre. Saját integrációs projektjeinkben a törzsadat-egyeztetés ugyanezt a mintát követi: az egyedi azonosító szabálya a szinkron előtt dől el, nem utána.
+
+## Adatcsere a meglévő rendszerekkel: formátumok és API-k
+
+A csatorna megválasztása üzleti kérdés is: attól függ, milyen gyorsan kell az adatnak odaérnie, és mi történik, ha egy üzenet elakad.
+
+### Adatcsere rendszerek között: API, webhook vagy fájl
+
+Az ERP API-kapcsolat akkor indokolt, ha valós idejű lekérdezésre vagy tranzakcióra van szükség, például árat vagy szabad készletet kér le a webshop. A webhook az eseményre ad azonnali reakciót: ha a rendszerben megváltozik egy rendelés állapota, a másik rendszer rögtön értesül. A fájlalapú csere (CSV, XML, ütemezett átvitel) a régebbi rendszerekre és a banki adatokra való, ahol a másodperces frissesség nem követelmény.
+
+Nem minden adatcseréhez kell tehát API. Ha a kapcsolt rendszer csak naponta egyszer ad ki adatot, a jól megtervezett fájlátvitel olcsóbb és megbízhatóbb megoldás.
+
+### Egyedi integráció fejlesztése vagy már meglévő adatkapcsolat használata?
+
+A kész adatkapcsolat akkor jó választás, ha a folyamat szabványos, és a kapcsolt rendszer ritkán változik. Az egyedi integráció fejlesztés ott indokolt, ahol a folyamat valóban egyedi, például különleges árképzés vagy többlépcsős jóváhagyás van a háttérben. Négy szempont dönt: a folyamat egyedisége, a kapcsolt rendszer változási gyakorisága, a telepítési modell, valamint az, hogy ki vállalja a hosszú távú karbantartást. Az is számít, hogy felhő alapú vagy helyi telepítésű ERP fut-e, mert ez szabja meg, milyen kapcsolat építhető biztonságosan.
+
+## ERP-webshop integráció: rendelések és készlet szinkronban
+
+A kereskedelmi cégeknél az ERP webshop integráció gyakran a leggyorsabban látható eredményt hozza, mert a rendelések kézi átírása azonnal kiesik a napi munkából.
+
+### Rendelések és státuszok: oda-vissza út
+
+Előre el kell dönteniük, mikor kerül át a rendelés az ERP-be: a fizetés visszaigazolása után, vagy már a rendelés rögzítésekor. Az első megoldás kevesebb törölt tételt hoz, a második korábban foglalja le a készletet. Visszafelé a státuszok járnak: összeállítva, szállítva, számlázva. A vevő így a webshopban látja, hol tart a rendelése, az ügyfélszolgálatnak pedig nem kell telefonálgatnia.
+
+### Készletfoglalás több csatornán: a túlértékesítés megelőzése
+
+A webshopban még látszik készlet, miközben a raktárban a termék már elfogyott. A rendelés utólag törlődik, ami rontja a vevő bizalmát, és kézi ügyintézést indít.
+
+A készletet egy helyen kell igazságforrásként kezelni, a webshop pedig onnan a szabad készletet kapja vissza, vagyis a fizikai készletből levonja a már lefoglaltat. Döntsék el előre, hogy a foglalás a kosárba tételkor, a rendeléskor vagy a fizetéskor történik. A szinkron gyakorisága is a termékhez igazodjon: gyors forgású árunál valós idejű, lassabb forgásnál elég az ütemezett frissítés.
+
+## ERP-banki integráció: bankszámlakivonat és számlázás
+
+Az ERP banki integráció érinti leginkább a napi kézi munkát és a zárási időt, ezért itt a legnagyobb a mérhető nyereség.
+
+### Banki kivonatok importja: MT940, camt.053 (BankToCustomerStatement), CSV, ...
+
+A betöltés formátuma attól függ, mit ad ki a bank: MT940, camt.053 XML vagy számos internetbanki fájlformátum pl. CSV lehet. A formátumnál is fontosabb a duplikációmentes betöltés szabálya. Minden tételnek legyen egyedi banki hivatkozása, amelyet az import ellenőriz, és több bankszámla esetén a tételeket számlánként kell szétválasztani. Így egy kivonat kétszeri betöltése sem hoz létre kettős könyvelést.
+
+### Automatikus párosítás: hol segít a gépi tanulás, és hol kell emberi döntés
+
+Sok, rövid közleménnyel érkező banki tétel mellett a kézi párosítás a zárás szűk keresztmetszetévé válik. A szabályalapú párosítás (számlaszám, összeg, hivatkozás) a tételek nagy részét a feldolgozás elején rendezi, a bizonytalan eseteket pedig döntésre viszi.
+
+A gépi tanulás ott segít, ahol a szabály már nem elég, például hiányos közleménynél. Javaslatot tehet, de a jóváhagyás maradjon emberé, mert a rosszul párosított befizetés a vevői egyenlegben és a behajtásban is kárt okoz.
+
+### Számlázás és adóhatósági adatszolgáltatás: a szabályok változnak
+
+A NAV Online Számla adatszolgáltatás azoknál a cégeknél releváns, ahol a számlaadat-szolgáltatási kötelezettség fennáll. Itt a sztornó és a módosító bizonylat kezelése a kulcskérdés, mert ezek hibás átvitele adatszolgáltatási eltérést okoz. A részletes szabályok változhatnak, ezért a kapcsolatot paraméterezhetőre kell tervezni, nem beégetni. Ez ugyanazt kívánja meg, mint a jogszabályi változások követése a könyvelésben: a módosítás beállítás legyen, ne újrafejlesztés.
+
+## Hibakezelés és monitoring: a csendes hiba a legdrágább
+
+A látványos hibát ugyan mindenki észreveszi, a csendes viszont hetekig él, és a zárásnál derül ki, hogy a két rendszer már nem ugyanazt mutatja. Önnek ezért nem csak működő, hanem észrevehetően hibázó integrációra van szüksége.
+
+### Ismétlésbiztos átvitel és a hibasorok kezelése
+
+Az átvitel legyen ismétlésbiztos: ha ugyanaz az üzenet kétszer érkezik meg, ne jöjjön létre két rendelés vagy két számla. A sikertelen tételek pedig kerüljenek hibasorba, ne vesszenek el. Így a hiba követhető marad, javítás után újra feldolgozható, és nem tűnik el csendben.
+
+### Riasztások, egyeztető jelentések és felelősségi körök
+
+A működő monitoring három elemből áll:
+
+- napi egyeztetés: rendelések és számlák, készletkülönbség, banki egyenleg és könyvelt egyenleg;
+
+- küszöbérték feletti riasztás, amely nem vár a hó végéig;
+
+- névre szóló felelős, aki a riasztással tényleg foglalkozik.
+
+Az eltérések áttekintésében az OLAP és pivot elemzés segít, mert a duplikációmentes adatból gyorsan kiderül, melyik folyamatnál gyűlnek a különbségek.
+
+## Összegzés és következő lépés: ajánlatkérés az Ön rendszereihez
+
+Három döntés határozza meg, hogy az integráció megtérül-e. Az integrációk sorrendje a mérhető megtérülés szerint készüljön, minden törzsadatnak legyen gazdája, és a hibakezelés a tervezés része legyen, ne utólagos toldás. Ez a megközelítés nem alkalmas arra, hogy rendezetlen folyamatokat önmagában rendbe tegyen, de ha a folyamatok tiszták, jelentősen csökkenti a kézi munkát és a zárási időt.
+
+### Mit készítsen elő az ajánlatkéréshez
+
+Az ajánlat pontosságát a bemeneti adatok döntik el. Hozza a következőket:
+
+- az érintett rendszerek listáját és verzióit;
+
+- a törzsadat-gazdák kijelölését;
+
+- a főbb folyamatok volumenét, vagyis a havi tételszámot;
+
+- a 2027-re tervezett időkeretet.
+
+Konkrét díjtételek nélkül is elég pontos kép rajzolható ebből. Ha látni szeretné, mit érdemes beleírni az ajánlatkérésbe, ott további szempontokat talál.
+
+Szívesen bemutatkozunk, ismertetjük a megoldásainkat és az együttműködés módját. Ha úgy látja, hogy az integrációs prioritásait érdemes közösen átbeszélni, kérjen tőlünk ingyenes konzultációt vagy szoftverbemutatót; a rendszereit ismerve együtt kialakíthatjuk a sorrendet.
+
+## Gyakran ismételt kérdések
+
+### Melyik ERP-integráció térül meg leghamarabb egy kisvállalkozásnál?
+
+Kereskedelmi cégeknél jellemzően a webshop-készlet és -rendelés szinkronja, mert itt ismétlődik naponta a legtöbb kézi rögzítés. A banki import követi, mert a zárási időt rövidíti, a CRM-kapcsolat pedig általában a harmadik. Az üzleti modell átrendezheti a sorrendet, ezért érdemes előbb felmérni, hol rögzítik ugyanazt az adatot a legtöbbször.
+
+### Hogyan kerülhető el, hogy ugyanaz az ügyfél kétszer szerepeljen a CRM-ben és az ERP-ben?
+
+Az ügyfélnek egyetlen gazdarendszert kell kijelölni, és az azonosítást adószámra vagy közösségi adószámra kell építeni. Csak a konvertált ügyfél kerüljön át az ERP-be, a szinkron előtt pedig az azonosító szabálya szűrje ki a duplikátumot. Így a rövid és a teljes cégnévvel rögzített ugyanazon vállalkozásból nem lesz két rekord.
+
+### Mikor elég a fájlalapú adatcsere, és mikor kell API vagy webhook?
+
+A fájlalapú csere (CSV, XML, ütemezett átvitel) elég régebbi rendszereknél és banki adatoknál, ahol nem kell azonnali frissesség. API-kapcsolat akkor kell, ha valós idejű lekérdezés vagy tranzakció a cél, például szabad készlet lekérése. A webhook akkor jó, ha egy eseményre, például rendelésállapot-változásra, azonnal reagálni kell.
+
+### Mikor érdemes egyedi integrációt fejleszteni kész összekötő helyett?
+
+Akkor, ha a folyamat valóban egyedi, a kapcsolt rendszer gyakran változik, vagy a kész összekötő nem fedi le a szükséges logikát. Szabványos folyamatnál a kész összekötő gyorsabb és egyszerűbb. A döntésnél számít a felhős vagy helyi telepítés, és az is, ki vállalja a hosszú távú karbantartást.
+
+### Hogyan lehet megelőzni, hogy az integráció csendben hibázzon?
+
+Az átvitelt ismétlésbiztosra kell tervezni, a sikertelen tételeket pedig hibasorba kell küldeni, hogy ne vesszenek el. Kell napi egyeztetés a rendelések, számlák, készlet és egyenlegek között, küszöbérték feletti riasztás, és egy névre szóló felelős. Így az eltérés napokon belül kiderül, nem a hó végi zárásnál.
+
+(* végpont => egy webszolgáltatáson belüli alcím, amelyen gép-gép kapcsolat történik, adatmező => egy adatbázis relációjának konkrét mezője, vagy az API kapcsolat során használt adatok egyik leíró elemének neve)
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/erp-integracio-meglevo-rendszerekkel](https://smarterp.hu/hu/blog/erp-integracio-meglevo-rendszerekkel)

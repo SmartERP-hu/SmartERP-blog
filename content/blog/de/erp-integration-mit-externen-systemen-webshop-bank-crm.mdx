@@ -1,0 +1,185 @@
+---
+title: "ERP-Integration mit externen Systemen: Webshop, Bank, CRM"
+description: "Die ERP-Integration mit bestehenden Systemen reduziert den manuellen Aufwand. Erfahren Sie, wie Sie Ihren Webshop, Ihre Bank und Ihr CRM sicher miteinander verknüpfen können!"
+slug: "erp-integration-mit-externen-systemen-webshop-bank-crm"
+lang: "de"
+edward_article_id: "cec09d77-db0e-4a09-9ee1-1fda3d3ef86b"
+published_at: "2026-12-16T06:53:43.982Z"
+canonical_url: "https://smarterp.hu/de/blog/erp-integration-mit-externen-systemen-webshop-bank-crm"
+tags: ["ERP-Webshop-Integration","ERP-Bankintegration","Datenaustausch zwischen Systemen","ERP-API-Verbindung","Entwicklung individueller Integrationslösungen","ERP-CRM-Anbindung"]
+featured_image: "/content/blog/images/erp-integration-mit-externen-systemen-webshop-bank-crm-cec09d77-db0e-4a09-9ee1-1fda3d3ef86b-1797352068511.jpg"
+---
+
+Derselbe Kunde wird im CRM unter einem Kurznamen, im ERP unter dem vollständigen Firmennamen und im Webshop unter einer dritten Bezeichnung geführt. Auch der Preis und der Lagerbestand sind an mehreren Stellen hinterlegt, und die Abweichungen werden oft erst beim Monatsabschluss festgestellt. Die ERP-Integration mit bestehenden Systemen bietet eine Lösung für dieses Problem, allerdings nur, wenn zuvor festgelegt wird, was mit welchen Systemen und nach welchen Regeln zur Datensynchronisation bzw. -validierung verknüpft werden soll.
+
+## Das Wichtigste auf einen Blick
+
+- Die Reihenfolge der Integrationen wird durch den manuellen Aufwand, die Kosten für die Fehlerbehebung und die Abschlusszeit bestimmt. Bei KMU stehen in der Regel der Webshop-Bestand und die Bestellungen an erster Stelle, danach folgt der Bankimport und schließlich das CRM.
+
+- Für alle Stammdaten sollte es ein einziges Hauptsystem geben; eine bidirektionale Synchronisation sollte nur in begründeten Fällen eingerichtet werden, da dort Duplikate und Konflikte entstehen.
+
+- Bei der ERP-CRM-Anbindung sollte nur der konvertierte Kunde anhand der Steuernummer in das ERP-System übertragen werden, während der Kundensaldo und die Bestellhistorie zurückfließen sollten.
+
+- Der dateibasierte Austausch reicht für ältere Systeme und Bankdaten aus, die API ist für Echtzeitabfragen erforderlich, der Webhook für ereignisgesteuerte Reaktionen.
+
+- Die Bankabgleichung sollte regelbasiert erfolgen, maschinelles Lernen sollte lediglich Vorschläge unterbreiten, die Genehmigung bleibt eine menschliche Entscheidung.
+
+## Die ERP-Integration ist eine geschäftliche Entscheidung, nicht nur eine API-Aufgabe
+
+Die meisten Artikel zum Thema Integration handeln von „Endpunkten“ und „*Datenfeldern“. Für Sie ist jedoch nicht der Endpunkt entscheidend, sondern die Frage, welche Verbindung den manuellen Aufwand am schnellsten reduziert und welche technischen Entscheidungen welche Risiken bergen.
+
+Deshalb betrachtet dieser Beitrag das Thema aus der Perspektive der Entscheidungsträger. Wir gehen nacheinander darauf ein, welche Integration sich als Erstes auszahlt, wie Datenduplikate vermieden werden können und was es aus geschäftlicher Sicht bedeutet, wenn eine Datenübertragung unbemerkt fehlerhaft verläuft, während niemand dies bemerkt.
+
+Die Integration schafft keine Ordnung, sondern spiegelt wider, was in den Prozessen bereits vorhanden ist.
+
+## Welche Integrationen zahlen sich am schnellsten aus?
+
+Die Antwort ergibt sich nicht aus der Technologie, sondern aus der Prozesslandkarte. Wenn Sie darstellen können, wer, wo und wie oft dieselben Daten erfasst, ergibt sich die Reihenfolge fast von selbst.
+
+### Messbare Faktoren für den Return on Investment: manueller Aufwand, Fehler, Abschlusszeiten
+
+Drei Dinge sollten gemessen werden. Das erste ist der manuelle Aufwand: Wie viele Mitarbeiter verbringen wie viele Stunden damit, Daten von einem System in ein anderes zu übertragen? Der zweite Punkt sind die Kosten für die Korrektur fehlerhafter Posten, also die Zeit, die für die Korrektur falsch erfasster Bestellungen, doppelter Kundendaten und fehlerhafter Rechnungen aufgewendet wird. Der dritte Faktor ist der Zeitaufwand für den Tagesabschluss, denn wenn der Abgleich der Bank- und Webshop-Posten Tage in Anspruch nimmt, bringt die Integration hier den größten Nutzen.
+
+Auch ohne konkrete Zahlen reicht eine einfache Tabelle aus: Prozess, Anzahl der Erfasser, Häufigkeit der Erfassungen, typische Fehler.
+
+### Typische Reihenfolge: Bestand und Bestellungen, Bank, dann Kundenbeziehung
+
+In vielen kleinen Unternehmen führt die Synchronisierung von Lagerbestand und Bestellungen im Webshop zu den schnellsten Ergebnissen, da hier der größte Aufwand durch täglich wiederkehrende manuelle Erfassungen entsteht. Darauf folgt der Bankimport, der den Tagesabschluss beschleunigt, und schließlich die Kundenbeziehung, also die Anbindung von CRM und ERP. Das Geschäftsmodell kann diese Reihenfolge natürlich verändern: Bei einem projektbasierten Dienstleister kann die CRM-Anbindung an erster Stelle stehen.
+
+Es lohnt sich, die einzelnen Schritte im Zeitplan für die ERP-Einführung im Auge zu behalten, damit die Phasen der Integration nicht mit anderen Aufgaben der Einführung kollidieren.
+
+### Wann ist es sinnvoll, die Prozesse zuerst zu ordnen?
+
+Wenn drei Personen dieselbe Aufgabe auf drei verschiedene Arten erledigen, verbessert die Integration die Situation nicht, sondern verbreitet die Inkonsistenz nur schneller. In diesem Fall ist der erste Schritt die Benennung eines Stammdatenverantwortlichen: Jemand ist für die Kunden, die Produkte und die Preise zuständig. Wenn auch ein Systemwechsel im Gespräch ist, sollten die Integrationsanforderungen unter den zehn Kriterien für die ERP-Auswahl berücksichtigt werden.
+
+## Wichtigste Empfehlung: So vermeiden wir Datenduplikate
+
+Datenduplikate entstehen dort, wo zwei Systeme den Anspruch erheben, auf dieselben Daten zugreifen zu dürfen. Die Lösung liegt in einer Regel, nicht in der Software: Für jeden Stammdatensatz gibt es genau ein zuständiges System.
+
+### Verantwortliche für Stammdaten: Kunde, Produkt, Preis, Bestand
+
+Weisen Sie jedem Stammdatensatz ein einziges Quellsystem zu; die übrigen Systeme lesen die Daten entweder nur aus oder aktualisieren sie gemäß festgelegten Regeln. Typischerweise befinden sich Produkt, Preis und Lagerbestand im ERP-System, der potenzielle Kunde im CRM-System und der gewonnene Kunde ab diesem Zeitpunkt im ERP-System. Wenn dies in einer einseitigen Tabelle festgehalten und der Name des Verantwortlichen hinzugefügt wird, werden Streitigkeiten bereits in der Planungsphase ausgeräumt.
+
+### Die Richtung der Synchronisation und der Umgang mit Konflikten
+
+Die bidirektionale Synchronisation erscheint zwar komfortabel, ist jedoch eine typische Quelle für Duplikate und Konflikte. Daher sollte sie nur in begründeten Fällen implementiert werden – und auch dann nur mit einer eindeutigen Regel, welche Systemänderung Vorrang hat. Ein unidirektionaler Datenfluss lässt sich viel leichter kontrollieren und Fehler beheben.
+
+### ERP-CRM-Anbindung: Kundenidentifikation ohne Duplikate
+
+Stellen Sie sich ein Unternehmen vor, das im CRM unter einem Kurznamen und im ERP unter dem vollständigen Firmennamen erfasst wurde. Ohne Steuernummer werden in den beiden Systemen zwei Kunden angelegt, und von da an gibt es zwei getrennte Kontostände und zwei getrennte Historien.
+
+Die ERP-CRM-Anbindung sollte daher auf der Steuernummer oder der Umsatzsteuer-Identifikationsnummer basieren, und nur der zugeordnete Kunde sollte in das ERP-System übertragen werden. Der Kundensaldo und die Bestellhistorie fließen rückwärts in das CRM, sodass der Vertriebsmitarbeiter sehen kann, ob der Kunde Schulden hat, es jedoch nicht zu parallelen Kundendatensätzen kommt. In unseren eigenen Integrationsprojekten folgt der Abgleich der Stammdaten demselben Muster: Die Regel für die eindeutige Identifikation wird vor der Synchronisation festgelegt, nicht danach.
+
+## Datenaustausch mit bestehenden Systemen: Formate und APIs
+
+Die Wahl des Kanals ist auch eine geschäftliche Frage: Sie hängt davon ab, wie schnell die Daten ankommen müssen und was passiert, wenn eine Nachricht hängen bleibt.
+
+### Datenaustausch zwischen Systemen: API, Webhook oder Datei
+
+Eine ERP-API-Verbindung ist dann sinnvoll, wenn Echtzeitabfragen oder -transaktionen erforderlich sind, beispielsweise wenn der Webshop Preise oder verfügbare Bestände abfragt. Der Webhook reagiert sofort auf das Ereignis: Wenn sich der Status einer Bestellung im System ändert, wird das andere System umgehend benachrichtigt. Der dateibasierte Datenaustausch (CSV, XML, zeitgesteuerte Übertragung) eignet sich für ältere Systeme und Bankdaten, bei denen eine Aktualisierung im Sekundentakt nicht erforderlich ist.
+
+Nicht jeder Datenaustausch erfordert also eine API. Wenn das verbundene System Daten nur einmal täglich ausgibt, ist ein gut durchdachter Dateiaustausch die kostengünstigere und zuverlässigere Lösung.
+
+### Entwicklung einer maßgeschneiderten Integration oder Nutzung einer bereits bestehenden Datenverbindung?
+
+Eine vorgefertigte Datenverbindung ist dann die richtige Wahl, wenn der Prozess standardisiert ist und sich das angeschlossene System selten ändert. Die Entwicklung einer maßgeschneiderten Integration ist dort gerechtfertigt, wo der Prozess tatsächlich einzigartig ist, beispielsweise wenn eine spezielle Preisgestaltung oder ein mehrstufiger Genehmigungsprozess im Hintergrund steht. Vier Aspekte sind entscheidend: die Einzigartigkeit des Prozesses, die Häufigkeit von Änderungen am angeschlossenen System, das Bereitstellungsmodell sowie die Frage, wer die langfristige Wartung übernimmt. Es spielt auch eine Rolle, ob ein cloudbasiertes oder lokal installiertes ERP-System zum Einsatz kommt, da dies bestimmt, welche Art von Verbindung sicher aufgebaut werden kann.
+
+## ERP-Webshop-Integration: Bestellungen und Lagerbestand im Einklang
+
+In Handelsunternehmen führt die ERP-Webshop-Integration oft zu den am schnellsten sichtbaren Ergebnissen, da das manuelle Übertragen von Bestellungen sofort aus dem Arbeitsalltag entfällt.
+
+### Bestellungen und Status: Hin und zurück
+
+Sie müssen im Voraus entscheiden, wann die Bestellung in das ERP-System übertragen wird: nach Bestätigung der Zahlung oder bereits bei der Erfassung der Bestellung. Die erste Lösung führt zu weniger stornierten Positionen, die zweite bindet den Lagerbestand früher. In umgekehrter Reihenfolge folgen die Statusmeldungen: zusammengestellt, versandt, in Rechnung gestellt. So sieht der Kunde im Webshop, wie weit seine Bestellung fortgeschritten ist, und der Kundenservice muss keine Anrufe tätigen.
+
+### Bestandsreservierung über mehrere Kanäle: Vermeidung von Überverkäufen
+
+Im Webshop wird noch Lagerbestand angezeigt, obwohl das Produkt im Lager bereits ausverkauft ist. Die Bestellung wird nachträglich storniert, was das Vertrauen des Kunden untergräbt und manuelle Bearbeitungsschritte nach sich zieht.
+
+Der Lagerbestand muss an einer zentralen Stelle als „Single Source of Truth“ verwaltet werden; der Webshop erhält von dort den verfügbaren Bestand zurück, d. h., die bereits reservierten Mengen werden vom physischen Lagerbestand abgezogen. Legen Sie im Voraus fest, ob die Reservierung beim Hinzufügen zum Warenkorb, bei der Bestellung oder bei der Bezahlung erfolgt. Die Häufigkeit der Synchronisierung sollte sich ebenfalls nach dem Produkt richten: Bei schnell drehenden Artikeln ist eine Echtzeit-Synchronisierung erforderlich, bei langsamer drehenden Artikeln reicht eine planmäßige Aktualisierung aus.
+
+## ERP-Bankintegration: Kontoauszüge und Rechnungsstellung
+
+Die ERP-Bankintegration wirkt sich vor allem auf die täglichen manuellen Arbeitsabläufe und den Tagesabschluss aus, daher ist hier der messbare Gewinn am größten.
+
+### Import von Kontoauszügen: MT940, camt.053 (BankToCustomerStatement), CSV, ...
+
+Das Format der Importdatei hängt davon ab, was die Bank ausgibt: MT940, camt.053 XML oder zahlreiche Online-Banking-Dateiformate, z. B. CSV. Wichtiger als das Format ist jedoch die Regel, dass der Import doppelfrei erfolgen muss. Jeder Posten muss eine eindeutige Bankreferenz haben, die beim Import überprüft wird, und bei mehreren Bankkonten müssen die Posten nach Konten getrennt werden. So führt auch das zweimalige Einlesen eines Kontoauszugs nicht zu doppelten Buchungen.
+
+### Automatische Zuordnung: Wo hilft maschinelles Lernen, und wo ist eine menschliche Entscheidung erforderlich?
+
+Bei vielen Bankposten, die mit kurzen Vermerken eingehen, wird die manuelle Zuordnung zum Engpass beim Abschluss. Der regelbasierte Abgleich (Kontonummer, Betrag, Verwendungszweck) klärt den Großteil der Posten bereits zu Beginn der Verarbeitung, während unklare Fälle zur Entscheidung weitergeleitet werden.
+
+Maschinelles Lernen hilft dort, wo Regeln nicht mehr ausreichen, beispielsweise bei unvollständigen Vermerken. Es kann Vorschläge unterbreiten, doch die endgültige Freigabe sollte weiterhin beim Menschen liegen, da eine falsch zugeordnete Zahlung sowohl im Kundensaldo als auch beim Inkasso Schaden anrichtet.
+
+### Rechnungsstellung und Datenübermittlung an die Steuerbehörde: Die Regeln ändern sich
+
+Die Datenübermittlung über „NAV Online Számla“ ist für diejenigen Unternehmen relevant, für die eine Verpflichtung zur Übermittlung von Rechnungsdaten besteht. Hier ist die Handhabung von Stornos und Korrekturbelegen von entscheidender Bedeutung, da deren fehlerhafte Übertragung zu Abweichungen bei der Datenübermittlung führt. Da sich die detaillierten Vorschriften ändern können, muss die Schnittstelle parametrisierbar gestaltet und nicht fest verdrahtet werden. Dies erfordert dasselbe wie die Berücksichtigung gesetzlicher Änderungen in der Buchhaltung: Änderungen sollten durch Anpassungen und nicht durch Neuentwicklungen erfolgen.
+
+## Fehlerbehandlung und Überwachung: Der stille Fehler ist der teuerste
+
+Einen auffälligen Fehler bemerkt zwar jeder, doch ein stiller Fehler bleibt wochenlang unentdeckt, und erst beim Abschluss stellt sich heraus, dass die beiden Systeme nicht mehr dieselben Daten anzeigen. Sie benötigen daher nicht nur eine funktionierende, sondern eine Integration, bei der Fehler deutlich erkennbar sind.
+
+### Wiederholungssichere Übertragung und Behandlung von Fehlerreihen
+
+Die Übertragung muss wiederholungssicher sein: Wenn dieselbe Nachricht zweimal eintrifft, dürfen nicht zwei Bestellungen oder zwei Rechnungen erstellt werden. Fehlgeschlagene Posten sollten in eine Fehlerliste aufgenommen werden und dürfen nicht verloren gehen. So bleibt der Fehler nachvollziehbar, kann nach der Korrektur erneut verarbeitet werden und verschwindet nicht unbemerkt.
+
+### Alarme, Abgleichberichte und Zuständigkeiten
+
+Ein funktionierendes Monitoring besteht aus drei Elementen:
+
+- tägliche Abstimmung: Bestellungen und Rechnungen, Bestandsdifferenzen, Bankguthaben und Buchungssaldo;
+
+- Alarm bei Überschreitung eines Schwellenwerts, der nicht bis zum Monatsende wartet;
+
+- ein namentlich benannter Verantwortlicher, der sich tatsächlich um den Alarm kümmert.
+
+Bei der Übersicht über die Abweichungen helfen OLAP- und Pivot-Analysen, da sich anhand der doppelfreien Daten schnell erkennen lässt, in welchem Prozess sich die Differenzen ansammeln.
+
+## Zusammenfassung und nächster Schritt: Angebotsanfrage für Ihre Systeme
+
+Drei Entscheidungen bestimmen, ob sich die Integration rentiert. Die Reihenfolge der Integrationen sollte sich nach dem messbaren Ertrag richten, für jeden Stammdatensatz sollte es einen Verantwortlichen geben, und die Fehlerbehandlung sollte Teil der Planung sein und nicht erst nachträglich hinzugefügt werden. Dieser Ansatz eignet sich nicht dazu, unordentliche Prozesse von selbst in Ordnung zu bringen, aber wenn die Prozesse klar strukturiert sind, reduziert er den manuellen Aufwand und die Abschlusszeiten erheblich.
+
+### Was Sie für die Angebotsanfrage vorbereiten sollten
+
+Die Genauigkeit des Angebots hängt von den Eingabedaten ab. Bringen Sie Folgendes mit:
+
+- eine Liste der betroffenen Systeme und deren Versionen;
+
+- die Benennung der Stammdatenverwalter;
+
+- das Volumen der wichtigsten Prozesse, d. h. die monatliche Stückzahl;
+
+- den für 2027 geplanten Zeitrahmen.
+
+Auch ohne konkrete Preisangaben lässt sich daraus ein recht genaues Bild zeichnen. Wenn Sie wissen möchten, was Sie in die Angebotsanfrage aufnehmen sollten, finden Sie dort weitere Aspekte.
+
+Gerne stellen wir uns vor, präsentieren unsere Lösungen und erläutern die Art der Zusammenarbeit. Wenn Sie der Meinung sind, dass es sinnvoll ist, Ihre Integrationsprioritäten gemeinsam zu besprechen, fordern Sie bei uns eine kostenlose Beratung oder eine Software-Demonstration an; sobald wir Ihre Systeme kennen, können wir gemeinsam die Reihenfolge festlegen.
+
+## Häufig gestellte Fragen
+
+### Welche ERP-Integration macht sich bei einem Kleinunternehmen am schnellsten bezahlt?
+
+Bei Handelsunternehmen ist dies in der Regel die Synchronisation von Webshop-Bestand und -Bestellungen, da hier täglich die meisten manuellen Erfassungen anfallen. An zweiter Stelle folgt der Bankimport, da er die Abschlusszeit verkürzt, und die CRM-Anbindung ist in der Regel die dritte Priorität. Das Geschäftsmodell kann die Reihenfolge verändern, daher lohnt es sich, zunächst zu ermitteln, wo dieselben Daten am häufigsten erfasst werden.
+
+### Wie lässt sich vermeiden, dass derselbe Kunde sowohl im CRM als auch im ERP doppelt erfasst wird?
+
+Für den Kunden muss ein einziges Hauptsystem festgelegt werden, und die Identifizierung muss auf der Steuernummer oder der Umsatzsteuer-Identifikationsnummer basieren. Nur der konvertierte Kunde sollte in das ERP-System übertragen werden, und vor der Synchronisierung sollten Duplikate anhand der Identifikationsregeln herausgefiltert werden. Auf diese Weise entstehen keine doppelten Datensätze für dasselbe Unternehmen, das sowohl unter dem Kurznamen als auch unter dem vollständigen Firmennamen erfasst ist.
+
+### Wann reicht ein dateibasierter Datenaustausch aus, und wann sind eine API oder ein Webhook erforderlich?
+
+Der dateibasierte Austausch (CSV, XML, planmäßige Übertragung) reicht bei älteren Systemen und Bankdaten aus, bei denen keine sofortige Aktualität erforderlich ist. Eine API-Verbindung ist erforderlich, wenn Echtzeitabfragen oder -transaktionen das Ziel sind, beispielsweise die Abfrage des verfügbaren Lagerbestands. Ein Webhook eignet sich, wenn auf ein Ereignis, beispielsweise eine Änderung des Bestellstatus, sofort reagiert werden muss.
+
+### Wann lohnt es sich, eine individuelle Integration zu entwickeln, anstatt einen vorgefertigten Konnektor zu verwenden?
+
+Dann, wenn der Prozess wirklich einzigartig ist, sich das verbundene System häufig ändert oder der vorgefertigte Konnektor die erforderliche Logik nicht abdeckt. Bei einem standardisierten Prozess ist der vorgefertigte Konnektor schneller und einfacher. Bei der Entscheidung spielen die Art der Bereitstellung (Cloud oder lokal) sowie die Frage eine Rolle, wer die langfristige Wartung übernimmt.
+
+### Wie lässt sich verhindern, dass die Integration unbemerkt Fehler aufweist?
+
+Die Übertragung muss fehlersicher ausgelegt sein, und fehlgeschlagene Datensätze müssen in eine Fehlerliste geleitet werden, damit sie nicht verloren gehen. Es bedarf einer täglichen Abstimmung zwischen Bestellungen, Rechnungen, Lagerbeständen und Salden, einer Warnmeldung bei Überschreitung eines Schwellenwerts sowie eines namentlich benannten Verantwortlichen. So werden Abweichungen innerhalb weniger Tage entdeckt und nicht erst beim Monatsabschluss.
+
+(* Endpunkt => ein Unterpunkt innerhalb eines Webdienstes, über den eine Maschine-zu-Maschine-Verbindung stattfindet; Datenfeld => ein konkretes Feld einer Datenbankrelation oder der Name eines beschreibenden Elements der bei der API-Verbindung verwendeten Daten)
+
+---
+
+**Live-Artikel auf SmartERP ansehen:** [https://smarterp.hu/de/blog/erp-integration-mit-externen-systemen-webshop-bank-crm](https://smarterp.hu/de/blog/erp-integration-mit-externen-systemen-webshop-bank-crm)
