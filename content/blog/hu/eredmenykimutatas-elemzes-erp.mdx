@@ -1,0 +1,205 @@
+---
+title: "Eredménykimutatás-elemzés ERP-ben: lásd át az eredményt percek alatt"
+description: "Az eredménykimutatás-elemzés ERP-ben segít átlátni a nyereséget. Bontsa költséghelyre, termékre és vevőre az adatokat a gyors döntésekért!"
+slug: "eredmenykimutatas-elemzes-erp"
+lang: "hu"
+edward_article_id: "aad0e9eb-8caf-4374-9558-aa62a5e64063"
+published_at: "2026-12-23T20:43:39.097Z"
+canonical_url: "https://smarterp.hu/hu/blog/eredmenykimutatas-elemzes-erp"
+tags: ["eredménykimutatás riport","árrés elemzés","költség bevétel elemzés","mérleg elemzés erp","vezetői riportok","pénzügyi riportálás automatizálás"]
+featured_image: "/content/blog/images/eredmenykimutatas-elemzes-erp-aad0e9eb-8caf-4374-9558-aa62a5e64063-1797930395912.jpg"
+---
+
+A vezetői megbeszélésen ritkán az a kérdés, hogy mennyi lett az eredmény. Sokkal gyakrabban az, hogy miért annyi, és mit kezdjünk vele. A záró szám erre nem felel, a bontott riport viszont igen.
+
+## Legfontosabb tudnivalók
+
+- Az eredmény csak akkor bontható utólag költséghelyre, termékre és vevőre, ha ezek a dimenziók már a bizonylat rögzítésekor bekerülnek a tranzakció adatai közé
+
+- A forgalmi költség-eljárás tagolásában az árrés közvetlenül leolvasható, az összköltség-eljárásnál külön kell képezni.
+
+- Az IFRS 18 a 2027. január 1-jén vagy később kezdődő időszakokra új részösszegeket ír elő, ezért az IFRS-riportsablonokat 2027 elejére érdemes felülvizsgálni.
+
+- A nyereséges időszakban is szűkülhet a likviditás, ha nő a vevő- és készletállomány, ezt viszont csak a mérleg mutatja, ezért a P/L-t vele együtt kell olvasni.
+
+- Az automatizált vezetői riportnál előre kell rendezni a jogosultságot, az adatminőséget és a riportverziókat, az AI jelzéseit pedig embernek kell ellenőrizni.
+
+Ez a cikk azt mutatja meg, hogyan bontható az eredmény költséghelyre, termékre és ügyfélre az ERP riportjaiban, és hogyan lesz ebből ütemezett vezetői riport. Ha az ERP fogalma még új Önnek, előbb az ERP-alapok cégvezetőknek szóló útmutatót érdemes elolvasni.
+
+## Egyetlen eredményszám nem elég a döntéshez
+
+Az eredménykimutatás (angolul P/L, profit and loss) egy időszak bevételeit és ráfordításait állítja szembe, a különbségük az eredmény. A szám önmagában csak annyit mond meg, hogy a cég nyereséges volt-e.
+
+A döntéshez ennél többre van szükség, mert a nyereség több rétegből áll: az árbevételből, az értékesítés közvetlen költségéből, vagyis az árrésből, a működési költségekből, a pénzügyi műveletek eredményéből és az adóból. Ha ezeket nem látja külön, nem tudhatja, melyik réteg javult vagy romlott.
+
+Egy tipikus eset: egy kereskedelmi cég összesített eredménye jónak látszik. A termékcsoportokra bontva viszont kiderül, hogy az egyik csoport a közvetlen költségeit sem fedezi, a többi termék nyeresége pedig elfedi a problémát.
+
+Az összesített szám tehát nem hazudik, csak nem mond el mindent.
+
+A cikk ezért nem a tankönyvi definíciókra épít, hanem arra, hogyan néz ki a bontás a gyakorlatban: mely termékek, költséghelyek és vevők hozzák a nyereséget, és melyek emésztik fel.
+
+## Az eredménykimutatás szerkezete és a riport sorai
+
+Mielőtt bármit bontana, tisztázni kell, milyen sorokból áll a riport. Az ERP-ben ez a főkönyvi számlák és az eredménykimutatás sorainak megfeleltetésén múlik: ha egy számla rossz sorra képeződik, minden további elemzés félrevisz.
+
+### Összköltség-eljárás és forgalmi költség-eljárás: miben más a tagolás?
+
+A számvitelről szóló 2000. évi C. törvény (Szt.) az eredménykimutatásnak két tagolását engedi. Az összköltség-eljárás a költségeket természetük szerint mutatja: anyagjellegű ráfordítások, személyi jellegű ráfordítások, értékcsökkenési leírás. Ebben a tagolásban az árrést külön kell képezni, mert a sorokból közvetlenül nem olvasható le.
+
+A forgalmi költség-eljárás a működés funkciói szerint csoportosít: értékesítés, igazgatás, egyéb funkciók. Itt az értékesítés közvetlen önköltsége és a bruttó eredmény, vagyis az árrés összege egyből látszik.
+
+Ha a vezetés elsősorban az árrést követi, a forgalmi költség-eljárás tagolása kézenfekvőbb. Az összköltség-eljárás cserébe a költségek természetét mutatja jobban, például a bérek vagy az értékcsökkenés súlyát.
+
+A leképezést egyszer kell gondosan rögzíteni, utána pedig minden szabályozási módosításnál újra ellenőrizni. Ehhez ad támpontot a jogszabályi változások kezelése a könyvelésben.
+
+Az IFRS szerint beszámolót készítő vállalatokra külön szabály vonatkozik. Az IFRS 18 a 2027. január 1-jén vagy később kezdődő éves időszakokra új bontásokat és kötelező részösszegeket ír elő az eredménykimutatásban. Ezért a riportsablonok felülvizsgálatát 2027 elejére érdemes ütemezni, az uniós átvétel állapotát pedig előtte ellenőrizni kell. A hazai Szt. szerinti riportot ez közvetlenül nem érinti.
+
+## Az eredménykimutatás elemzése ERP-ben: bontás költséghelyre, termékre és ügyfélre
+
+Ez a cikk gyakorlati magja. Az eredménykimutatás elemzés ERP-ben akkor ad használható választ, ha az adat már rögzítéskor tartalmazza a szükséges dimenziókat.
+
+### Elemzési dimenziók a bizonylaton: a bontás alapja
+
+Utólag csak az bontható, ami a bizonylaton szerepel. Ezért a költséghely, a termék, a vevő és adott esetben a projekt dimenziót már a számla, a megrendelés vagy a bérkönyvelés rögzítésekor ki kell tölteni, lehetőleg kötelező mezőként.
+
+Ha egy költség dimenzió nélkül kerül a főkönyvbe, a riportban "nem hozzárendelt" sorként marad, és senki sem felel érte. Aki hiányos adatból épít riportot, az hiányos képet kap: a bontás nem javítja meg a rossz adatot, csak láthatóvá teszi.
+
+Érdemes tehát a törzsadatokkal kezdeni: egységes költséghely-struktúra, tiszta termékcsoport-fa, egyedi vevőazonosítók.
+
+### Költséghelyenkénti eredmény: ki mennyit költ és mit hoz
+
+A költséghelyi nézet megmutatja, melyik részleg termel fedezetet, és melyik emészti fel. Egy tipikus összevetésben az értékesítés és a szolgáltatás bevételt és közvetlen költséget is hordoz, az adminisztráció és az IT viszont csak költséget.
+
+A kérdés ilyenkor az, hogy a közös költségeket hogyan osztja szét. Ha az elosztási kulcs (például létszám vagy alapterület) átlátható és évről évre ugyanaz, a részlegek eredménye összehasonlíthatóvá válik. Ha a kulcs változik, a költséghelyek eredménye is mozog anélkül, hogy bármi történt volna.
+
+### Termék- és ügyfélszintű árrés elemzés
+
+Az összesített eredmény gyakran elrejti a veszteséges termékcsoportot vagy vevőt. Az árrés elemzés termékenként és vevőnként ezt hozza felszínre: az árbevételből levonja az értékesítés közvetlen költségét, és megmutatja, hol marad a legtöbb, hol a legkevesebb.
+
+A vevői nézetben a kedvezmények, a szállítási költségek és a fizetési határidők is számítanak, mert egy nagy forgalmú vevő a feltételei miatt lehet kevésbé jövedelmező, mint egy kisebb. Kereskedelmi cégeknél ez különösen fontos szempont, ezért az ERP-választás kereskedelmi cégeknek szóló írásban is külön kitérünk az árrés-elemzés igényére.
+
+A vevői adat a CRM-ből és a webshopból csak rendezett integráció után lesz megbízható ügyfél-dimenzió. Ha ugyanaz a vevő két rendszerben két néven szerepel, az árrése is kettéesik. A webshop, bank és CRM adatainak összekötése ezért az ügyfélszintű elemzés előfeltétele.
+
+A több dimenzió egyidejű nézetéhez az OLAP és pivot elemzés a többdimenziós bontáshoz ad keretet: ugyanazt az eredményt kinézheti költséghely, termék és vevő szerint, anélkül hogy új riportot kellene építenie.
+
+## Költség- és bevételelemzés: trendek az időben
+
+A pillanatkép megmutatja, hol áll a cég, a mozgás viszont azt, merre tart. Ezért a költség bevétel elemzés havi vagy negyedéves bontásban érdemes elkészíteni, és mellé kell tenni a tervet meg az előző időszakot.
+
+### Terv-tény eltérés: hol tér el a valóság a tervtől
+
+A terv-tény riport soronként és dimenziónként mutatja, mennyivel tér el a tény a tervtől. Egy tartós, egy irányba mutató eltérés általában nem véletlen, hanem azt jelzi, hogy a terv alapfeltevése nem állt meg: az ár, a mennyiség vagy a költségszint másképp alakult.
+
+A 2027-es tervezési ciklusban a terv a 2026-os tényadatokból indulhat. Az összevetés felépítését ezért már most, az évzárás előtt érdemes előkészíteni a riportban, hogy januárban ne kézzel kelljen összegyűjteni az adatokat.
+
+### Időbeli trendek és a költségszerkezet változása
+
+A trend nem csak az összeget mutatja, hanem az arányokat is. A fix és a változó költségek aránya különösen árulkodó: ha a bevétel visszaesik, a fix költségek aránya nő, így a nyereség érzékenyebbé válik a további ingadozásra.
+
+Ugyanez fordítva is igaz, mert a növekvő bevételnél a fix költségek hígulnak, és az árrés javulásából több marad az eredményben. Ha a trendvonalon azt látja, hogy a költségek gyorsabban nőnek a bevételnél, érdemes a költséghelyi bontásban megkeresni, hol kezdődött.
+
+## Mérleg és eredménykimutatás: így függ össze a két riport
+
+Az eredménykimutatás azt mutatja, mennyit termelt a cég egy időszakban, a mérleg pedig azt, hogy mi maradt ebből, és hol van lekötve. Együtt olvasva adják a teljes képet.
+
+### Mérlegelemzés ERP-ben: az eredmény útja a saját tőkébe
+
+A mérleg elemzés ERP-ben ugyanabból a főkönyvi adatbázisból épül, mint az eredménykimutatás, ezért a két riport következetes. A tárgyévi eredmény az évzárás után jelenik meg a saját tőkében, és ezt a kapcsolatot érdemes ellenőrizni: ha a két riport eredménye eltér, a zárási lépések valamelyike hiányos.
+
+Az ellenőrzés után a mérleg arról is tájékoztat, mekkora része áll a saját tőkének, és mekkora a tartozásoknak.
+
+### Amikor a nyereség nem pénz: vevők, készletek és tartozások
+
+A nyereség és a rendelkezésre álló pénz két külön dolog. Egy nyereséges időszakban is szűkülhet a likviditás, ha nő a vevőállomány, vagyis a ki nem fizetett számlák összege, vagy ha a készletbe sok pénz kerül lekötésre.
+
+Ezt az eredménykimutatás nem mutatja, a mérleg viszont igen. Ha ezért a vevői és készletsorokat a P/L mellett nézi, időben észreveszi, hogy a papíron jó év mögött fogyó pénz áll.
+
+Fontos határ: a mérleg és az eredménykimutatás együtt sem helyettesíti a pénzforgalmi tervet. Ha a napi fizetőképességet kell követni, ahhoz külön likviditási riport kell.
+
+## Pénzügyi riportálás automatizálása: vezetői riportok kézi munka nélkül
+
+Amikor a dimenziók és a leképezés rendben van, a pénzügyi riportálás automatizálás a következő lépés. A cél, hogy a bontott eredmény ütemezetten, kézi adatgyűjtés nélkül érkezzen a döntéshozókhoz.
+
+### A vezetői riport felépítése: mit lásson a vezető első pillantásra
+
+Az első oldalra néhány mutató kerüljön: az árrés, a költségarány és a terv-tény eltérés. Ezek egy pillantásra megmutatják, van-e ok a beavatkozásra.
+
+A részletek innen lebontva érhetők el költséghelyi és termékszintű nézetben. Aki az árrés romlását látja az első oldalon, egy kattintással eljuthat a termékcsoporthoz, onnan a vevőhöz, onnan pedig a tételes bizonylatig.
+
+A vezetői riportok akkor hasznosak, ha rövidek: minden további mutató a fontosabbak elől veszi el a figyelmet.
+
+### Ütemezés, jogosultság és adatfrissesség a riportban
+
+Az ütemezés kiváltja a kézi összeállítást. Egy tipikus beállításban a havi vezetői csomag automatikusan megérkezik a jogosult vezetőkhöz, a költséghelyi részletek pedig csak az illetékes felelősöknek látszanak.
+
+Három dolgot viszont előre rendezni kell, mert az automatizálás nem pótolja őket: ki mit láthat, milyen az adatminőség, és melyik riportverzió számít hivatalosnak. Az adatfrissességet is rögzíteni kell, vagyis hogy a riport melyik zárási állapotot tükrözi, különben két vezető két különböző számmal érvel. A rendszerválasztásnál érdemes ezt a követelményt előre leírni, ehhez a tíz szempont az ERP-döntéshez ad keretet.
+
+### AI a riportolásban: szokatlan eltérések jelzése biztonságos keretek között
+
+Az AI-támogatás jelezheti a szokatlan költségtételeket vagy a hirtelen romló árrést, még mielőtt a havi értékelésen valaki észrevenné.
+
+A jelzés azonban nem döntés. Az értékelést és az intézkedést emberi kézben kell hagyni, az adatvédelmi és auditálhatósági szempontokat pedig be kell tartani: legyen követhető, milyen adatból és milyen szabály alapján született a jelzés. Aki a gépi jelzést ellenőrzés nélkül fogadja el, kockázatot vállal.
+
+## Döntéstámogatás: az eredményelemzésből konkrét intézkedés lesz
+
+A bontás addig csak szemlélet, amíg nem követi döntés. Az alábbiak tipikus eltérések, és az, hogy melyik riport adja hozzájuk az alapot. Számszerű megtakarítást nem ígérünk: az intézkedés hatása mindig a cég saját adataitól függ.
+
+### Jellemző eltérések és a hozzájuk tartozó intézkedések
+
+Eltérés
+Melyik riport mutatja
+Lehetséges intézkedés
+
+Veszteséges termékcsoport
+Termékszintű árrés elemzés
+A kínálat vagy a kedvezményrendszer felülvizsgálata
+
+Folyamatosan túllépett költséghelyi keret
+Költséghelyi terv-tény riport
+A keret módosítása vagy a költségek okának feltárása
+
+Alacsony árrésű, nagy forgalmú vevő
+Ügyfélszintű eredmény
+A vevői feltételek újratárgyalása
+
+Tartósan jó árrésű termék
+Termék- és időbeli trendriport
+A termék előtérbe helyezése, fejlesztése
+
+Mindegyik sorban ugyanaz a logika működik: a riport megmutatja az eltérést, a vezető pedig eldönti, mi legyen vele. Az ERP ehhez adatot ad, a döntést nem veszi át.
+
+## Összegzés és következő lépés: nézzük át együtt a saját riportjait
+
+Az eredmény akkor válik döntéssé, ha bontható, időben összevethető és a mérleggel együtt olvasható. Az ERP ezt a folyamatot támogatja: a dimenziók a bizonylatnál bekerülnek, a riportsorok a főkönyvhöz kötődnek, az ütemezett riport pedig kézi munka nélkül érkezik.
+
+Cégünk üzleti szoftverek fejlesztésével, testreszabásával, bevezetésével és támogatásával foglalkozik. Fő területeink a pénzügy, a számvitel, a controlling, a riportálás és a P/L-elemzés, az integráció és az adatmigráció.
+
+Ha szeretné látni, hogyan nézne ki az Ön eredménykimutatásának költséghely-, termék- és ügyfélszintű bontása, szívesen átnézzük együtt. A szoftverbemutató és konzultáció kérése kötelezettség nélkül lehetséges, és a saját adatszerkezetéből indulunk ki.
+
+## Gyakori kérdések
+
+### Melyik eredménykimutatási tagolást érdemes választani, ha az árrés a legfontosabb mutató?
+
+Ha az árrést követi elsősorban, a forgalmi költség-eljárás a kényelmesebb, mert az értékesítés önköltsége és a bruttó eredmény közvetlenül látszik. Az összköltség-eljárásban az árrést külön kell képezni. A két tagolás között a számviteli politika és a beszámoló igényei döntenek, ezt érdemes a könyvelővel egyeztetni.
+
+Ha a tranzakciók rögzítésekor minden analitika (ügyfél,termék,költséghely,projekt,stb.) rendelkezésre áll, a 2 eredményséma eltérő bontása és információs adattartalma egyéb analitikus lekérdezéssel, riportokkal, Olap/Pivot elemzéssel is bemutathatók, biztosíthatók. Emiatt a döntés a főkönyvi eredményséma fajtájáról rugalmas lehet, ha más riportok is szolgálják a vezetői igényeket. Ez a testreszabási folyamat részét képezi.
+
+### Mikor érdemes elkezdeni a 2027-es terv előkészítését a riportban?
+
+Már az évzárás előtt, mert a 2027-es terv a 2026-os tényadatokból indulhat. A terv-tény és az előző időszaki összevetés felépítését így nem kell januárban kézzel összeállítani.
+
+### Mi történik, ha a bizonylatokon hiányzik a költséghely vagy a termék dimenzió?
+
+Az ilyen tételek a riportban hozzá nem rendelt sorként jelennek meg, és így nem bonthatók. A megoldás a kötelező mezők beállítása és a törzsadatok rendezése, a már rögzített tételeknél pedig a dimenziók utólagos pótlása.
+
+### Elég-e az eredménykimutatás a cég pénzügyi helyzetének megítéléséhez?
+
+Nem, mert a nyereség nem azonos a rendelkezésre álló pénzzel. A növekvő vevő- és készletállomány nyereséges időszakban is lekötheti a pénzt, ezt a mérleg mutatja meg. A napi fizetőképességhez ráadásul külön likviditási riport szükséges.
+
+### Átvehet-e az AI a riportok ellenőrzését?
+
+Jelezhet szokatlan költségtételt vagy romló árrést, de az értékelést és a döntést emberi kézben kell hagyni. Az adatvédelmi és auditálhatósági szempontok miatt követhetőnek kell lennie, hogy a jelzés milyen adatból és szabály alapján született.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/eredmenykimutatas-elemzes-erp](https://smarterp.hu/hu/blog/eredmenykimutatas-elemzes-erp)
