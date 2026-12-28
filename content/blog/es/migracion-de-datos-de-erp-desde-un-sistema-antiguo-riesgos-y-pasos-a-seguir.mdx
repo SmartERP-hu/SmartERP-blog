@@ -1,0 +1,171 @@
+---
+title: "Migración de datos de ERP desde un sistema antiguo: riesgos y pasos a seguir"
+description: "Pasos seguros para la migración de datos de un sistema antiguo a un ERP: limpieza de datos, mapeo y migración de prueba. ¡Evita los riesgos y la pérdida de datos!"
+slug: "migracion-de-datos-de-erp-desde-un-sistema-antiguo-riesgos-y-pasos-a-seguir"
+lang: "es"
+edward_article_id: "77a5b18d-8b86-4644-969b-3e2125e73806"
+published_at: "2026-12-28T09:05:32.556Z"
+canonical_url: "https://smarterp.hu/es/blog/migracion-de-datos-de-erp-desde-un-sistema-antiguo-riesgos-y-pasos-a-seguir"
+tags: ["Migración de datos al cambiar de sistema ERP","Transferencia de los datos maestros al nuevo sistema","migración de datos contables","Cambio de ERP sin pérdida de datos","migración de prueba erp","Limpieza de datos antes de la implantación del ERP"]
+featured_image: "/content/blog/images/migracion-de-datos-de-erp-desde-un-sistema-antiguo-riesgos-y-pasos-a-seguir-77a5b18d-8b86-4644-969b-3e2125e73806-1798055727481.jpg"
+---
+
+En una pequeña empresa, los datos acumulados a lo largo de los años rara vez se encuentran en un solo lugar. Los socios figuran en el programa de facturación, el libro mayor está en el software de contabilidad y las existencias y los precios se gestionan mediante hojas de cálculo. Cada uno de ellos sigue un sistema de códigos y una lógica diferentes a los del nuevo ERP, por lo que la migración de datos del antiguo sistema al ERP no es una simple operación de exportación e importación, sino una fase del proyecto independiente con su propio plan, responsables y criterios de aceptación.
+
+## Aspectos clave a tener en cuenta
+
+- La expresión «sin pérdida de datos» significa que todos los registros transferidos están completos, conciliados y se pueden recuperar tras la migración, no que se transfieran todos los datos del sistema antiguo.
+
+- La limpieza debe completarse antes de la correspondencia de los datos maestros, y el contable jefe debe aprobar la correspondencia entre el plan contable y los códigos de IVA.
+
+- El saldo inicial del libro mayor y las partidas abiertas deben conciliarse mediante una lista detallada, ya que el total general por sí solo puede ocultar errores que se compensan entre sí.
+
+- Conviene planificar varias rondas de pruebas, la última de ellas con datos reales, ya que así se mide también el tiempo de transición.
+
+- La decisión de puesta en marcha debe estar sujeta a condiciones preestablecidas, y también conviene probar la reversión durante la prueba general.
+
+Si la decisión aún está pendiente, conviene reflexionar primero sobre cuándo conviene cambiar de ERP. Este artículo trata ya de la fase posterior a la decisión.
+
+## Fundamentos de la migración de datos del ERP: los riesgos de la transferencia desde el sistema antiguo
+
+El orden de la migración es sencillo, pero los escollos están en los detalles. El proceso consta de seis pasos: limpieza de datos, mapeo de datos maestros, fichero inicial y calendario de cierre, ciclos de prueba, plan de recuperación y, por último, definición de responsabilidades.
+
+La mayoría de los riesgos tienen su origen en los mismos factores. Los socios duplicados, los artículos obsoletos y los códigos de IVA divergentes provocan confusiones en los informes, mientras que la conciliación de las partidas abiertas se atasca cuando los dos sistemas aplican reglas de cálculo diferentes. Los errores en la transferencia de datos cobran todo su sentido junto a los escollos más habituales de la implantación de un ERP, ya que la presión de los plazos hace que se transfieran incluso los datos erróneos.
+
+El calendario completo se puede consultar en un artículo aparte: la implantación del ERP mes a mes. Allí podrás ver cuándo se realizan las tareas de limpieza y las ventanas temporales de las rondas de prueba.
+
+### Cambio a un ERP sin pérdida de datos: ¿qué significa esto en la práctica?
+
+«Sin pérdida de datos» no significa que cada byte del sistema antiguo se transfiera al nuevo. Significa que cada entrada transferida está completa, conciliada y sigue siendo recuperable tras la transición.
+
+De ahí se deriva la primera decisión: qué transferimos y qué queda en el archivo. Se debe transferir todo lo necesario para el funcionamiento diario: los socios y artículos activos, el plan de cuentas, los saldos iniciales del libro mayor, las partidas pendientes de clientes y proveedores, los contratos vigentes y el registro de activos fijos. Se pueden archivar los movimientos detallados de los ejercicios cerrados, los socios y artículos que no se hayan utilizado desde hace años, así como los registros del sistema antiguo.
+
+El archivo debe seguir siendo legible, ya que, en caso de inspección o disputa, será su empresa la que tenga que buscar el documento antiguo, no el nuevo ERP.
+
+## Limpieza de datos y mapeo de datos maestros: la base de la migración
+
+Esta es la fase más importante del proyecto. Es recomendable completar la limpieza antes de la mapeo, ya que los datos erróneos se multiplican en el nuevo sistema a través de las tablas de mapeo.
+
+### Limpieza de datos antes de la implantación del ERP: plan de limpieza y responsables
+
+Situación típica: un mismo cliente aparece con tres nombres y dos direcciones en tres sistemas diferentes, mientras que los artículos figuran con unidades de medida y códigos de IVA distintos. Esto se puede resolver con una lista de limpieza predefinida, pero solo si la lista se elabora por tipo de dato.
+
+Se necesita un conjunto de reglas específico para cada uno de los siguientes elementos: socios, artículos, orden de facturación y personas de contacto. En él se incluyen los campos obligatorios, el identificador único (por ejemplo, el número de identificación fiscal de los socios), la correspondencia de las tablas de códigos y el nombre de la persona responsable de la regla. La detección de duplicados basada en la inteligencia artificial puede agilizar el trabajo, ya que en cuestión de horas identifica pares que, de forma manual, llevarían días encontrar. Sin embargo, la decisión final la aprueba un experto humano, ya que la máquina no puede saber si dos empresas con nombres similares son realmente la misma.
+
+No se trata de una limpieza automática. La herramienta muestra los pares sospechosos, pero por sí sola no corrige los datos de mala calidad.
+
+### Transferencia de datos maestros al nuevo sistema: mapeo de socios, artículos y plan de cuentas
+
+La correspondencia registra qué código nuevo se corresponde con cada código del sistema antiguo. Una tabla muestra, fila por fila, los grupos de socios, los grupos de artículos, las unidades de medida, los códigos de IVA y las cuentas del libro mayor, junto con su equivalente nuevo.
+
+La correspondencia entre el plan contable y los códigos de IVA debe ser aprobada por el contable jefe, y no solo por el equipo del proyecto, ya que es él quien ve qué cuentas y códigos se utilizan realmente en la contabilidad diaria. La correspondencia de los grupos de socios y de artículos la aprueban los usuarios clave, mientras que el responsable de la toma de decisiones aprueba si dicha correspondencia afecta también a los procesos.
+
+El registro de los activos fijos requiere una atención especial: el valor de adquisición, la amortización acumulada y la tasa de amortización constituyen una parte independiente del saldo inicial, no son simples datos maestros.
+
+### Datos personales en los datos maestros: economía de datos según el RGPD
+
+En el caso de los datos de los contactos y los empleados, no conviene transferir todo lo que almacenaba el sistema anterior. De acuerdo con el principio de minimización de datos del Reglamento General de Protección de Datos, solo deben transferirse los campos que sean realmente necesarios.
+
+En el caso de un contacto de un socio, normalmente basta con el nombre, la dirección de correo electrónico y el número de teléfono. Los antiguos campos de comentarios y las notas de texto libre suelen ocultar datos personales que no tienen cabida en el nuevo sistema.
+
+## Registros iniciales y libro mayor: la transferencia de los datos contables
+
+Aquí es donde los requisitos son más estrictos, ya que la migración de los datos contables se mide en cifras: o bien los saldos coinciden, o bien no. Su contable comparará, en la fecha de cierre, los saldos cerrados con los saldos iniciales del nuevo sistema.
+
+### Migración de datos contables: saldos iniciales y partidas abiertas
+
+El saldo inicial del libro mayor debe coincidir exactamente, en la fecha de cierre, con los saldos cerrados del sistema anterior. Las partidas pendientes de clientes y proveedores, así como la conciliación bancaria, deben verificarse mediante una lista detallada, ya que el total general por sí solo no es suficiente: dos errores en sentido contrario se anulan entre sí y, aun así, el total general parece correcto.
+
+Un ejemplo frecuente: los saldos iniciales de los dos sistemas coinciden si los documentos pendientes de liquidación que aún no se han validado se cierran antes de la transición o se tratan como partidas separadas.
+
+Si los importes no coinciden, hay que buscar el error a nivel de partida, no en el total final. En primer lugar, conviene comprobar el signo y la magnitud de la diferencia; a continuación, el desglose por socio o por cuenta; y, por último, los documentos contables cercanos a la fecha de cierre. La causa encontrada debe anotarse también en las reglas de corrección, para que no vuelva a repetirse en la siguiente ejecución.
+
+### Numeración y conservación de los comprobantes: garantizar la continuidad
+
+Los números de factura deben seguir siendo continuos incluso tras la transición; por ello, en el nuevo sistema hay que ajustar el orden de numeración y los rangos a la última factura emitida. Si cambia la estructura, conviene dejar constancia por escrito de la fecha del cambio y del primer nuevo número de serie.
+
+De conformidad con el artículo 169 de la Ley de Contabilidad (Szt.), los documentos contables, el extracto del libro mayor y los registros analíticos deben conservarse durante al menos ocho años; conviene consultar el caso concreto con el contable. Por este motivo, el archivo del antiguo sistema o una exportación legible del mismo deben permanecer accesibles hasta el final del plazo de conservación. El marco normativo sirve de referencia para saber cómo debe adaptarse el software de contabilidad a los cambios legislativos.
+
+### Gestión de los cierres contables durante la transición
+
+La fecha de la transición viene determinada por el calendario de cierres, no por el calendario informático. En el sistema anterior, el cierre de fin de año a menudo no se completa hasta principios de año, por lo que el saldo inicial definitivo solo puede fijarse a partir de entonces.
+
+Si la transición tiene lugar a principios de 2027, conviene acordar ya con el jefe de contabilidad el orden de las partidas de cierre del ejercicio 2026 y de los saldos iniciales de 2027. Si una asesoría contable externa lleva la contabilidad, también hay que incluirla, ya que son sus plazos y sus partidas de cierre los que determinan la fecha real de cambio de ejercicio.
+
+Una solución práctica es el saldo inicial provisional: la migración se realiza con los saldos provisionales, y las diferencias tras el cierre se contabilizan en partidas contables separadas.
+
+## Migración de prueba y comprobación: detección de errores antes de la puesta en marcha definitiva
+
+Una prueba solo tiene valor si detecta errores. Por eso, la migración de prueba no debe considerarse una mera formalidad, sino una oportunidad para detectar errores de antemano.
+
+### Migración de prueba en un proyecto de ERP: rondas y prueba general
+
+Conviene planificar varias rondas de pruebas. Cada ejecución genera un registro de errores a partir del cual se pueden ajustar las tablas de mapeo y las reglas de limpieza, de modo que cada ronda presenta menos errores que la anterior.
+
+La última, la prueba general, se ejecuta con el volumen de datos real. Esta prueba también mide el tiempo de transición, es decir, cuántas horas llevan la carga y la conciliación, y si cabe en el fin de semana o en la ventana de transición previamente designada.
+
+El número de rondas lo determinan el volumen de datos y la evolución de los errores, no es una cifra fijada de antemano. Si en la tercera ronda también surge un nuevo tipo de error, la cuarta ronda no es un lujo.
+
+### Reconciliación mediante tabla dinámica: comparación de los saldos de origen y destino
+
+Los datos estarán listos para la puesta en marcha cuando se cumplan los criterios de aceptación acordados previamente con el departamento comercial. Entre ellos se incluyen la coincidencia de los saldos del libro mayor y de clientes y proveedores, el valor de las existencias y los números de documento.
+
+Los criterios se pueden comparar rápidamente mediante un resumen de tabla dinámica: hay que elaborar el mismo resumen tanto en el lado de origen como en el de destino y, a continuación, examinar las diferencias. Para quienes se inician ahora en los resúmenes de tabla dinámica, los fundamentos del análisis OLAP y de tabla dinámica constituyen un buen punto de partida. El análisis ayuda a obtener una visión general de los datos, por lo que la conciliación debe basarse en ello, y las causas de los errores deben remontarse a las reglas de limpieza.
+
+## Plan de recuperación: cómo evitar la pérdida de datos si la puesta en marcha no sale bien
+
+La recuperación es un paso planificado y controlado de antemano, no un fracaso. Quien sabe que existe una vía de retorno segura, toma la decisión de poner en marcha el sistema con mayor tranquilidad.
+
+### Copias de seguridad y puntos de restauración durante la migración
+
+El plan debe especificar qué copia de seguridad y qué punto de restauración se utilizarán como base antes de la migración. También hay que establecer durante cuánto tiempo el sistema antiguo permanecerá en un formato legible y quién está autorizado a ordenar la restauración.
+
+Una copia de seguridad solo tiene valor si ya se ha restaurado alguna vez. Vale la pena probarlo durante el ensayo general y cronometrar el tiempo que lleva, ya que el tiempo necesario para la restauración también forma parte de la ventana de transición.
+
+### Decisión de puesta en marcha: cuándo hay que aplazar la migración a producción
+
+Conviene vincular la decisión de inicio (go/no-go) a condiciones establecidas de antemano, para que no se tome bajo la presión del plazo. Estas condiciones pueden ser, por ejemplo, el resultado de las consultas críticas y la aceptación por parte de los usuarios clave.
+
+La puesta en marcha debe aplazarse si los saldos del libro mayor o de clientes y proveedores no coinciden en la prueba general, si los usuarios clave no han aceptado el resultado o si la reversión no ha resultado viable. Un retraso de una semana sale más barato que corregir un fichero inicial defectuoso tras el primer cierre.
+
+## Responsabilidades en el proyecto de migración: asignación de funciones
+
+Sin una asignación clara de funciones, las decisiones sobre la migración se acumulan al final del proyecto, y para entonces ya no hay tiempo para reconsiderarlas.
+
+### Competencias de decisión y aprobación durante la migración
+
+El responsable de la toma de decisiones, es decir, el director de la empresa o el propietario, decide sobre el inicio del proyecto y la asunción de riesgos. El jefe de contabilidad aprueba los saldos iniciales y el plan de cuentas, los usuarios clave realizan las pruebas de aceptación y el jefe de proyecto se encarga del calendario y del seguimiento de las decisiones.
+
+Si la contabilidad la lleva a cabo una empresa externa, debe participar en la conciliación de los saldos iniciales y el calendario de cierre. El equipo de implementación se encarga de las herramientas, los scripts de carga y el procedimiento de copias de seguridad, mientras que el departamento comercial se encarga de la aceptación final.
+
+## Resumen y siguiente paso: así puede prepararse de forma segura para la transición
+
+El orden para una transición segura: primero, la limpieza; luego, la migración de los datos maestros; a continuación, el estado inicial y el calendario de cierre; las rondas de pruebas; el plan de recuperación; y, además de todo ello, unas responsabilidades bien definidas. De todo ello, el mejor primer paso es revisar su propio conjunto de datos: en cuántos sistemas se encuentra el maestro de socios, dónde están las partidas abiertas y cuándo cierra el contable.
+
+Nuestra empresa, cuyo producto estrella es el sistema de gestión empresarial SmartERP, se dedica al desarrollo, la implantación, la migración y el soporte de software de gestión empresarial, desde las finanzas y la contabilidad, pasando por la gestión de activos y recursos, hasta el control de gestión y la elaboración de informes. Estaremos encantados de analizar con usted los datos de su sistema actual y los riesgos de la migración, ya sea mediante una consulta gratuita para planificar la migración o en forma de demostración del software. Para la reunión, basta con que traiga la lista de los programas que utiliza, una muestra del registro de socios y del catálogo de artículos, así como la fecha prevista para la transición; el resto lo analizaremos juntos, sin prisas.
+
+## Preguntas frecuentes
+
+### ¿Cuántas migraciones de prueba se necesitan para un cambio de ERP?
+
+No hay un número fijo, depende de cómo evolucionen los errores. Conviene planificar varias rondas y ejecutar la última con datos reales a modo de prueba general. Si en una ronda surge un nuevo tipo de error, habrá que realizar otra ejecución.
+
+### ¿Durante cuánto tiempo hay que conservar los datos contables del sistema antiguo?
+
+Según el artículo 169 de la Ley de Contabilidad, los documentos contables, el extracto del libro mayor y los registros analíticos deben conservarse durante al menos ocho años. Por lo tanto, el archivo del sistema antiguo o una exportación legible del mismo deben permanecer accesibles. Conviene consultar el caso concreto con el contable.
+
+### ¿Quién aprueba la correspondencia entre los datos maestros y el plan de cuentas?
+
+La correspondencia entre el plan contable y los códigos de IVA la aprueba el contable jefe, ya que es él quien ve qué cuentas están activas en la contabilidad diaria. La asignación de los grupos de socios y de artículos la aprueban los usuarios con derechos de acceso. El director de la empresa o el propietario decide cuándo empezar.
+
+### ¿Qué debo hacer si los saldos iniciales no coinciden con los del sistema anterior?
+
+Hay que buscar el error a nivel de partida. En primer lugar, compruebe el signo y el importe de la diferencia; a continuación, el desglose por socio o por cuenta; y, por último, los comprobantes pendientes de contabilizar en torno a la fecha de cierre. La causa detectada también debe incluirse entre las reglas de ajuste.
+
+### ¿Qué debo preparar para una primera consulta?
+
+Basta con que recopile una lista de los programas y hojas de cálculo utilizados, una muestra del registro de socios y del registro de artículos, y que indique la fecha prevista para la migración. También es útil saber quién se encarga de la contabilidad y cuándo cierran el ejercicio. A partir de ahí, ya se pueden analizar de forma concreta los riesgos de la migración.
+
+---
+
+**Ver artículo en vivo en SmartERP:** [https://smarterp.hu/es/blog/migracion-de-datos-de-erp-desde-un-sistema-antiguo-riesgos-y-pasos-a-seguir](https://smarterp.hu/es/blog/migracion-de-datos-de-erp-desde-un-sistema-antiguo-riesgos-y-pasos-a-seguir)

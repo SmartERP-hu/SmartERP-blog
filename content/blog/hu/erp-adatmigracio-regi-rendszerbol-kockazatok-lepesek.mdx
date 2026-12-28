@@ -1,0 +1,171 @@
+---
+title: "ERP Adatmigráció Régi Rendszerből: Kockázatok és Lépések"
+description: "Az ERP adatmigráció régi rendszerből biztonságos lépései: adattisztítás, leképezés és próbamigráció. Kerülje el a kockázatokat és az adatvesztést!"
+slug: "erp-adatmigracio-regi-rendszerbol-kockazatok-lepesek"
+lang: "hu"
+edward_article_id: "77a5b18d-8b86-4644-969b-3e2125e73806"
+published_at: "2026-12-28T09:05:32.556Z"
+canonical_url: "https://smarterp.hu/hu/blog/erp-adatmigracio-regi-rendszerbol-kockazatok-lepesek"
+tags: ["adatmigráció erp váltáskor","törzsadatok átvétele új rendszerbe","könyvelési adatok migrálása","erp váltás adatvesztés nélkül","próbamigráció erp","adattisztítás erp bevezetés előtt"]
+featured_image: "/content/blog/images/erp-adatmigracio-regi-rendszerbol-kockazatok-lepesek-77a5b18d-8b86-4644-969b-3e2125e73806-1798055727481.jpg"
+---
+
+Egy kisebb vállalkozásnál az évek alatt felgyűlt adat ritkán van egy helyen. A partnerek a számlázóprogramban élnek, a főkönyv a könyvelési szoftverben, a készletekről és az árakról pedig táblázatok szólnak. Mindegyik más kódrendszert és más logikát követ, mint az új ERP, ezért az ERP adatmigráció a régi rendszerből nem egyszerű export-import, hanem önálló projektszakasz saját tervvel, felelősökkel és elfogadási szempontokkal.
+
+## Legfontosabb tudnivalók
+
+- Az "adatvesztés nélkül" azt jelenti, hogy minden átvitt tétel teljes, egyeztetett és az átállás után is visszakereshető, nem azt, hogy a régi rendszer minden adata átkerül.
+
+- A tisztítást a törzsadat-leképezés előtt kell lezárni, és a számlarend meg az áfakódok megfeleltetését a főkönyvelőnek kell jóváhagynia.
+
+- A főkönyvi nyitóegyenleget és a nyitott tételeket tételes listával kell egyeztetni, mert az összesített végösszeg önmagában elfedheti az egymást kioltó hibákat.
+
+- Több próbafordulót érdemes tervezni, az utolsót éles adatmennyiséggel, mert ez méri meg az átállási időt is.
+
+- Az indulási döntést előre rögzített feltételekhez kell kötni, és a visszaállást is a generálpróbán érdemes kipróbálni.
+
+Ha a döntés még nyitott, érdemes előbb átgondolni, mikor érdemes ERP-t cserélni. Ez a cikk már a döntés utáni szakaszról szól.
+
+## Az ERP adatmigráció alapjai: a régi rendszerből való átvitel kockázatai
+
+A migráció sorrendje egyszerű, a buktatók viszont a részletekben vannak. A folyamat hat lépésből áll: adattisztítás, törzsadat-leképezés, nyitóállomány és zárási naptár, próbafordulók, visszaállási terv, végül a felelősségek rögzítése.
+
+A kockázatok többsége ugyanonnan ered. A duplikált partnerek, az elavult cikkek és az eltérő áfakódok zavart okoznak a riportokban, a nyitott tételek egyeztetése pedig akkor akad el, ha a két rendszer más szabály szerint számol. Az adatátvételi hibák a leggyakoribb ERP-bevezetési buktatók mellett értelmezhetők igazán, mert a határidő nyomása a rossz adatot is átviteti.
+
+A teljes ütemterv külön cikkben olvasható: az ERP-bevezetés hónapról hónapra. Ott látja, hová esik a tisztítás és a próbafordulók időablaka.
+
+### ERP-váltás adatvesztés nélkül: mit jelent ez a gyakorlatban?
+
+Az "adatvesztés nélkül" nem azt jelenti, hogy a régi rendszer minden bájtja átkerül az újba. Azt jelenti, hogy minden átvitt tétel teljes, egyeztetett, és az átállás után is visszakereshető marad.
+
+Ebből következik az első döntés: mit viszünk át, és mi marad archívumban. Átviendő mindaz, amire a napi működéshez szükség van: az aktív partnerek és cikkek, a számlarend, a főkönyvi nyitóegyenlegek, a nyitott vevői és szállítói tételek, az érvényes szerződések és a tárgyi eszközök nyilvántartása. Archívumba kerülhet a lezárt évek tételes forgalma, az évek óta nem használt partnerek és cikkek, valamint a régi rendszer naplói.
+
+Az archívumnak olvashatónak kell maradnia, mert egy ellenőrzésnél vagy vitánál az Önök cége fogja keresni a régi bizonylatot, nem az új ERP.
+
+## Adattisztítás és törzsadat-leképezés: a migráció alapja
+
+Ez a projekt legfontosabb szakasza. A tisztítást a leképezés előtt érdemes lezárni, mert a hibás adat a leképezési táblákon keresztül sokszorozódik az új rendszerben.
+
+### Adattisztítás ERP-bevezetés előtt: a tisztítás terve és felelősei
+
+Tipikus helyzet: ugyanaz a vevő három néven és két címmel szerepel három rendszerben, a cikkek pedig eltérő mértékegységgel és áfakóddal futnak. Ez rögzített tisztítási listával rendezhető, de csak akkor, ha a lista adattípusonként készül.
+
+Partnerekhez, cikkekhez, számlarendhez és kapcsolattartókhoz külön szabálykészlet kell. Ebben szerepel a kötelező mezők köre, az egyedi azonosító (például adószám a partnereknél), a kódtáblák megfeleltetése, és egy név, aki a szabályért felel. A mesterséges intelligencián alapuló duplikátum-felismerés felgyorsíthatja a munkát, mert órák alatt jelöl meg olyan párokat, amelyeket kézzel napokig keresne valaki. A végleges döntést viszont emberi szakértő hagyja jóvá, mert a gép nem tudja, hogy két hasonló nevű cég valóban ugyanaz-e.
+
+Ez nem automatikus tisztítás. Az eszköz a gyanús párokat mutatja meg, de a rossz minőségű adatot önmagában nem teszi jóvá.
+
+### Törzsadatok átvétele új rendszerbe: partnerek, cikkek és számlarend leképezése
+
+A leképezés azt rögzíti, hogy a régi rendszer minden kódjának melyik új kód felel meg. Egy táblázat soronként mutatja a partnercsoportokat, cikkcsoportokat, mértékegységeket, áfakódokat és főkönyvi számlákat, mindegyik mellett az új megfelelőjével.
+
+A számlarend és az áfakódok megfeleltetését a főkönyvelőnek kell jóváhagynia, nem csak a projektcsapatnak, mert ő látja, mely számlák és kódok élnek ténylegesen a napi könyvelésben. A partner- és cikkcsoportok leképezését a kulcsfelhasználók hagyják jóvá, a döntéshozó pedig azt, ha a leképezés a folyamatokat is érinti.
+
+Külön figyelmet kér a tárgyi eszközök nyilvántartása: a bekerülési érték, a halmozott értékcsökkenés és az értékcsökkenési kulcs az nyitóállomány önálló része, nem egyszerű törzsadat.
+
+### Személyes adatok a törzsadatokban: adattakarékosság a GDPR szerint
+
+A kapcsolattartók és a munkavállalók adatainál nem érdemes mindent átvinni, amit a régi rendszer tárolt. Az általános adatvédelmi rendelet adattakarékossági elve szerint csak a ténylegesen szükséges mezők kerülhetnek át.
+
+Egy partner kapcsolattartójánál jellemzően a név, az e-mail-cím és a telefonszám elég. A régi megjegyzésmezők és a szabad szöveges feljegyzések gyakran olyan személyes adatot rejtenek, amelynek nincs helye az új rendszerben.
+
+## Nyitóállományok és főkönyv: a könyvelési adatok átvétele
+
+Itt a legszigorúbb az elvárás, mert a könyvelési adatok migrálása számokban mérhető: vagy egyeznek az egyenlegek, vagy nem. Az Ön könyvelője a fordulónapon a lezárt egyenlegekkel fogja összevetni az új rendszer nyitóállományát.
+
+### Könyvelési adatok migrálása: nyitóegyenlegek és nyitott tételek
+
+A főkönyvi nyitóegyenlegnek a fordulónapon pontosan meg kell egyeznie a régi rendszer lezárt egyenlegeivel. A nyitott vevői és szállítói tételeket, valamint a banki egyeztetést tételes listával kell ellenőrizni, mert az összesített végösszeg önmagában kevés: két ellentétes irányú hiba kioltja egymást, és a végösszeg mégis jónak látszik.
+
+Gyakori példa: a két rendszer nyitóegyenlege akkor egyezik, ha a még jóvá nem hagyott, félbemaradt bizonylatokat az átállás előtt lezárják, vagy külön tételként kezelik.
+
+Ha az összegek nem egyeznek, a hibát tételszinten kell keresni, nem a végösszegen. Először a különbség előjelét és nagyságát érdemes megnézni, aztán a partnerenkénti vagy számlánkénti bontást, végül a fordulónap körüli bizonylatokat. A talált okot a tisztítási szabályokba is vissza kell írni, hogy a következő futásnál ne térjen vissza.
+
+### Bizonylatszámozás és megőrzés: a folytonosság biztosítása
+
+A számlasorszámoknak az átállás után is folytonosnak kell maradniuk, ezért az új rendszerben a sorszámozási rendet és a tartományokat az utolsó kiállított számlához kell igazítani. Ha a szerkezet változik, a váltás időpontját és az első új sorszámot írásban érdemes rögzíteni.
+
+A számvitelről szóló törvény (Szt.) 169. §-a szerint a számviteli bizonylatokat, a főkönyvi kivonatot és az analitikus nyilvántartásokat legalább nyolc évig meg kell őrizni; a pontos esetet érdemes a könyvelővel is egyeztetni. Emiatt a régi rendszer archívuma vagy olvasható exportja maradjon elérhető a megőrzési idő végéig. A jogszabályi háttérhez ad támpontot, hogy hogyan tartson lépést a jogszabályi változásokkal a könyvelési szoftver.
+
+### Könyvelési zárások kezelése az átállás idején
+
+Az átállás időpontját a zárási naptár határozza meg, nem az informatikai ütemterv. A régi rendszerben az év végi zárás gyakran csak az év elején fejeződik be, ezért az éles nyitóegyenleg csak ezután véglegesíthető.
+
+Ha a váltás 2027 elejére esik, a 2026-os évzárási tételek és a 2027-es nyitóegyenlegek sorrendjét már most érdemes egyeztetni a főkönyvelővel. Ha külső könyvelőiroda vezeti a könyveket, őt is be kell vonni, mert az ő határidői és az ő záró tételei adják meg a valódi fordulónapot.
+
+Praktikus megoldás az előzetes nyitóállomány: a migráció az előzetes egyenlegekkel fut le, a zárás utáni különbözeteket pedig külön könyvelési tételek rendezik.
+
+## Próbamigráció és tesztelés: hibák feltárása az éles indulás előtt
+
+Egy teszt akkor ér valamit, ha hibát talál. Ezért a próbamigrációt nem formalitásnak, hanem a hibák előzetes begyűjtésének érdemes tekinteni.
+
+### Próbamigráció ERP-projektben: fordulók és generálpróba
+
+Több próbafordulót érdemes tervezni. Minden futás hibanaplót ad, amelyből a leképezési táblák és a tisztítási szabályok pontosíthatók, így minden forduló kevesebb hibát hoz, mint az előző.
+
+Az utolsó, a generálpróba éles adatmennyiséggel fut. Ez méri meg az átállási időt is, vagyis azt, hogy a betöltés és az egyeztetés hány órát vesz igénybe, és elfér-e a hétvégén vagy az előre kijelölt átállási ablakban.
+
+A fordulók számát az adatmennyiség és a hibák alakulása dönti el, nem egy előre rögzített szám. Ha a harmadik forduló is új típusú hibát hoz, a negyedik nem luxus.
+
+### Egyeztetés pivot-összesítéssel: forrás- és céloldali egyenlegek összevetése
+
+Az adatok akkor állnak készen az éles indulásra, ha az üzleti oldallal előre rögzített elfogadási kritériumok teljesülnek. Ilyenek a főkönyvi és a vevő-szállítói egyenlegek, a készletérték és a bizonylatszámok egyezése.
+
+A kritériumokat pivot-összesítéssel lehet gyorsan összevetni: ugyanazt az összesítést kell elkészíteni a forrás- és a céloldalon, majd a különbségeket megnézni. Aki a pivot-összesítéseket most ismeri meg, annak az OLAP és pivot elemzés alapjai jó kiindulópont. Az elemzés az adatok áttekintését segíti, ezért az egyeztetés erre épüljön, a hibák okait pedig vissza kell vezetni a tisztítási szabályokig.
+
+## Visszaállási terv: az adatvesztés elkerülése, ha az éles indulás nem sikerül
+
+A visszaállás előre gyakorolt, kontrollált lépés, nem kudarc. Aki tudja, hogy van biztonságos visszaút, nyugodtabban dönt az indulásról.
+
+### Mentések és visszaállítási pontok az átállás alatt
+
+A tervnek meg kell neveznie, melyik mentés és melyik visszaállítási pont szolgál alapul az átállás előtt. Rögzíteni kell azt is, meddig marad a régi rendszer olvasható formában, és ki jogosult a visszatérés elrendelésére.
+
+A mentés akkor ér valamit, ha vissza is töltötték már egyszer. Érdemes ezt a generálpróbán kipróbálni, és időt mérni rá, mert a visszaállás időigénye is az átállási ablak része.
+
+### Indulási döntés: mikor kell elhalasztani az éles átállást
+
+Az indulási döntést (go/no-go) előre rögzített feltételekhez érdemes kötni, hogy ne a határidő nyomása alatt szülessen meg. Ilyen feltétel lehet a kritikus egyeztetések eredménye és a kulcsfelhasználói elfogadás.
+
+Az indulást el kell halasztani, ha a főkönyvi vagy a vevő-szállítói egyenlegek a generálpróbán nem egyeznek, ha a kulcsfelhasználók nem fogadták el az eredményt, vagy ha a visszaállás nem bizonyult gyakorolhatónak. Egy hét csúszás olcsóbb, mint egy hibás nyitóállomány javítása az első zárás után.
+
+## Felelősségek a migrációs projektben: a szerepek kiosztása
+
+Egyértelmű szerepkiosztás nélkül a leképezési döntések a projekt végére halmozódnak, és ott már nincs idő átgondolni őket.
+
+### Döntési és elfogadási jogkörök a migráció során
+
+A döntéshozó, vagyis a cégvezető vagy a tulajdonos az indulásról és a kockázatvállalásról dönt. A főkönyvelő jóváhagyja a nyitóegyenlegeket és a számlarendet, a kulcsfelhasználók az elfogadási teszteket végzik, a projektvezető pedig a naptárat és a döntések nyomon követését tartja kézben.
+
+Ha a könyvelést külső iroda végzi, a nyitóegyenlegek és a zárási naptár egyeztetésébe be kell vonni. A megvalósító csapat az eszközökért, a betöltési szkriptekért és a mentési rendért felel, az üzleti oldal pedig a végső elfogadásért.
+
+## Összegzés és következő lépés: így készülhet fel biztonságosan a váltásra
+
+A biztonságos váltás sorrendje: először a tisztítás, majd a törzsadat-leképezés, utána a nyitóállomány és a zárási naptár, a próbafordulók, a visszaállási terv, és mindezek mellett az egyértelmű felelősségek. Ebből a legjobb első lépés a saját adatállomány átnézése: hány rendszerben él a partnertörzs, hol vannak a nyitott tételek, és mikor zár a könyvelő.
+
+Cégünk, melynek zászlóshajója a SmartERP vállatirányítási rendszer, üzleti menedzsment szoftverek fejlesztésével, bevezetésével, migrációjával és támogatásával foglalkozik, a pénzügytől és a könyveléstől az eszköz- és erőforrás-gazdálkodáson át a kontrollingig és a riportolásig. Szívesen átbeszéljük Önnel a régi rendszer adatait és a migráció kockázatait, akár ingyenes konzultáció a migráció tervezéséhez, akár szoftverbemutató formájában. A beszélgetésre elég, ha hozza a használt programok listáját, egy minta a partner- és cikktörzsből, valamint az átállás tervezett időpontját; a többit közösen, nyugodtan végigvesszük.
+
+## Gyakran ismételt kérdések
+
+### Hány próbamigrációra van szükség egy ERP-váltásnál?
+
+Egy fix szám nincs, a hibák alakulása dönt. Érdemes több fordulót tervezni, és az utolsót éles adatmennyiséggel futtatni generálpróbaként. Ha egy forduló még új típusú hibát hoz, további futás kell.
+
+### Meddig kell megőrizni a régi rendszer könyvelési adatait?
+
+A számvitelről szóló törvény 169. §-a szerint a számviteli bizonylatokat, a főkönyvi kivonatot és az analitikus nyilvántartásokat legalább nyolc évig kell megőrizni. Ezért a régi rendszer archívuma vagy olvasható exportja maradjon elérhető. A konkrét esetet érdemes a könyvelővel is egyeztetni.
+
+### Ki hagyja jóvá a törzsadatok és a számlarend leképezését?
+
+A számlarend és az áfakódok megfeleltetését a főkönyvelő hagyja jóvá, mert ő látja, mely számlák élnek a napi könyvelésben. A partner- és cikkcsoportok leképezését a kulcsfelhasználók fogadják el. A cégvezető vagy a tulajdonos az indulásról dönt.
+
+### Mit tegyek, ha a nyitóegyenlegek nem egyeznek a régi rendszerrel?
+
+A hibát tételszinten kell keresni. Először a különbség előjelét és nagyságát nézzék meg, utána a partnerenkénti vagy számlánkénti bontást, végül a fordulónap körüli, félbemaradt bizonylatokat. A kiderített okot a tisztítási szabályok közé is fel kell venni.
+
+### Mire készüljek egy első konzultáción?
+
+Elég, ha összeszedi a használt programok és táblázatok listáját, egy mintát a partner- és cikktörzsből, és megnevezi az átállás tervezett időpontját. Hasznos tudni azt is, ki vezeti a könyvelést, és mikor zárnak. Ezek alapján már konkrétan át lehet beszélni a migráció kockázatait.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/erp-adatmigracio-regi-rendszerbol-kockazatok-lepesek](https://smarterp.hu/hu/blog/erp-adatmigracio-regi-rendszerbol-kockazatok-lepesek)

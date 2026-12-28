@@ -1,0 +1,171 @@
+---
+title: "ERP-Datenmigration aus dem Altsystem: Risiken und Schritte"
+description: "Sichere Schritte bei der ERP-Datenmigration aus einem Altsystem: Datenbereinigung, Mapping und Testmigration. Vermeiden Sie Risiken und Datenverluste!"
+slug: "erp-datenmigration-aus-dem-altsystem-risiken-und-schritte"
+lang: "de"
+edward_article_id: "77a5b18d-8b86-4644-969b-3e2125e73806"
+published_at: "2026-12-28T09:05:32.556Z"
+canonical_url: "https://smarterp.hu/de/blog/erp-datenmigration-aus-dem-altsystem-risiken-und-schritte"
+tags: ["Datenmigration bei einem ERP-Wechsel","Übernahme der Stammdaten in das neue System","Migration von Buchhaltungsdaten","ERP-Umstellung ohne Datenverlust","Testmigration ERP","Datenbereinigung vor der ERP-Einführung"]
+featured_image: "/content/blog/images/erp-datenmigration-aus-dem-altsystem-risiken-und-schritte-77a5b18d-8b86-4644-969b-3e2125e73806-1798055727481.jpg"
+---
+
+In einem kleineren Unternehmen sind die im Laufe der Jahre gesammelten Daten selten an einem Ort gespeichert. Die Geschäftspartner sind im Rechnungsprogramm erfasst, das Hauptbuch befindet sich in der Buchhaltungssoftware, und über Bestände und Preise geben Tabellen Auskunft. Jedes dieser Systeme folgt einem anderen Codesystem und einer anderen Logik als das neue ERP-System. Daher ist die Datenmigration aus dem Altsystem kein einfacher Export-Import-Vorgang, sondern eine eigenständige Projektphase mit eigenem Plan, Verantwortlichen und Abnahmekriterien.
+
+## Das Wichtigste, was Sie wissen müssen
+
+- „Ohne Datenverlust“ bedeutet, dass jeder übertragene Datensatz vollständig, abgeglichen und auch nach der Umstellung auffindbar ist – nicht, dass alle Daten des alten Systems übertragen werden.
+
+- Die Bereinigung muss vor der Stammdatenabbildung abgeschlossen sein, und die Zuordnung der Kontoplanpositionen sowie der Umsatzsteuercodes muss vom Hauptbuchhalter genehmigt werden.
+
+- Der Eröffnungssaldo des Hauptbuchs und die offenen Posten müssen anhand einer detaillierten Liste abgeglichen werden, da die summierte Endsumme für sich genommen Fehler verdecken kann, die sich gegenseitig aufheben.
+
+- Es empfiehlt sich, mehrere Testläufe einzuplanen, wobei der letzte mit Echtdaten durchgeführt werden sollte, da so auch die Umstellungszeit gemessen werden kann.
+
+- Die Entscheidung zum Start sollte an im Voraus festgelegte Bedingungen geknüpft werden, und auch die Rücknahme sollte im Generalprobelauf getestet werden.
+
+Wenn die Entscheidung noch offen ist, sollte man zunächst überlegen, wann ein ERP-Wechsel sinnvoll ist. Dieser Artikel befasst sich bereits mit der Phase nach der Entscheidung.
+
+## Grundlagen der ERP-Datenmigration: Risiken bei der Übertragung aus dem Altsystem
+
+Der Ablauf der Migration ist einfach, doch die Tücken liegen im Detail. Der Prozess besteht aus sechs Schritten: Datenbereinigung, Stammdatenabgleich, Eröffnungsbestand und Abschlusskalender, Testläufe, Notfallplan und schließlich die Festlegung der Verantwortlichkeiten.
+
+Die meisten Risiken haben denselben Ursprung. Doppelte Geschäftspartner, veraltete Artikel und abweichende Umsatzsteuercodes verursachen Unstimmigkeiten in den Berichten, und der Abgleich offener Posten gerät ins Stocken, wenn die beiden Systeme nach unterschiedlichen Regeln rechnen. Fehler bei der Datenübernahme lassen sich neben den häufigsten Stolpersteinen bei der ERP-Einführung besonders gut nachvollziehen, da der Termindruck dazu führt, dass auch fehlerhafte Daten übernommen werden.
+
+Den vollständigen Zeitplan finden Sie in einem separaten Artikel: Die ERP-Einführung Monat für Monat. Dort sehen Sie, wann die Bereinigungsphase und die Testläufe stattfinden.
+
+### ERP-Umstellung ohne Datenverlust: Was bedeutet das in der Praxis?
+
+„Ohne Datenverlust“ bedeutet nicht, dass jedes Byte des alten Systems in das neue übertragen wird. Es bedeutet, dass jeder übertragene Datensatz vollständig und abgeglichen ist und auch nach der Umstellung weiterhin auffindbar bleibt.
+
+Daraus ergibt sich die erste Entscheidung: Was wird übertragen und was verbleibt im Archiv? Zu übertragen ist alles, was für den täglichen Betrieb benötigt wird: die aktiven Geschäftspartner und Artikel, die Kontenordnung, die Eröffnungssalden des Hauptbuchs, die offenen Kunden- und Lieferantenposten, die gültigen Verträge sowie das Verzeichnis der Sachanlagen. In das Archiv können die Einzelumsätze der abgeschlossenen Jahre, seit Jahren nicht mehr genutzte Geschäftspartner und Artikel sowie die Protokolle des alten Systems verschoben werden.
+
+Das Archiv muss lesbar bleiben, denn im Falle einer Prüfung oder eines Streitfalls wird Ihr Unternehmen nach dem alten Beleg suchen, nicht das neue ERP-System.
+
+## Datenbereinigung und Stammdatenabgleich: die Grundlage der Migration
+
+Dies ist die wichtigste Phase des Projekts. Die Bereinigung sollte vor der Zuordnung abgeschlossen sein, da sich fehlerhafte Daten über die Zuordnungstabellen im neuen System vervielfachen.
+
+### Datenbereinigung vor der ERP-Einführung: Plan und Verantwortliche für die Bereinigung
+
+Typische Situation: Derselbe Kunde ist in drei Systemen unter drei Namen und zwei Adressen erfasst, während die Artikel mit unterschiedlichen Maßeinheiten und Umsatzsteuercodes geführt werden. Dies lässt sich mit einer festgelegten Bereinigungsliste beheben, jedoch nur, wenn die Liste nach Datentypen erstellt wird.
+
+Für Geschäftspartner, Artikel, Rechnungsordnungen und Ansprechpartner sind separate Regelsätze erforderlich. Darin sind der Umfang der Pflichtfelder, die eindeutige Kennung (z. B. die Steuernummer bei Geschäftspartnern), die Zuordnung zu Codetabellen sowie der Name der für die Regel verantwortlichen Person enthalten. Die auf künstlicher Intelligenz basierende Duplikaterkennung kann die Arbeit beschleunigen, da sie innerhalb weniger Stunden Paare identifiziert, nach denen jemand manuell tagelang suchen müsste. Die endgültige Entscheidung muss jedoch von einem menschlichen Experten bestätigt werden, da die Maschine nicht erkennen kann, ob zwei Unternehmen mit ähnlichen Namen tatsächlich identisch sind.
+
+Es handelt sich hierbei nicht um eine automatische Bereinigung. Das Tool zeigt verdächtige Paare an, korrigiert jedoch die Daten von schlechter Qualität nicht von selbst.
+
+### Übertragung von Stammdaten in das neue System: Abbildung von Partnern, Artikeln und Rechnungsschema
+
+Die Zuordnung legt fest, welcher neue Code jedem Code des alten Systems entspricht. Eine Tabelle zeigt zeilenweise die Partnergruppen, Artikelgruppen, Maßeinheiten, Umsatzsteuercodes und Hauptbuchkonten an, jeweils mit dem entsprechenden neuen Code daneben.
+
+Die Zuordnung der Kontenplan- und Umsatzsteuercodes muss vom Hauptbuchhalter genehmigt werden, nicht nur vom Projektteam, da er sieht, welche Konten und Codes tatsächlich in der täglichen Buchhaltung verwendet werden. Die Zuordnung von Partner- und Artikelgruppen wird von den Schlüsselbenutzern genehmigt, während der Entscheidungsträger zustimmt, wenn die Zuordnung auch die Prozesse betrifft.
+
+Besondere Aufmerksamkeit erfordert die Erfassung der Sachanlagen: Anschaffungswert, kumulierte Abschreibungen und Abschreibungssatz sind eigenständige Bestandteile des Eröffnungsbestands und keine einfachen Stammdaten.
+
+### Personenbezogene Daten in den Stammdaten: Datensparsamkeit gemäß DSGVO
+
+Bei den Daten von Ansprechpartnern und Mitarbeitern lohnt es sich nicht, alles zu übertragen, was im alten System gespeichert war. Gemäß dem Grundsatz der Datenminimierung der Datenschutz-Grundverordnung dürfen nur die tatsächlich erforderlichen Felder übertragen werden.
+
+Bei einem Ansprechpartner eines Partners reichen in der Regel der Name, die E-Mail-Adresse und die Telefonnummer aus. Die alten Kommentarfelder und Freitext-Einträge enthalten oft personenbezogene Daten, die im neuen System nichts zu suchen haben.
+
+## Eröffnungsbestände und Hauptbuch: die Übernahme der Buchhaltungsdaten
+
+Hier sind die Anforderungen am strengsten, da sich die Migration der Buchhaltungsdaten in Zahlen messen lässt: Entweder stimmen die Salden überein oder nicht. Ihr Buchhalter wird am Stichtag die abgeschlossenen Salden mit den Eröffnungsbeständen des neuen Systems abgleichen.
+
+### Migration der Buchhaltungsdaten: Eröffnungssalden und offene Posten
+
+Der Eröffnungssaldo im Hauptbuch muss am Stichtag exakt mit den abgeschlossenen Salden des alten Systems übereinstimmen. Die offenen Debitoren- und Kreditorenposten sowie den Bankabgleich müssen anhand einer detaillierten Liste überprüft werden, da der summierte Endbetrag allein nicht ausreicht: Zwei Fehler in entgegengesetzter Richtung heben sich gegenseitig auf, und der Endbetrag erscheint dennoch korrekt.
+
+Ein häufiges Beispiel: Die Eröffnungssalden der beiden Systeme stimmen dann überein, wenn die noch nicht genehmigten, unvollständigen Belege vor der Umstellung abgeschlossen oder als separate Posten behandelt werden.
+
+Stimmen die Beträge nicht überein, muss der Fehler auf Einzelpostenebene gesucht werden, nicht in der Endsumme. Zunächst sollte man das Vorzeichen und die Höhe der Differenz prüfen, dann die Aufschlüsselung nach Geschäftspartnern oder Konten und schließlich die Belege rund um den Stichtag. Die gefundene Ursache muss auch in die Bereinigungsregeln eingetragen werden, damit sie beim nächsten Durchlauf nicht erneut auftritt.
+
+### Belegnummerierung und -aufbewahrung: Gewährleistung der Kontinuität
+
+Die Rechnungsnummern müssen auch nach der Umstellung fortlaufend bleiben, daher müssen im neuen System die Nummerierungsreihenfolge und die Nummernbereiche an die zuletzt ausgestellte Rechnung angepasst werden. Ändert sich die Struktur, empfiehlt es sich, den Zeitpunkt der Umstellung und die erste neue Nummer schriftlich festzuhalten.
+
+Gemäß § 169 des Rechnungslegungsgesetzes (Szt.) müssen Buchhaltungsbelege, der Hauptbuchauszug und die analytischen Aufzeichnungen mindestens acht Jahre lang aufbewahrt werden; es empfiehlt sich, den konkreten Fall auch mit dem Buchhalter abzustimmen. Aus diesem Grund sollte das Archiv des alten Systems oder ein lesbarer Export davon bis zum Ablauf der Aufbewahrungsfrist verfügbar bleiben. Der rechtliche Hintergrund liefert Anhaltspunkte dafür, wie die Buchhaltungssoftware mit den gesetzlichen Änderungen Schritt halten kann.
+
+### Abwicklung von Jahresabschlüssen während der Umstellung
+
+Der Zeitpunkt der Umstellung wird durch den Abschlusskalender bestimmt, nicht durch den IT-Zeitplan. Im alten System wird der Jahresabschluss oft erst zu Beginn des Jahres abgeschlossen, weshalb der endgültige Eröffnungssaldo erst danach festgelegt werden kann.
+
+Fällt die Umstellung auf Anfang 2027, lohnt es sich bereits jetzt, die Reihenfolge der Jahresabschlussposten für 2026 und der Eröffnungssalden für 2027 mit dem Hauptbuchhalter abzustimmen. Wenn eine externe Buchhaltungskanzlei die Bücher führt, muss diese ebenfalls einbezogen werden, da ihre Fristen und ihre Abschlussposten den tatsächlichen Stichtag bestimmen.
+
+Eine praktische Lösung ist der vorläufige Anfangssaldo: Die Migration erfolgt anhand der vorläufigen Salden, und die Differenzen nach dem Abschluss werden über separate Buchungsposten abgerechnet.
+
+## Testmigration und Tests: Fehleraufdeckung vor dem Live-Start
+
+Ein Test ist nur dann sinnvoll, wenn er Fehler aufdeckt. Daher sollte die Testmigration nicht als reine Formalität betrachtet werden, sondern als Gelegenheit, Fehler im Vorfeld zu sammeln.
+
+### Testmigration im ERP-Projekt: Durchläufe und Generalprobe
+
+Es empfiehlt sich, mehrere Testrunden einzuplanen. Jeder Durchlauf liefert ein Fehlerprotokoll, anhand dessen die Zuordnungstabellen und Bereinigungsregeln verfeinert werden können, sodass jede Runde weniger Fehler aufweist als die vorherige.
+
+Die letzte Runde, der Generalprobelauf, wird mit dem tatsächlichen Datenvolumen durchgeführt. Dabei wird auch die Umstellungszeit gemessen, d. h. wie viele Stunden das Einlesen und der Abgleich in Anspruch nehmen und ob dies am Wochenende oder innerhalb des vorab festgelegten Umstellungsfensters möglich ist.
+
+Die Anzahl der Durchläufe richtet sich nach dem Datenvolumen und der Fehlerentwicklung und ist keine festgelegte Zahl. Sollte auch der dritte Durchlauf einen neuen Fehlertyp aufzeigen, ist ein vierter Durchlauf kein Luxus.
+
+### Abgleich mit Pivot-Tabellen: Gegenüberstellung der Salden auf der Quell- und Zielseite
+
+Die Daten sind dann für den Produktivstart bereit, wenn die im Vorfeld mit der Geschäftsseite festgelegten Akzeptanzkriterien erfüllt sind. Dazu gehören die Übereinstimmung der Hauptbuch- und Debitoren-Kreditoren-Salden, des Bestandswerts sowie der Belegnummern.
+
+Die Kriterien lassen sich mithilfe einer Pivot-Tabelle schnell abgleichen: Es muss dieselbe Zusammenfassung auf der Quell- und der Zielseite erstellt werden, um anschließend die Unterschiede zu überprüfen. Wer sich jetzt mit Pivot-Tabellen vertraut macht, für den sind die Grundlagen von OLAP und der Pivot-Analyse ein guter Ausgangspunkt. Die Analyse hilft bei der Übersicht über die Daten, daher sollte der Abgleich darauf aufbauen, und die Ursachen für Fehler müssen auf die Bereinigungsregeln zurückgeführt werden.
+
+## Wiederherstellungsplan: Vermeidung von Datenverlusten, falls der Produktivstart nicht gelingt
+
+Die Wiederherstellung ist ein im Voraus geübter, kontrollierter Schritt und kein Misserfolg. Wer weiß, dass es einen sicheren Rückweg gibt, trifft die Entscheidung über den Start gelassener.
+
+### Sicherungen und Wiederherstellungspunkte während der Umstellung
+
+Der Plan muss festlegen, welche Sicherung und welcher Wiederherstellungspunkt vor der Umstellung als Grundlage dienen. Es muss auch festgehalten werden, wie lange das alte System in lesbarer Form erhalten bleibt und wer befugt ist, die Rückkehr anzuordnen.
+
+Ein Backup ist nur dann von Wert, wenn es bereits einmal wiederhergestellt wurde. Es lohnt sich, dies im Generalprobelauf zu testen und die dafür benötigte Zeit zu messen, da der Zeitaufwand für die Wiederherstellung ebenfalls Teil des Umstellungsfensters ist.
+
+### Startentscheidung: Wann muss die Live-Umstellung verschoben werden?
+
+Die Startentscheidung (Go/No-Go) sollte an im Voraus festgelegte Bedingungen geknüpft werden, damit sie nicht unter dem Druck der Frist getroffen wird. Solche Bedingungen können das Ergebnis kritischer Abstimmungen und die Zustimmung der Schlüsselanwender sein.
+
+Der Start muss verschoben werden, wenn die Salden im Hauptbuch oder in den Debitoren- und Kreditorenkonten beim Generalprobelauf nicht übereinstimmen, wenn die Schlüsselanwender das Ergebnis nicht akzeptiert haben oder wenn sich die Rücknahme als nicht durchführbar erwiesen hat. Eine Woche Verzögerung ist kostengünstiger als die Korrektur eines fehlerhaften Eröffnungsbestands nach dem ersten Abschluss.
+
+## Verantwortlichkeiten im Migrationsprojekt: die Rollenverteilung
+
+Ohne eine klare Rollenverteilung häufen sich die Mapping-Entscheidungen bis zum Ende des Projekts an, und dann bleibt keine Zeit mehr, sie zu überdenken.
+
+### Entscheidungs- und Genehmigungsbefugnisse während der Migration
+
+Der Entscheidungsträger, also der Geschäftsführer oder Eigentümer, entscheidet über den Start und die Risikobereitschaft. Der Hauptbuchhalter genehmigt die Eröffnungssalden und den Kontenplan, die Schlüsselanwender führen die Abnahmetests durch, und der Projektleiter hat den Zeitplan und die Nachverfolgung der Entscheidungen im Griff.
+
+Wird die Buchhaltung von einem externen Büro durchgeführt, muss dieses in die Abstimmung der Eröffnungssalden und des Abschlusskalenders einbezogen werden. Das Umsetzungsteam ist für die Tools, die Importskripte und die Sicherungsroutinen verantwortlich, während die Geschäftsseite die endgültige Abnahme übernimmt.
+
+## Zusammenfassung und nächster Schritt: So bereiten Sie sich sicher auf die Umstellung vor
+
+Die Reihenfolge für einen sicheren Wechsel: Zunächst die Bereinigung, dann die Stammdatenabbildung, anschließend der Eröffnungsbestand und der Abschlusskalender, die Testläufe, der Wiederherstellungsplan und neben all dem klare Zuständigkeiten. Der beste erste Schritt dabei ist die Überprüfung des eigenen Datenbestands: In wie vielen Systemen ist der Stamm der Geschäftspartner gespeichert, wo befinden sich die offenen Posten und wann schließt der Buchhalter den Buchhaltungszeitraum ab?
+
+Unser Unternehmen, dessen Flaggschiff das Unternehmensmanagementsystem SmartERP ist, beschäftigt sich mit der Entwicklung, Einführung, Migration und dem Support von Unternehmensmanagement-Software – von der Finanz- und Buchhaltung über die Anlagen- und Ressourcenverwaltung bis hin zum Controlling und zur Berichterstattung. Gerne besprechen wir mit Ihnen die Daten Ihres alten Systems und die Risiken der Migration, sei es im Rahmen einer kostenlosen Beratung zur Migrationsplanung oder in Form einer Software-Demonstration. Für das Gespräch genügt es, wenn Sie eine Liste der verwendeten Programme, ein Muster aus dem Partner- und Artikelstamm sowie den geplanten Zeitpunkt der Umstellung mitbringen; den Rest gehen wir gemeinsam in aller Ruhe durch.
+
+## Häufig gestellte Fragen
+
+### Wie viele Testmigrationen sind bei einer ERP-Umstellung erforderlich?
+
+Es gibt keine feste Zahl, entscheidend ist die Entwicklung der Fehler. Es empfiehlt sich, mehrere Durchläufe einzuplanen und den letzten mit Echtdaten als Generalprobe durchzuführen. Wenn in einem Durchlauf noch ein neuartiger Fehler auftritt, ist ein weiterer Durchlauf erforderlich.
+
+### Wie lange müssen die Buchhaltungsdaten des alten Systems aufbewahrt werden?
+
+Gemäß § 169 des Rechnungslegungsgesetzes müssen Buchhaltungsbelege, der Hauptbuchauszug und die analytischen Aufzeichnungen mindestens acht Jahre lang aufbewahrt werden. Daher sollte das Archiv des alten Systems oder ein lesbarer Export davon weiterhin verfügbar bleiben. Es empfiehlt sich, den konkreten Fall auch mit dem Buchhalter abzustimmen.
+
+### Wer genehmigt die Zuordnung der Stammdaten und der Rechnungsnummern?
+
+Die Zuordnung der Kontenplan- und Umsatzsteuercodes wird vom Hauptbuchhalter genehmigt, da er sieht, welche Konten in der täglichen Buchhaltung verwendet werden. Die Zuordnung der Geschäftspartner- und Artikelgruppen wird von den Schlüsselbenutzern genehmigt. Der Geschäftsführer oder Eigentümer entscheidet über den Start.
+
+### Was soll ich tun, wenn die Eröffnungssalden nicht mit dem alten System übereinstimmen?
+
+Der Fehler muss auf Einzelpostenebene gesucht werden. Prüfen Sie zunächst das Vorzeichen und die Höhe der Differenz, anschließend die Aufschlüsselung nach Geschäftspartnern oder Konten und schließlich die um den Stichtag herum noch nicht vollständig verbuchten Belege. Die ermittelte Ursache muss ebenfalls in die Bereinigungsregeln aufgenommen werden.
+
+### Worauf muss ich mich bei einer ersten Beratung vorbereiten?
+
+Es reicht aus, wenn Sie eine Liste der verwendeten Programme und Tabellen sowie ein Muster aus dem Partner- und Artikelstamm zusammenstellen und den geplanten Zeitpunkt der Umstellung angeben. Es ist auch hilfreich zu wissen, wer die Buchhaltung führt und wann der Jahresabschluss erfolgt. Auf dieser Grundlage lassen sich die Risiken der Migration bereits konkret besprechen.
+
+---
+
+**Live-Artikel auf SmartERP ansehen:** [https://smarterp.hu/de/blog/erp-datenmigration-aus-dem-altsystem-risiken-und-schritte](https://smarterp.hu/de/blog/erp-datenmigration-aus-dem-altsystem-risiken-und-schritte)
