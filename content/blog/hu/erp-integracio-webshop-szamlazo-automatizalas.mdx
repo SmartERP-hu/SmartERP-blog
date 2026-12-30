@@ -1,0 +1,203 @@
+---
+title: "ERP integráció webshop és számlázó: mit érdemes automatizálni?"
+description: "Az ERP integráció webshop és számlázó között több mint egy modul. Tudja meg, hogyan épül fel a rendelés, készlet és számla teljes automatizált lánca."
+slug: "erp-integracio-webshop-szamlazo-automatizalas"
+lang: "hu"
+edward_article_id: "ca43c0ee-7c55-4b8d-9a23-919029473141"
+published_at: "2026-12-30T13:32:01.348Z"
+canonical_url: "https://smarterp.hu/hu/blog/erp-integracio-webshop-szamlazo-automatizalas"
+tags: ["erp webshop összekötés","automatikus számlázás erp","adatcsere rendszerek között","api integráció vállalatirányítás","rendelésfeldolgozás automatizálás","készletszinkron webshop"]
+featured_image: "/content/blog/images/erp-integracio-webshop-szamlazo-automatizalas-ca43c0ee-7c55-4b8d-9a23-919029473141-1798535181366.jpg"
+---
+
+Aki az ERP integrációt webshop és számlázó irányából keresi, többnyire egy-egy összekötő modult, vagyis connectort talál. A valódi döntés azonban nem a modulról szól, hanem arról, hogyan jut át a rendelés, a készlet, a számla és a könyvelés adata a rendszereken, és mi történik, amikor valami elakad. Ez a cikk az egész láncot és a hibakezelést járja végig, egyetlen konkrét szoftvertől függetlenül. Az általános képhez segítséget ad az ERP integráció külső rendszerekkel című írásunk, itt a rendelés–készlet–számla útvonalra szűkítünk.
+
+## Kulcsfontosságú tanulságok
+
+- Egy összekötő modul csak az adatáramlás egy szeletét fedi le, a rendelés, a készlet, a számla és a könyvelés együtt adja a teljes láncot.
+
+- Az automatizálás ott éri meg, ahol a lépés gyakori, több rendszert érint, és hibája pénzbe vagy megfelelésbe kerülne; a részteljesítés, az előlegszámla és a sztornó emberi jóváhagyást kaphat.
+
+- A készlet és a számla esetén ki kell jelölni a forrásigazságot, a csatornát pedig a késleltetési igény és a hibakeresési képesség alapján kell választani az API és a fájlalapú csere között.
+
+- A hibák három típusa, az átmeneti, az adat- és az üzleti szabályhiba más kezelést kér, idempotens feldolgozás nélkül pedig egy újrapróbálkozás második számlát hozhat létre.
+
+- A projekt sorrendje felmérés, tesztkörnyezet, párhuzamos futás, éles átállás, és az átállást érdemes az évzárási és bevallási csúcsokon kívülre időzíteni.
+
+## Az ERP és a webshop összekötése: miért több egy modulnál?
+
+Az ERP webshop összekötés első ránézésre egyszerű feladat: a rendelés átkerül, a készlet frissül, a számla elkészül. A gyakorlatban viszont ez négy egymásra épülő lépés, és bármelyik megakadása a következőt is érinti.
+
+### Mit fed le egy-egy összekötő modul, és mi marad ki belőle
+
+Egy összekötő modul rendszerint az adatáramlás egy szeletét kezeli, például a rendelések letöltését vagy a készletszám visszaírását. Ami a szeleten kívül esik, azt a cégnek kell megoldania: a részteljesítést, az előlegszámlát, a sztornót, a könyvelési kontírozást és a hibás üzenetek sorsát.
+
+A modul tehát jó építőelem, de nem helyettesíti a folyamat megtervezését. Ha Ön csak a modulról dönt, a kimaradó lépéseket később kézi munkával vagy utólagos fejlesztéssel pótolja.
+
+A rendelés, a készlet, a számla és a könyvelés együtt alkotja a teljes láncot, és az integráció akkor működik megbízhatóan, ha mind a négy szakaszra, valamint a közöttük lévő hibakezelésre van terv.
+
+## Mely lépéseket érdemes automatizálni: a döntés szempontjai
+
+Az automatizálás ott éri meg, ahol a lépés gyakori, több rendszert érint, és a hibája pénzbe vagy szabályozási megfelelésbe kerülne, ezért érdemes a saját folyamatait ezen a három szűrőn átnézni, mielőtt bármit fejleszt.
+
+### Ismétlődő, nagy volumenű lépések
+
+A jó jelöltek a mindennapos, szabályalapú lépések. Ilyen a rendelés beérkezése, a készletmozgás rögzítése és a számlakiállítás. Ezeknél a gép ugyanazt a szabályt alkalmazza századszor is, és nem fárad el.
+
+Ha egy lépést naponta többször is kézzel kell átírni egyik rendszerből a másikba, az szinte biztosan automatizálható. A kézi átírás hibája ráadásul nem látszik azonnal, hanem a hónap végi egyeztetésnél bukkan fel.
+
+### Emberi jóváhagyást igénylő esetek
+
+Vannak helyzetek, ahol a gép csak előkészít, a döntést pedig ember hagyja jóvá. Ilyen az egyedi szerződéses feltétel, a vitás tétel és a részben teljesített rendelés.
+
+Ezeknél a rendszer összeállítja a javasolt számlát vagy jóváírást, és jóváhagyási sorba teszi. A munkatárs egy kattintással dönt, de nem kell összegyűjtenie az adatokat. Az emberi jóváhagyás itt nem a gyengeség jele: a kivételes esetek költsége magasabb, mint a néhány perc ellenőrzés.
+
+## Rendelésfeldolgozás, készletszinkron és számlázás egy láncban
+
+A három lépés összefügg. A webshopban leadott rendelés készletfoglalást indít, a számla és a szállítólevél a rendelésből vagy a kiszállításból születik, a könyvelési tétel pedig a számlából. Ha az egyik láncszem eltér, a következő már hibás adatból dolgozik.
+
+### Rendelésfeldolgozás automatizálása: a beérkezéstől a készletfoglalásig
+
+A rendelésfeldolgozás automatizálása a beérkezéssel kezdődik. Az ERP átveszi a rendelést, ellenőrzi a vevőt és a cikkszámokat, majd lefoglalja a készletet. Ha bármelyik ellenőrzés elbukik, a rendelés nem tűnik el: hibasorba kerül, és valaki látja, miért.
+
+Fontos döntés, hogy a foglalás mikor történjen: a rendelés leadásakor vagy a fizetés visszaigazolásakor. Az előbbi védi a készletet, az utóbbi a fizetetlen foglalásokat szűri ki. Mindkettő védhető, de a két rendszernek ugyanazt a szabályt kell követnie.
+
+### Készletszinkron webshop és ERP között: melyik adat az irányadó
+
+Az integrációs gyakorlat alapelve, hogy kétirányú szinkronnál a készlet és a számla esetén ki kell jelölni a forrásigazságot, vagyis azt a rendszert, amelynek adata irányadó. Ha ez hiányzik, a két oldal eltérő állapotot mutat, és senki sem tudja, melyik számít.
+
+Többnyire az ERP a készlet forrása, mert ott jelennek meg a bevételezések, a mozgások és a raktári foglalások. A webshop ebből kap egy közzétehető, szabad készletet. Egy tipikus eset: a rendelés egyik tétele raktári termék, a másik beszerzés alatt áll. Ha a webshop és az ERP nem ugyanazt a szabad készletet látja, a számla vagy túl korán, vagy hiányos tételekkel készül el.
+
+A készletszinkron webshop oldalán azt is el kell dönteni, milyen gyakran frissül az adat. Gyors forgású termékeknél a késleltetés túladásokhoz vezet. Ha eldöntené, elég-e önálló eszköz, vagy teljes ERP-összekötés kell, segít a készletkezelő szoftver webshopnak szóló összehasonlítás.
+
+### Automatikus számlázás a webshop rendeléseiből: a határok és a kivételek
+
+Az automatikus számlázás az ERP-ben a legtöbb rendelésnél kockázatmentes: a tételsorok, az áfakulcs és a partneradatok már megvannak, a számla egyetlen lépésben elkészül. Azt kell előre kijelölni, hogy a számla a rendelésből vagy a kiszállításból induljon. Ha a rendelésből indul, a részszállítás miatt később korrekcióra lehet szükség. A kiszállításból induló számla pontosabb, de később készül.
+
+A határesetek külön szabályt kapnak:
+
+- Részteljesítés: a rendszer csak a ténylegesen szállított tételekre javasol számlát.
+
+- Előlegszámla: a végszámlának le kell vonnia a már kiállított előleget.
+
+- Sztornó és helyesbítés: a rendszer előkészíti, de a számviteli döntést ember hagyja jóvá.
+
+Ez a megoldás nem szünteti meg a kivételeket, csak láthatóvá teszi őket. Aki mindent teljesen önműködővé akar tenni, az a ritka eseteknél hibás bizonylatokat kockáztat.
+
+## Adatcsere rendszerek között: API-integráció vagy fájlalapú csere?
+
+Az adatcsere rendszerek között kétféle csatornán mehet, és a választás nem ízlés kérdése. Két szempont dönt: mekkora késleltetést bír el a folyamat, és mennyire kell tudni követni egy-egy üzenet útját.
+
+### API-integráció a vállalatirányítási rendszerrel: mikor éri meg
+
+Az API integráció a vállalatirányítási rendszerrel kétirányú, közel valós idejű kapcsolatot ad a webshop és az ERP között. A készlet, a rendelésállapot és a számlaadat percek alatt átér, a válaszkódokból pedig kiderül, mi sikerült és mi nem.
+
+A fájlalapú csere egyszerűbb: az egyik rendszer exportál, a másik időzítve beolvas. Kisebb rendelésszámnál, napi egyszeri frissítéssel ez bőven elég lehet. Hátránya a késleltetés, és az, hogy hiba esetén nehezebb megmondani, melyik sor akadt el.
+
+Ha Önnél a készlet gyorsan változik, vagy a vevők azonnali visszaigazolást várnak, az API-alapú megoldás megtérül. Ha viszont a rendelések száma kicsi, és a napi frissítés nem okoz túladást, a fájlalapú csere is tisztességes választás.
+
+### Közös adatmodell: cikkszám, partner, áfakulcs és pénznem
+
+Az integrációs hibák gyakori forrása nem a csatorna, hanem az azonosítók és az adatmodell eltérése. A webshopban a termék egy azonosítót kap, az ERP-ben egy másikat, a partner neve más formában szerepel, az áfakulcs kódja pedig nem egyezik.
+
+Ezért az első feladat egy közös adatszótár: melyik cikkszám melyik terméket jelenti, hogyan azonosítunk egy partnert, melyik webshopos áfakulcs melyik könyvelési kódnak felel meg, és milyen pénznemben, hány tizedesre kerekítve számolunk. A leképezés és az adattisztítás kulcskérdés az adatmigráció kockázatai és lépései között is, a tapasztalatok ide is átültethetők.
+
+## Hibakezelés és naplózás: amit a jó integráció nem bíz a véletlenre
+
+A legtöbb ismertető a sikeres átvitelt mutatja be. Egy éles webshopban viszont a hibás eset is mindennapos, és az integráció minőségét az dönti el, mi történik ilyenkor.
+
+### Hibaosztályok és a hozzájuk tartozó teendők
+
+A hibákat három osztályba érdemes sorolni, mert mindegyikhez más felelős és más teendő tartozik.
+
+- Átmeneti hiba: időtúllépés vagy ideiglenes elérhetetlenség. A rendszer automatikusan újra próbálkozik, embert nem kell bevonni.
+
+- Adathiba: hiányzó cikkszám vagy érvénytelen partneradat. A rendelés hibasorba kerül, és az adatgazda javítja.
+
+- Üzleti szabályhiba: nem támogatott áfakulcs vagy lezárt időszak. Ezt a pénzügy dönti el, mert beállítást vagy bizonylatkezelési szabályt érint.
+
+A mesterséges intelligencia az előszűrésben segíthet: felismeri a gyakori mintákat, és a hibát a megfelelő sorba irányítja. A számviteli döntést azonban ember hagyja jóvá.
+
+### Újrapróbálkozás duplikáció nélkül: ugyanaz a számla nem készülhet kétszer
+
+Gyakori forgatókönyv, hogy az átvitel időtúllépéssel szakad meg, miközben a számla a másik oldalon már létrejött. Az újrapróbálkozás azonosító alapú védelem nélkül második számlát hozhat létre.
+
+A megoldás az idempotens feldolgozás: az ismételt futás ugyanazt az eredményt adja, mint az első. Gyakorlatban minden rendelés egyedi azonosítót kap, a rendszer pedig állapotjelzőt vezet arról, hogy a számla elkészült-e. Újrapróbálkozás előtt az ERP megnézi, létezik-e már számla ehhez az azonosítóhoz, és ha igen, nem hoz létre újat.
+
+Ez a védelem nem opció, hanem alapkövetelmény, mert a kettős számla helyesbítést, vevői egyeztetést és könyvelési korrekciót jelent.
+
+### Naplózás és visszakereshetőség egy vitás rendelésnél
+
+Ha egy vevő vitatja a rendelést, a naplóból látszania kell, mikor, melyik rendszerből, milyen adattal és milyen válasszal ment át az üzenet. Enélkül a hibakeresés találgatás.
+
+Jó napló az üzenet azonosítóját, időbélyegét, a küldő és fogadó rendszert, a tartalmat és a válaszkódot is megőrzi. Így az ügyfélszolgálat, a pénzügy és a fejlesztő ugyanazt a történetet látja.
+
+## Könyvelési kapcsolat: a számlától a főkönyvi tételig
+
+A számlázott adat itt válik pénzügyi bizonylattá. Ön csak akkor számíthat rendezett könyvelésre, ha a számlán és a főkönyvben ugyanaz a tartalom szerepel.
+
+### Tételsorok, áfa és kontírozás: hogyan jut be a számla a könyvelésbe
+
+A számla tételsorai, áfakulcsai és bizonylatszámai a könyvelésben is egyeznek, vagyis a főkönyvi tétel ugyanazt az összeget, ugyanazt az adókódot és ugyanazt a hivatkozást viszi, mint a kiállított számla. A kontírozás szabálya a termékcsoportból, az áfakódból és a partnertípusból határozza meg, melyik főkönyvi számlára kerül a tétel.
+
+Ha a két oldal eltér, a hibát a bizonylatszám alapján lehet visszakeresni. Ezért érdemes az integrációban napi egyeztető riportot is futtatni: a számlázott és a könyvelt összegek különbsége azonnal jelzi, hol csúszott el valami.
+
+### Szabályváltozások kezelése a számlázásban és a könyvelésben
+
+Ha az áfakulcs vagy egy számlakiállítási szabály módosul, a régi beállítással a változás utáni tételek egy része hibás adóval kerülhet a könyvelésbe. Ezért a hatálybalépés napját és a tesztelést előre egyeztetni kell.
+
+A szabályzat átírása nem elég. A konfigurációt, a leképezéseket és a teszteket is frissíteni kell, és ki kell próbálni a határnapon átnyúló rendeléseket is. A gyakorlati szempontokat a jogszabályi változások kezelése könyvelési szoftverben írásunk részletezi.
+
+Egy rendelés, amelyet az utolsó régi napon adtak le, de a hatálybalépés után szállítottak ki, tipikusan ilyen eset: a rendszernek tudnia kell, melyik dátum számít, és a tesztnek le kell fednie.
+
+## Integrációs projekt lépései: felmérés, teszt, átállás
+
+A sorrend lényege, hogy a cég a folyamatain kezdjen, nem a szoftveren. A projektet az dönti el, mennyire tiszta a kiinduló kép, nem az, hogy melyik technológiát választják.
+
+### Felmérés és folyamattérkép: mit kell tisztázni a fejlesztés előtt
+
+Először térképezze fel a rendelés–készlet–számla–könyvelés útvonalat. Rögzítse, melyik rendszer a forrásigazság, hol van emberi jóváhagyás, és milyen kivételek fordulnak elő a valóságban.
+
+Ezután jön a közös adatmodell és a hibaszabályok: ki a felelős az adathibákért, mi a határidő, és mikor szólnak a pénzügynek. A teljes ütemezéshez jó támpont a hónapról hónapra bontott bevezetési ütemterv.
+
+### Tesztkörnyezet, párhuzamos futás és éles átállás
+
+A tesztkörnyezetben a hibás eseteket is ki kell próbálni: hiányzó cikkszámot, időtúllépést, megismételt üzenetet, részteljesítést és sztornót. Ha csak a sikeres rendelést teszteli, a hibakezelés az éles üzemben derül ki.
+
+Ezt követi a párhuzamos futtatás napi eltérés-ellenőrzéssel: a régi és az új folyamat egyszerre fut, és a különbségeket naponta átnézik. Amikor az eltérések okai tisztázottak, jöhet az éles átállás.
+
+Az átállás időzítésénél kerülje az évzárási és a bevallási csúcsokat, mert ilyenkor a hibák költsége a legnagyobb, a csapat kapacitása pedig a legkisebb. Az átállás kockázatairól bővebben a bevezetés leggyakoribb buktatói között olvashat.
+
+## Következő lépés: konzultáció vagy szoftverdemó a saját folyamatokról
+
+Három tanulság maradt: az integráció a teljes láncról szól, nem egy modulról; a közös adatmodell és a kijelölt forrásigazság megelőzi a hibák nagy részét; a hibakezelést pedig az elejétől tervezni kell, nem utólag.
+
+Ha szeretné látni, hogyan nézne ki ez az Ön cégénél, az ingyenes konzultáció vagy a szoftverdemó jó kiindulópont. Egy ilyen egyeztetés nem kötelez semmire, és egy konkrét következő lépést ad.
+
+### Mire számíthat az első egyeztetésen
+
+Az első egyeztetésen a SmartERP szakértői közösen átnézik az Ön rendelés–készlet–számla–könyvelés útvonalát, és megbeszélik, hol van a legtöbb kézi munka vagy hibalehetőség.
+
+Ezután bemutatják a megoldásokat és az együttműködés menetét. Ön a saját tempójában dönt arról, érdemes-e továbblépni.
+
+## Gyakran ismételt kérdések
+
+### Elég egy connector a webshop és az ERP összekötéséhez?
+
+Egyszerű esetben, alacsony rendelésszámnál elég lehet, de a connector többnyire csak a rendelés vagy a készlet átvitelét kezeli. A kivételek, a számlázási határesetek, a könyvelési kapcsolat és a hibakezelés külön tervezést igényelnek. Érdemes előre tisztázni, ezek közül mi marad a cégnél.
+
+### Melyik rendszer legyen a készlet forrásigazsága?
+
+Általában az ERP, mert ott jelennek meg a bevételezések, a raktári mozgások és a foglalások. A webshop az ERP-ből kapja a közzétehető, szabad készletet. Lényeg, hogy a szabály egyértelmű legyen, és mindkét oldal ugyanazt kövesse.
+
+### Hogyan kerülhető el, hogy ugyanarról a rendelésről két számla készüljön?
+
+Idempotens feldolgozással: minden rendelés egyedi azonosítót kap, és a rendszer állapotjelzőt vezet a már elkészült számláról. Újrapróbálkozás előtt az ERP ellenőrzi, létezik-e már számla ehhez az azonosítóhoz. Ha igen, nem készít újat.
+
+### Mikor érdemes az éles átállást időzíteni?
+
+Az évzárási és bevallási csúcsokat érdemes elkerülni, mert ilyenkor a hibák költsége a legnagyobb, a csapat kapacitása pedig a legkisebb. Előtte a tesztkörnyezetben a hibás eseteket is ki kell próbálni, majd párhuzamos futtatással és napi eltérés-ellenőrzéssel lehet biztonságosan átállni.
+
+---
+
+**Élő cikk megtekintése a SmartERP portálon:** [https://smarterp.hu/hu/blog/erp-integracio-webshop-szamlazo-automatizalas](https://smarterp.hu/hu/blog/erp-integracio-webshop-szamlazo-automatizalas)

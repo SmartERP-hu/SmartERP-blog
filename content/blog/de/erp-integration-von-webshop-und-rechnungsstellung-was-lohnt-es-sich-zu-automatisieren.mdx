@@ -1,0 +1,203 @@
+---
+title: "ERP-Integration von Webshop und Rechnungsstellung: Was lohnt es sich zu automatisieren?"
+description: "Die ERP-Integration zwischen Webshop und Rechnungsstellung umfasst mehr als nur ein Modul. Erfahren Sie, wie die vollständig automatisierte Kette aus Bestellung, Lagerbestand und Rechnung aufgebaut ist."
+slug: "erp-integration-von-webshop-und-rechnungsstellung-was-lohnt-es-sich-zu-automatisieren"
+lang: "de"
+edward_article_id: "ca43c0ee-7c55-4b8d-9a23-919029473141"
+published_at: "2026-12-30T13:32:01.348Z"
+canonical_url: "https://smarterp.hu/de/blog/erp-integration-von-webshop-und-rechnungsstellung-was-lohnt-es-sich-zu-automatisieren"
+tags: ["Anbindung des ERP-Webshops","Automatische Rechnungsstellung ERP","Datenaustausch zwischen Systemen","API-Integration, Unternehmensführung","Automatisierung der Auftragsabwicklung","Webshop mit Bestandsabgleich"]
+featured_image: "/content/blog/images/erp-integration-von-webshop-und-rechnungsstellung-was-lohnt-es-sich-zu-automatisieren-ca43c0ee-7c55-4b8d-9a23-919029473141-1798535181366.jpg"
+---
+
+Wer nach einer ERP-Integration aus Richtung Webshop und Rechnungsstellung sucht, findet meist ein einzelnes Verbindungsmodul, also einen Connector. Die eigentliche Entscheidung dreht sich jedoch nicht um das Modul, sondern darum, wie die Daten zu Bestellungen, Lagerbeständen, Rechnungen und der Buchhaltung zwischen den Systemen übertragen werden und was passiert, wenn es zu einer Störung kommt. Dieser Artikel behandelt die gesamte Kette und das Fehlermanagement, unabhängig von einer bestimmten Software. Einen Überblick verschafft unser Artikel ERP-Integration mit externen Systemen; hier beschränken wir uns auf den Weg von Bestellung über Lagerbestand bis zur Rechnung.
+
+## Wichtige Erkenntnisse
+
+- Ein Verbindungsmodul deckt nur einen Ausschnitt des Datenflusses ab; erst zusammen bilden Bestellung, Lagerbestand, Rechnung und Buchhaltung die gesamte Kette.
+
+- Automatisierung lohnt sich dort, wo ein Schritt häufig vorkommt, mehrere Systeme betrifft und ein Fehler Kosten oder Compliance-Probleme nach sich ziehen würde; Teillieferungen, Anzahlungsrechnungen und Stornierungen können manuell genehmigt werden.
+
+- Bei Beständen und Rechnungen muss die Quelle angegeben werden, und die Übertragungsart sollte je nach Verzögerungsbedarf und Fehlererkennungsfähigkeit zwischen API und dateibasiertem Datenaustausch gewählt werden.
+
+- Die drei Fehlerarten – vorübergehende Fehler, Datenfehler und Geschäftsregel-Fehler – erfordern eine unterschiedliche Behandlung; ohne idempotente Verarbeitung kann ein erneuter Versuch zur Erstellung einer zweiten Rechnung führen.
+
+- Die Projektabfolge umfasst Bestandsaufnahme, Testumgebung, Parallelbetrieb und Live-Umsetzung; die Umstellung sollte außerhalb der Spitzenzeiten des Jahresabschlusses und der Steuererklärungen erfolgen.
+
+## Die Anbindung des ERP-Systems an den Webshop: Warum ist das mehr als nur ein Modul?
+
+Die Anbindung des Webshops an das ERP-System erscheint auf den ersten Blick als einfache Aufgabe: Die Bestellung wird übertragen, der Lagerbestand aktualisiert, die Rechnung erstellt. In der Praxis handelt es sich jedoch um vier aufeinander aufbauende Schritte, und wenn einer davon ins Stocken gerät, wirkt sich dies auch auf den nächsten aus.
+
+### Was deckt ein einzelnes Verbindungsmodul ab, und was bleibt dabei auf der Strecke?
+
+Ein Anbindungsmodul verwaltet in der Regel nur einen Teil des Datenflusses, zum Beispiel das Herunterladen von Bestellungen oder die Rückmeldung des Lagerbestands. Was außerhalb dieses Teils liegt, muss das Unternehmen selbst regeln: die Teillieferung, die Anzahlungsrechnung, die Stornierung, die buchhalterische Kontierung und die Behandlung fehlerhafter Nachrichten.
+
+Das Modul ist also ein guter Baustein, ersetzt jedoch nicht die Planung des Prozesses. Wenn Sie sich nur für das Modul entscheiden, müssen Sie die fehlenden Schritte später manuell oder durch nachträgliche Entwicklungen nachholen.
+
+Bestellung, Lagerbestand, Rechnung und Buchhaltung bilden zusammen die gesamte Kette, und die Integration funktioniert nur dann zuverlässig, wenn für alle vier Phasen sowie für die Fehlerbehandlung zwischen ihnen ein Plan vorliegt.
+
+## Welche Schritte sollten automatisiert werden: Entscheidungskriterien
+
+Automatisierung lohnt sich dort, wo ein Schritt häufig vorkommt, mehrere Systeme betrifft und ein Fehler finanzielle Kosten oder Probleme bei der Einhaltung gesetzlicher Vorschriften nach sich ziehen würde. Daher lohnt es sich, die eigenen Prozesse anhand dieser drei Kriterien zu prüfen, bevor man etwas entwickelt.
+
+### Sich wiederholende Schritte mit hohem Durchsatz
+
+Gute Kandidaten sind alltägliche, regelbasierte Schritte. Dazu gehören der Eingang einer Bestellung, die Erfassung von Bestandsbewegungen und die Rechnungsstellung. Bei diesen wendet die Maschine dieselbe Regel auch hundertmal an, ohne dabei zu ermüden.
+
+Wenn ein Vorgang mehrmals täglich manuell von einem System in ein anderes übertragen werden muss, lässt er sich mit ziemlicher Sicherheit automatisieren. Fehler bei der manuellen Übertragung fallen zudem nicht sofort auf, sondern treten erst bei der Abstimmung am Monatsende zutage.
+
+### Fälle, die einer menschlichen Freigabe bedürfen
+
+Es gibt Situationen, in denen die Maschine nur die Vorarbeit leistet und die Entscheidung von einem Menschen genehmigt wird. Dazu gehören individuelle Vertragsbedingungen, strittige Posten und teilweise erfüllte Bestellungen.
+
+In diesen Fällen erstellt das System die vorgeschlagene Rechnung oder Gutschrift und stellt sie in die Genehmigungswarteschlange. Der Mitarbeiter trifft mit einem Klick eine Entscheidung, muss die Daten jedoch nicht selbst zusammenstellen. Die manuelle Genehmigung ist hier kein Zeichen von Schwäche: Die Kosten für Ausnahmefälle sind höher als die für eine wenige Minuten dauernde Überprüfung.
+
+## Auftragsabwicklung, Bestandsabgleich und Rechnungsstellung in einem Prozess
+
+Die drei Schritte hängen miteinander zusammen. Eine im Webshop aufgegebene Bestellung löst eine Bestandsreservierung aus, die Rechnung und der Lieferschein entstehen aus der Bestellung bzw. dem Versand, und der Buchungsposten ergibt sich aus der Rechnung. Weicht eines der Glieder in der Kette ab, arbeitet das nächste bereits mit fehlerhaften Daten.
+
+### Automatisierung der Auftragsabwicklung: vom Eingang bis zur Bestandsreservierung
+
+Die Automatisierung der Auftragsabwicklung beginnt mit dem Eingang. Das ERP-System übernimmt den Auftrag, überprüft den Kunden und die Artikelnummern und reserviert anschließend den Bestand. Fällt eine der Prüfungen fehl, verschwindet die Bestellung nicht: Sie wird in eine Fehlerliste verschoben, und jemand sieht, warum.
+
+Eine wichtige Entscheidung ist, wann die Reservierung erfolgen soll: bei der Auftragserteilung oder bei der Zahlungsbestätigung. Ersteres schützt den Lagerbestand, Letzteres filtert unbezahlte Reservierungen heraus. Beide Ansätze sind vertretbar, aber beide Systeme müssen denselben Regeln folgen.
+
+### Bestandsabgleich zwischen Webshop und ERP: Welche Daten sind maßgeblich?
+
+Ein Grundprinzip der Integrationspraxis lautet, dass bei einer bidirektionalen Synchronisation für den Lagerbestand und die Rechnung die „Quellwahrheit“ festgelegt werden muss, d. h. das System, dessen Daten maßgeblich sind. Fehlt diese Angabe, zeigen beide Seiten unterschiedliche Zustände an, und niemand weiß, welche Angaben gelten.
+
+Meistens ist das ERP-System die Quelle für den Lagerbestand, da dort die Wareneingänge, Bestandsbewegungen und Lagerreservierungen erfasst werden. Der Webshop erhält daraus einen veröffentlichbaren, verfügbaren Lagerbestand. Ein typischer Fall: Ein Artikel der Bestellung ist vorrätig, der andere befindet sich in Beschaffung. Wenn der Webshop und das ERP-System nicht denselben verfügbaren Bestand anzeigen, wird die Rechnung entweder zu früh oder mit fehlenden Artikeln erstellt.
+
+Auf der Seite des Webshops für die Bestandssynchronisation muss außerdem festgelegt werden, wie oft die Daten aktualisiert werden. Bei schnell drehenden Artikeln führt eine Verzögerung zu Überverkäufen. Wenn Sie entscheiden müssen, ob ein eigenständiges Tool ausreicht oder eine vollständige ERP-Anbindung erforderlich ist, hilft Ihnen ein Vergleich der Bestandsverwaltungssoftware für Webshops weiter.
+
+### Automatische Rechnungsstellung aus Webshop-Bestellungen: Grenzen und Ausnahmen
+
+Die automatische Rechnungsstellung im ERP-System ist bei den meisten Bestellungen risikolos: Die Positionszeilen, der Mehrwertsteuersatz und die Partnerdaten liegen bereits vor, die Rechnung wird in einem einzigen Schritt erstellt. Es muss im Voraus festgelegt werden, ob die Rechnung auf der Grundlage der Bestellung oder der Auslieferung erstellt werden soll. Wenn sie auf der Grundlage der Bestellung erstellt wird, kann aufgrund von Teillieferungen später eine Korrektur erforderlich sein. Eine auf der Grundlage der Auslieferung erstellte Rechnung ist genauer, wird aber später erstellt.
+
+Für Grenzfälle gelten gesonderte Regeln:
+
+- Teillieferung: Das System schlägt nur für die tatsächlich gelieferten Positionen eine Rechnung vor.
+
+- Vorauszahlungsrechnung: Die Schlussrechnung muss die bereits ausgestellte Vorauszahlung abziehen.
+
+- Stornierung und Korrektur: Das System bereitet diese vor, doch die buchhalterische Entscheidung muss von einem Mitarbeiter genehmigt werden.
+
+Diese Lösung beseitigt die Ausnahmen nicht, sondern macht sie lediglich sichtbar. Wer alles vollständig automatisieren möchte, riskiert in den seltenen Fällen fehlerhafte Belege.
+
+## Datenaustausch zwischen Systemen: API-Integration oder dateibasierter Austausch?
+
+Der Datenaustausch zwischen Systemen kann über zwei verschiedene Kanäle erfolgen, und die Wahl ist keine Geschmackssache. Zwei Aspekte sind entscheidend: Wie große Verzögerungen der Prozess verkraften kann und inwieweit der Weg einer einzelnen Nachricht nachverfolgt werden muss.
+
+### API-Integration mit dem Unternehmensmanagementsystem: Wann lohnt es sich?
+
+Die API-Integration mit dem Unternehmensmanagementsystem ermöglicht eine bidirektionale, nahezu Echtzeit-Verbindung zwischen dem Webshop und dem ERP-System. Bestandsdaten, Auftragsstatus und Rechnungsdaten werden innerhalb weniger Minuten übertragen, und anhand der Antwortcodes lässt sich erkennen, was erfolgreich war und was nicht.
+
+Der dateibasierte Datenaustausch ist einfacher: Das eine System exportiert die Daten, das andere liest sie zeitgesteuert ein. Bei geringerem Auftragsvolumen und einer einmal täglichen Aktualisierung kann dies völlig ausreichend sein. Nachteile sind die Verzögerung und die Tatsache, dass es im Fehlerfall schwieriger ist, festzustellen, bei welcher Zeile es zu einem Problem gekommen ist.
+
+Wenn sich Ihr Lagerbestand schnell ändert oder die Kunden eine sofortige Bestätigung erwarten, macht sich die API-basierte Lösung bezahlt. Ist die Anzahl der Bestellungen hingegen gering und führt die tägliche Aktualisierung nicht zu Überlastungen, ist auch der dateibasierte Austausch eine sinnvolle Wahl.
+
+### Gemeinsames Datenmodell: Artikelnummer, Geschäftspartner, Mehrwertsteuersatz und Währung
+
+Eine häufige Ursache für Integrationsfehler ist nicht der Kanal selbst, sondern Abweichungen bei den Identifikatoren und im Datenmodell. Im Webshop erhält ein Produkt eine Artikelnummer, im ERP-System eine andere; der Name des Geschäftspartners wird in einer anderen Form angegeben, und der Umsatzsteuercode stimmt nicht überein.
+
+Daher ist die erste Aufgabe die Erstellung eines gemeinsamen Datenwörterbuchs: Welche Artikelnummer steht für welches Produkt, wie identifizieren wir einen Partner, welcher Mehrwertsteuersatz im Webshop welchem Buchhaltungscode entspricht und in welcher Währung sowie auf wie viele Dezimalstellen gerundet rechnen wir. Die Zuordnung und Datenbereinigung sind auch im Zusammenhang mit den Risiken und Schritten der Datenmigration von entscheidender Bedeutung; die gewonnenen Erfahrungen lassen sich auch hier übertragen.
+
+## Fehlerbehandlung und Protokollierung: Was eine gute Integration nicht dem Zufall überlässt
+
+Die meisten Anleitungen zeigen eine erfolgreiche Datenübertragung. In einem live geschalteten Webshop sind Fehlerfälle jedoch an der Tagesordnung, und die Qualität der Integration zeigt sich darin, was in solchen Fällen geschieht.
+
+### Fehlerkategorien und die dazugehörigen Maßnahmen
+
+Es empfiehlt sich, Fehler in drei Kategorien einzuteilen, da für jede Kategorie andere Verantwortliche und andere Maßnahmen gelten.
+
+- Vorübergehender Fehler: Zeitüberschreitung oder vorübergehende Nichtverfügbarkeit. Das System versucht es automatisch erneut, ein menschliches Eingreifen ist nicht erforderlich.
+
+- Datenfehler: Fehlende Artikelnummer oder ungültige Partnerdaten. Die Bestellung wird in die Fehlerliste verschoben und vom Datenverwalter korrigiert.
+
+- Geschäftsregel-Fehler: nicht unterstützter Mehrwertsteuersatz oder abgeschlossener Zeitraum. Hierüber entscheidet die Finanzabteilung, da es sich um eine Einstellung oder eine Regel zur Belegbearbeitung handelt.
+
+Künstliche Intelligenz kann bei der Vorabprüfung helfen: Sie erkennt häufige Muster und leitet den Fehler in die entsprechende Warteschlange weiter. Die buchhalterische Entscheidung muss jedoch von einem Menschen bestätigt werden.
+
+### Wiederholungsversuch ohne Duplizierung: Dieselbe Rechnung darf nicht zweimal erstellt werden
+
+Ein häufiges Szenario ist, dass die Übertragung aufgrund einer Zeitüberschreitung unterbrochen wird, während die Rechnung auf der anderen Seite bereits erstellt wurde. Ein erneuter Versuch ohne identitätsbasierten Schutz kann zur Erstellung einer zweiten Rechnung führen.
+
+Die Lösung ist die idempotente Verarbeitung: Die wiederholte Ausführung liefert dasselbe Ergebnis wie die erste. In der Praxis erhält jeder Auftrag eine eindeutige Identifikationsnummer, und das System führt einen Statusindikator darüber, ob die Rechnung erstellt wurde. Vor einem erneuten Versuch prüft das ERP-System, ob bereits eine Rechnung mit dieser Identifikationsnummer existiert, und erstellt, falls ja, keine neue.
+
+Diese Schutzmaßnahme ist keine Option, sondern eine Grundvoraussetzung, da doppelte Rechnungen Korrekturen, Abstimmungen mit dem Kunden und Buchhaltungskorrekturen erfordern.
+
+### Protokollierung und Nachverfolgbarkeit bei einer strittigen Bestellung
+
+Wenn ein Kunde die Bestellung beanstandet, muss aus dem Protokoll ersichtlich sein, wann, aus welchem System, mit welchen Daten und mit welcher Antwort die Nachricht übermittelt wurde. Ohne diese Informationen ist die Fehlersuche reine Spekulation.
+
+Ein gutes Protokoll speichert die Nachrichten-ID, den Zeitstempel, das sendende und empfangende System, den Inhalt sowie den Antwortcode. So sehen Kundenservice, Finanzabteilung und Entwickler denselben Verlauf.
+
+## Verbindung zur Buchhaltung: von der Rechnung zum Hauptbuchposten
+
+Die in Rechnung gestellten Daten werden hier zu einem Buchhaltungsbeleg. Sie können nur dann mit einer ordnungsgemäßen Buchhaltung rechnen, wenn auf der Rechnung und im Hauptbuch derselbe Inhalt steht.
+
+### Positionszeilen, Mehrwertsteuer und Kontierung: Wie gelangt die Rechnung in die Buchhaltung?
+
+Die Einzelposten, Mehrwertsteuersätze und Belegnummern der Rechnung stimmen auch in der Buchhaltung überein, d. h. der Hauptbuchposten weist denselben Betrag, denselben Steuercode und dieselbe Referenz auf wie die ausgestellte Rechnung. Die Kontierungsregel legt anhand der Produktgruppe, des Umsatzsteuercodes und des Geschäftspartnertyps fest, auf welches Hauptbuchkonto der Posten gebucht wird.
+
+Wenn die beiden Seiten voneinander abweichen, lässt sich der Fehler anhand der Belegnummer zurückverfolgen. Daher empfiehlt es sich, im Rahmen der Integration täglich einen Abstimmungsbericht zu erstellen: Die Differenz zwischen den in Rechnung gestellten und den verbuchten Beträgen zeigt sofort, wo etwas schiefgelaufen ist.
+
+### Umgang mit Regeländerungen in der Rechnungsstellung und Buchhaltung
+
+Wenn sich der Mehrwertsteuersatz oder eine Regel zur Rechnungsstellung ändert, können bei Verwendung der alten Einstellungen einige der nach der Änderung erstellten Posten mit einem falschen Steuersatz in die Buchhaltung gelangen. Daher müssen das Datum des Inkrafttretens und die Tests im Voraus abgestimmt werden.
+
+Eine bloße Neufassung der Richtlinien reicht nicht aus. Auch die Konfiguration, die Zuordnungen und die Tests müssen aktualisiert werden, und es müssen auch Bestellungen getestet werden, die über den Stichtag hinausgehen. Die praktischen Aspekte werden in unserem Artikel Umgang mit Gesetzesänderungen in Buchhaltungssoftware ausführlich beschrieben.
+
+Eine Bestellung, die am letzten Tag der alten Regelung aufgegeben, aber erst nach Inkrafttreten der neuen Regelung ausgeliefert wurde, ist ein typischer Fall: Das System muss wissen, welches Datum maßgeblich ist, und der Test muss dies abdecken.
+
+## Schritte eines Integrationsprojekts: Bestandsaufnahme, Test, Umstellung
+
+Der Kern dieser Reihenfolge besteht darin, dass das Unternehmen bei seinen Prozessen ansetzt und nicht bei der Software. Entscheidend für den Erfolg des Projekts ist, wie klar das Ausgangsbild ist, und nicht, welche Technologie gewählt wird.
+
+### Bestandsaufnahme und Prozesskarte: Was muss vor der Entwicklung geklärt werden?
+
+Erstellen Sie zunächst eine Prozesskarte für den Weg von Bestellung über Lagerbestand bis hin zu Rechnung und Buchhaltung. Halten Sie fest, welches System die Quelle der Wahrheit ist, wo manuelle Freigaben erforderlich sind und welche Ausnahmen in der Praxis auftreten.
+
+Danach folgen das gemeinsame Datenmodell und die Fehlerregeln: Wer ist für Datenfehler verantwortlich, wie lauten die Fristen und wann wird die Finanzabteilung informiert? Ein guter Anhaltspunkt für die gesamte Zeitplanung ist ein nach Monaten gegliederter Einführungsplan.
+
+### Testumgebung, Parallelbetrieb und Live-Umsetzung
+
+In der Testumgebung müssen auch Fehlerfälle durchgespielt werden: fehlende Artikelnummern, Zeitüberschreitungen, wiederholte Nachrichten, Teillieferungen und Stornierungen. Wenn Sie nur erfolgreiche Bestellungen testen, treten Fehler erst im Produktivbetrieb zutage.
+
+Darauf folgt der Parallelbetrieb mit täglicher Abweichungsprüfung: Der alte und der neue Prozess laufen gleichzeitig, und die Unterschiede werden täglich überprüft. Sobald die Ursachen der Abweichungen geklärt sind, kann die Umstellung auf den Live-Betrieb erfolgen.
+
+Vermeiden Sie bei der Zeitplanung der Umstellung die Spitzenzeiten zum Jahresabschluss und zur Steuererklärung, da zu diesen Zeiten die Kosten für Fehler am höchsten und die Kapazitäten des Teams am geringsten sind. Weitere Informationen zu den Risiken der Umstellung finden Sie unter den häufigsten Stolpersteinen bei der Einführung.
+
+## Nächster Schritt: Beratung oder Software-Demo zu den eigenen Prozessen
+
+Drei Erkenntnisse bleiben: Bei der Integration geht es um die gesamte Kette, nicht um ein einzelnes Modul; das gemeinsame Datenmodell und die festgelegte Datenquelle verhindern den Großteil der Fehler; und das Fehlermanagement muss von Anfang an geplant werden, nicht erst im Nachhinein.
+
+Wenn Sie sehen möchten, wie das in Ihrem Unternehmen aussehen könnte, ist eine kostenlose Beratung oder eine Software-Demo ein guter Ausgangspunkt. Ein solches Gespräch ist völlig unverbindlich und liefert einen konkreten nächsten Schritt.
+
+### Was Sie beim ersten Beratungsgespräch erwarten können
+
+Beim ersten Beratungsgespräch gehen die Experten von SmartERP gemeinsam mit Ihnen Ihren Prozessablauf von Bestellung über Lagerbestand bis hin zu Rechnungsstellung und Buchhaltung durch und besprechen, wo der größte manuelle Aufwand oder das größte Fehlerpotenzial liegt.
+
+Anschließend stellen sie Ihnen die Lösungen und den Ablauf der Zusammenarbeit vor. Sie entscheiden in Ihrem eigenen Tempo, ob es sich lohnt, den nächsten Schritt zu gehen.
+
+## Häufig gestellte Fragen
+
+### Reicht ein Connector aus, um den Webshop mit dem ERP-System zu verbinden?
+
+In einfachen Fällen mit geringer Auftragszahl kann dies ausreichen, doch der Connector verwaltet meist nur die Übertragung von Bestellungen oder Lagerbeständen. Ausnahmen, Grenzfälle bei der Rechnungsstellung, die Verbindung zur Buchhaltung und die Fehlerbehandlung erfordern eine gesonderte Planung. Es lohnt sich, im Voraus zu klären, welche dieser Aufgaben im Unternehmen verbleiben sollen.
+
+### Welches System soll die Bestandswahrheit gewährleisten?
+
+In der Regel das ERP-System, da dort die Wareneingänge, Lagerbewegungen und Reservierungen erfasst werden. Der Webshop erhält aus dem ERP-System den veröffentlichbaren, verfügbaren Lagerbestand. Wichtig ist, dass die Regel eindeutig ist und beide Seiten sich daran halten.
+
+### Wie lässt sich vermeiden, dass für dieselbe Bestellung zwei Rechnungen erstellt werden?
+
+Durch idempotente Verarbeitung: Jede Bestellung erhält eine eindeutige Identifikationsnummer, und das System führt einen Statusindikator für bereits erstellte Rechnungen. Vor einem erneuten Versuch prüft das ERP-System, ob bereits eine Rechnung mit dieser Identifikationsnummer existiert. Wenn ja, wird keine neue erstellt.
+
+### Wann sollte die Umstellung auf den Produktivbetrieb erfolgen?
+
+Die Spitzenzeiten beim Jahresabschluss und bei den Steuererklärungen sollten vermieden werden, da zu diesen Zeiten die Kosten für Fehler am höchsten und die Kapazitäten des Teams am geringsten sind. Zuvor sollten auch Fehlerfälle in der Testumgebung durchgespielt werden; anschließend kann durch einen Parallelbetrieb und tägliche Abgleichkontrollen eine sichere Umstellung erfolgen.
+
+---
+
+**Live-Artikel auf SmartERP ansehen:** [https://smarterp.hu/de/blog/erp-integration-von-webshop-und-rechnungsstellung-was-lohnt-es-sich-zu-automatisieren](https://smarterp.hu/de/blog/erp-integration-von-webshop-und-rechnungsstellung-was-lohnt-es-sich-zu-automatisieren)

@@ -1,0 +1,203 @@
+---
+title: "ERP Integration with an Online Store and Invoicing System: What Should Be Automated?"
+description: "ERP integration between an online store and an invoicing system involves more than just one module. Find out how the fully automated workflow for orders, inventory, and invoices is structured."
+slug: "erp-integration-with-an-online-store-and-invoicing-system-what-should-be-automated"
+lang: "en"
+edward_article_id: "ca43c0ee-7c55-4b8d-9a23-919029473141"
+published_at: "2026-12-30T13:32:01.348Z"
+canonical_url: "https://smarterp.hu/en/blog/erp-integration-with-an-online-store-and-invoicing-system-what-should-be-automated"
+tags: ["ERP and Web Store Integration","automatic invoicing ERP","data exchange between systems","API Integration and Enterprise Management","order processing automation","Online Store with Real-Time Inventory Synchronization"]
+featured_image: "/content/blog/images/erp-integration-with-an-online-store-and-invoicing-system-what-should-be-automated-ca43c0ee-7c55-4b8d-9a23-919029473141-1798535181366.jpg"
+---
+
+Anyone looking for ERP integration from the perspective of an online store or invoicing system will usually find a single connector module. The real decision, however, isn’t about the module itself, but rather about how order, inventory, invoice, and accounting data flows between systems—and what happens when something goes wrong. This article walks through the entire chain and error handling, independent of any specific software. Our article titled ERP Integration with External Systems provides context for the big picture; here, we’ll focus specifically on the order–inventory–invoice workflow.
+
+## Key Takeaways
+
+- An integration module covers only a slice of the data flow; orders, inventory, invoices, and accounting together make up the entire chain.
+
+- Automation pays off where a step is frequent, involves multiple systems, and where an error would cost money or result in non-compliance; partial fulfillment, advance invoices, and cancellations can be approved manually.
+
+- For inventory and invoicing, the source of truth must be designated, and the channel—API or file-based exchange—must be selected based on latency requirements and error-detection capabilities.
+
+- The three types of errors—transient, data, and business rule errors—require different handling; without idempotent processing, a retry could result in a duplicate invoice.
+
+- The project sequence consists of assessment, test environment, parallel operation, and go-live; it is advisable to schedule the go-live outside of year-end closing and tax filing peaks.
+
+## Connecting the ERP and the online store: why is it more than just a module?
+
+At first glance, integrating an ERP system with a web store seems like a simple task: the order is transferred, inventory is updated, and the invoice is generated. In practice, however, this involves four interdependent steps, and a failure at any one step affects the next.
+
+### What does each integration module cover, and what does it leave out?
+
+An integration module typically handles a specific part of the data flow, such as downloading orders or updating inventory levels. Anything outside that segment must be handled by the company: partial fulfillment, advance invoices, cancellations, accounting entries, and the handling of error messages.
+
+The module is therefore a good building block, but it does not replace process planning. If you decide solely on the module, you’ll have to make up for the missing steps later through manual work or retroactive development.
+
+Orders, inventory, invoices, and accounting together form the entire chain, and integration works reliably only if there is a plan for all four stages as well as for error handling between them.
+
+## Which Steps Are Worth Automating: Factors to Consider
+
+Automation is worthwhile where a step is frequent, involves multiple systems, and where an error would result in financial loss or regulatory non-compliance; therefore, it’s worth reviewing your own processes through these three filters before developing anything.
+
+### Repetitive, high-volume steps
+
+Good candidates are everyday, rule-based steps. Examples include receiving orders, recording inventory movements, and issuing invoices. In these cases, the machine applies the same rule hundreds of times without tiring.
+
+If a task must be manually transcribed multiple times a day from one system to another, it can almost certainly be automated. Moreover, errors in manual transcription aren’t immediately apparent but only surface during month-end reconciliation.
+
+### Cases Requiring Human Approval
+
+There are situations where the machine only prepares the data, and a human approves the decision. Examples include unique contractual terms, disputed items, and partially fulfilled orders.
+
+In these cases, the system generates the proposed invoice or credit memo and places it in the approval queue. The employee makes a decision with a single click, without having to gather the data. Human approval here is not a sign of weakness: the cost of handling exceptional cases is higher than a few minutes of verification.
+
+## Order Processing, Inventory Synchronization, and Invoicing in a Single Workflow
+
+These three steps are interconnected. An order placed in the online store triggers an inventory reservation; the invoice and packing slip are generated from the order or the shipment; and the accounting entry is generated from the invoice. If one link in the chain is off, the next one will be working with incorrect data.
+
+### Automating Order Processing: From Receipt to Stock Reservation
+
+Automating order processing begins with receipt. The ERP system receives the order, verifies the customer and item numbers, and then reserves the inventory. If any of the checks fail, the order does not disappear: it is placed in a queue of errors, and someone can see why.
+
+An important decision is when to reserve inventory: upon order placement or upon payment confirmation. The former protects inventory, while the latter filters out unpaid reservations. Both approaches are valid, but the two systems must follow the same rule.
+
+### Inventory Synchronization Between the Web Store and ERP: Which Data Takes Precedence
+
+A fundamental principle of integration is that, in the case of two-way synchronization for inventory and invoices, the “source of truth”—that is, the system whose data takes precedence—must be designated. If this is missing, the two systems will show differing statuses, and no one will know which one is correct.
+
+In most cases, the ERP system is the source of inventory data, as it records receipts, transactions, and warehouse reservations. The online store receives a publishable, available inventory figure from this system. A typical scenario: one item in an order is in stock, while the other is on order. If the online store and the ERP system do not see the same available inventory, the invoice will either be generated too early or will include missing items.
+
+On the online store side of the inventory synchronization, you must also decide how often the data is updated. For fast-moving products, delays can lead to overselling. If you’re trying to decide whether a standalone tool is sufficient or if a full ERP integration is needed, a comparison of inventory management software designed for online stores can help.
+
+### Automatic Invoicing for Online Store Orders: Limits and Exceptions
+
+Automatic invoicing in the ERP system is risk-free for most orders: the line items, VAT rate, and partner data are already available, so the invoice is generated in a single step. You must specify in advance whether the invoice should be generated based on the order or the shipment. If it’s generated based on the order, corrections may be needed later due to partial shipments. An invoice generated based on the shipment is more accurate but takes longer to prepare.
+
+Borderline cases are subject to separate rules:
+
+- Partial fulfillment: The system only suggests an invoice for items that have actually been shipped.
+
+- Advance invoice: The final invoice must deduct the advance payment already issued.
+
+- Cancellations and corrections: The system prepares them, but the accounting decision must be approved by a person.
+
+This solution does not eliminate exceptions; it merely makes them visible. Anyone who wants to make everything fully automated risks issuing incorrect documents in those rare cases.
+
+## Data exchange between systems: API integration or file-based exchange?
+
+Data exchange between systems can occur through two types of channels, and the choice is not a matter of preference. Two factors are decisive: how much delay the process can tolerate, and to what extent it is necessary to track the path of each message.
+
+### API integration with the enterprise resource planning (ERP) system: when is it worth it?
+
+API integration with the enterprise resource planning (ERP) system provides a bidirectional, near-real-time connection between the online store and the ERP. Inventory levels, order status, and invoice data are transferred in a matter of minutes, and response codes indicate what was successful and what was not.
+
+File-based exchange is simpler: one system exports the data, and the other imports it at scheduled intervals. For smaller order volumes, a single daily update may be more than enough. The downside is the delay, and the fact that, in the event of an error, it’s harder to pinpoint which row caused the problem.
+
+If your inventory changes rapidly or customers expect immediate confirmation, an API-based solution will pay off. However, if the number of orders is small and a daily update doesn’t cause any overselling, file-based exchange is also a reasonable choice.
+
+### Common data model: SKU, partner, VAT rate, and currency
+
+A common source of integration errors is not the channel itself, but discrepancies in identifiers and the data model. A product is assigned one identifier in the online store and another in the ERP; the partner’s name appears in a different format; and the VAT rate code does not match.
+
+Therefore, the first task is to establish a common data dictionary: which SKU corresponds to which product, how we identify a partner, which online store VAT rate corresponds to which accounting code, and in which currency and to how many decimal places we round our calculations. Mapping and data cleansing are key issues among the risks and steps involved in data migration, and the lessons learned can be applied here as well.
+
+## Error Handling and Logging: What a Good Integration Doesn’t Leave to Chance
+
+Most case studies showcase successful data transfers. In a live e-commerce store, however, errors are a daily occurrence, and the quality of the integration is determined by how these situations are handled.
+
+### Error Categories and Corresponding Actions
+
+It’s helpful to categorize errors into three classes, as each has a different person responsible and a different course of action.
+
+- Transient error: timeout or temporary unavailability. The system automatically retries; no human intervention is required.
+
+- Data error: missing item number or invalid partner data. The order is placed in the error queue, and the data administrator corrects it.
+
+- Business rule error: unsupported VAT rate or closed period. This is decided by the finance department, as it involves a configuration or document handling rule.
+
+Artificial intelligence can assist with preliminary screening: it recognizes common patterns and routes the error to the appropriate queue. However, the accounting decision must be approved by a human.
+
+### Retry without duplication: the same invoice cannot be created twice
+
+A common scenario is when a transfer is interrupted due to a timeout, while the invoice has already been created on the other side. Retrying without identifier-based protection can result in a second invoice being created.
+
+The solution is idempotent processing: a repeated run yields the same result as the first. In practice, each order is assigned a unique identifier, and the system maintains a status indicator showing whether the invoice has been generated. Before retrying, the ERP checks whether an invoice already exists for that identifier, and if so, it does not create a new one.
+
+This safeguard is not an option but a basic requirement, because duplicate invoices lead to corrections, customer reconciliations, and accounting adjustments.
+
+### Logging and Traceability for a Disputed Order
+
+If a customer disputes an order, the log must show when the message was sent, from which system, with what data, and with what response. Without this, troubleshooting is a matter of guesswork.
+
+A good log retains the message ID, timestamp, the sending and receiving systems, the content, and the response code. This ensures that customer service, finance, and development all see the same story.
+
+## Accounting Link: From Invoice to General Ledger Entry
+
+The invoiced data becomes a financial document here. You can only ensure accurate bookkeeping if the content on the invoice matches that in the general ledger.
+
+### Line items, VAT, and account assignments: how the invoice is entered into the books
+
+The invoice’s line items, VAT rates, and document numbers must match in the accounting system; that is, the general ledger entry must reflect the same amount, the same tax code, and the same reference as the issued invoice. The posting rule determines which general ledger account the line item is posted to based on the product group, VAT code, and partner type.
+
+If the two sides differ, the error can be traced based on the document number. That’s why it’s a good idea to run a daily reconciliation report as part of the integration: any discrepancy between the invoiced and posted amounts immediately indicates where something went wrong.
+
+### Handling Rule Changes in Invoicing and Accounting
+
+If the VAT rate or an invoicing rule changes, items created after the change may be posted to the books with incorrect tax amounts if the old settings are still in use. Therefore, the effective date and testing must be coordinated in advance.
+
+Simply updating the policy is not enough. The configuration, mappings, and tests must also be updated, and orders that span the cutoff date must be tested as well. Practical considerations are detailed in our article on handling legislative changes in accounting software.
+
+An order placed on the last day under the old rules but shipped after the new rules took effect is a typical example: the system must know which date applies, and the test must cover this scenario.
+
+## Steps in an integration project: assessment, testing, migration
+
+The key to this sequence is that the company should start with its processes, not the software. The success of the project depends on how clear the initial picture is, not on which technology is chosen.
+
+### Assessment and process mapping: what needs to be clarified before development
+
+First, map out the order–inventory–invoice–accounting workflow. Document which system is the source of truth, where human approval is required, and what exceptions occur in practice.
+
+Next come the common data model and error rules: who is responsible for data errors, what are the deadlines, and when should Finance be notified. A month-by-month implementation schedule provides a good reference point for the overall timeline.
+
+### Test Environment, Parallel Operation, and Live Migration
+
+In the test environment, error scenarios must also be tested: missing part numbers, timeouts, duplicate messages, partial fulfillment, and cancellations. If you only test successful orders, error handling will only become apparent during live operation.
+
+This is followed by parallel operation with daily discrepancy checks: the old and new processes run simultaneously, and discrepancies are reviewed daily. Once the causes of the discrepancies are clarified, the go-live transition can proceed.
+
+When scheduling the transition, avoid year-end closing and tax filing peaks, as this is when the cost of errors is highest and team capacity is lowest. For more information on the risks of the migration, see the section on the most common pitfalls of implementation.
+
+## Next step: consultation or software demo on your own processes
+
+Three key takeaways: integration is about the entire chain, not just a single module; a shared data model and designated source of truth prevent most errors; and error handling must be planned from the outset, not as an afterthought.
+
+If you’d like to see what this would look like at your company, a free consultation or software demo is a great place to start. Such a meeting is non-binding and will provide a concrete next step.
+
+### What to Expect During the First Meeting
+
+During the first meeting, SmartERP experts will work with you to review your order–inventory–invoice–accounting workflow and discuss where the most manual work or potential for errors lies.
+
+They will then present the solutions and outline the process for working together. You can decide at your own pace whether it’s worth moving forward.
+
+## Frequently Asked Questions
+
+### Is one connector enough to link the online store and the ERP system?
+
+In simple cases with a low volume of orders, it may be sufficient, but the connector typically only handles the transfer of orders or inventory. Exceptions, invoicing borderline cases, accounting integration, and error handling require separate planning. It’s worth clarifying in advance which of these will remain within the company.
+
+### Which system should be the source of truth for inventory?
+
+Generally, it’s the ERP system, since that’s where sales receipts, warehouse movements, and reservations are recorded. The online store receives the available, publishable inventory from the ERP system. The key is for the rule to be clear, and for both sides to follow it.
+
+### How can we prevent two invoices from being issued for the same order?
+
+Through idempotent processing: each order is assigned a unique identifier, and the system maintains a status flag for invoices that have already been generated. Before attempting to process an order again, the ERP checks whether an invoice already exists for that identifier. If so, it does not generate a new one.
+
+### When is the best time to schedule the go-live?
+
+It’s best to avoid year-end closing and tax filing peaks, as that’s when the cost of errors is highest and team capacity is lowest. Before the go-live, you should test for error scenarios in the test environment; then, by running the system in parallel and performing daily discrepancy checks, you can ensure a safe transition.
+
+---
+
+**Read live article on SmartERP:** [https://smarterp.hu/en/blog/erp-integration-with-an-online-store-and-invoicing-system-what-should-be-automated](https://smarterp.hu/en/blog/erp-integration-with-an-online-store-and-invoicing-system-what-should-be-automated)
